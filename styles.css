@@ -20,16 +20,22 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: radial-gradient(circle at 20% 20%, rgba(251, 207, 232, 0.23) 0%, transparent 24%),
                 radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 24%),
                 radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 45%, var(--bg-outer) 100%);
+    background-attachment: fixed;
     color: var(--text-color);
     font-family: var(--font-main);
     line-height: 1.5;
     letter-spacing: 0.01em;
-    overflow: hidden;
-    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 100vh;
     transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -376,7 +382,7 @@ body.blue-theme {
     --progress-bar-color: transparent;
     --poster-color: transparent;
     z-index: 1;
-    position: fixed;
+    position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(25deg);
@@ -647,5 +653,436 @@ body.blue-theme {
     
     .card-info {
         font-size: 0.72rem;
+    }
+}
+
+/* ==========================================
+   Section Layouts & General Styling
+   ========================================== */
+.ingredients-section,
+.taste-section,
+.eco-section,
+.reviews-section {
+    padding: 8rem 8%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.section-title {
+    font-family: var(--font-bungee);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: white;
+    letter-spacing: 0.02em;
+}
+
+.section-title.text-left {
+    text-align: left;
+}
+
+.section-subtitle {
+    font-family: var(--font-inter);
+    color: var(--muted-color);
+    font-size: 1.1rem;
+    text-align: center;
+    max-width: 600px;
+    margin-bottom: 4rem;
+}
+
+/* Glassmorphism Card base */
+.glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================
+   Ingredients Section
+   ========================================== */
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.ingredient-card {
+    padding: 3rem 2.2rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.ingredient-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+    box-shadow: 0 20px 40px rgba(251, 207, 232, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.ingredient-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ingredient-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+}
+
+.ingredient-card p {
+    font-family: var(--font-inter);
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Taste Section
+   ========================================== */
+.taste-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.taste-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.taste-meters {
+    flex: 1;
+    width: 100%;
+    max-width: 550px;
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.meter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.meter-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.meter-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fbcfe8 0%, #f9a8d4 100%);
+    border-radius: 99px;
+    box-shadow: 0 0 10px rgba(251, 207, 232, 0.5);
+    transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+.body.blue-theme .meter-fill {
+    background: linear-gradient(90deg, #93c5fd 0%, #60a5fa 100%);
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+}
+
+/* ==========================================
+   Eco Section
+   ========================================== */
+.eco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.eco-card {
+    padding: 3rem 2.2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.eco-card:hover {
+    transform: translateY(-8px);
+    border-color: #10b981;
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+}
+
+.eco-badge-icon {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.eco-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.eco-card p {
+    font-family: var(--font-inter);
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Reviews Section
+   ========================================== */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.review-card {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.review-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+}
+
+.review-text {
+    font-family: var(--font-inter);
+    color: var(--text-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.reviewer-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   Footer
+   ========================================== */
+.footer {
+    background: rgba(6, 7, 11, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 6rem 8% 3rem 8%;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-desc {
+    font-family: var(--font-inter);
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.footer-links h4,
+.footer-newsletter h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: var(--muted-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.footer-newsletter p {
+    font-family: var(--font-inter);
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.newsletter-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 0.9rem 1.2rem;
+    border-radius: 999px;
+    font-family: var(--font-inter);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.newsletter-input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(251, 207, 232, 0.2);
+}
+
+.newsletter-btn {
+    background: var(--accent-color);
+    color: #06070b;
+    border: none;
+    padding: 0.9rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.newsletter-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    color: var(--muted-color);
+    font-size: 0.88rem;
+}
+
+/* ==========================================
+   Responsive Adaptations for Sections
+   ========================================== */
+@media (max-width: 1024px) {
+    .taste-content {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    
+    .taste-text {
+        text-align: center;
+        align-items: center;
+    }
+    
+    .section-title.text-left {
+        text-align: center;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        align-items: center;
+    }
+    
+    .footer-brand .logo {
+        justify-content: center;
+    }
+    
+    .footer-desc {
+        max-width: 100%;
+    }
+    
+    .newsletter-form {
+        max-width: 450px;
+        margin: 0.5rem auto 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .ingredients-section,
+    .taste-section,
+    .eco-section,
+    .reviews-section {
+        padding: 6rem 5%;
+    }
+    
+    .taste-meters {
+        padding: 2.2rem 1.8rem;
     }
 }
