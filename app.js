@@ -35,6 +35,27 @@ cards.forEach(card => {
     });
 });
 
+const navArrows = document.querySelectorAll('.nav-arrow');
+navArrows.forEach(arrow => {
+    arrow.addEventListener('click', () => {
+        if (isSwitching) return;
+        const activeCard = document.querySelector('.card.active');
+        if (!activeCard) return;
+        
+        let nextCard = activeCard.nextElementSibling;
+        if (!nextCard || !nextCard.classList.contains('card')) {
+            nextCard = activeCard.parentElement.firstElementChild;
+        }
+        
+        if (nextCard && nextCard.classList.contains('card')) {
+            cards.forEach(c => c.classList.remove('active'));
+            nextCard.classList.add('active');
+            const flavor = nextCard.dataset.flavor;
+            switchFlavor(flavor);
+        }
+    });
+});
+
 async function switchFlavor(flavor) {
     if (isSwitching) return;
     isSwitching = true;
