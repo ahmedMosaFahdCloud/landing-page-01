@@ -295,6 +295,7 @@ setInterval(createBubble, 400);
 // Intersection Observer for Active Nav State during scroll
 const sections = document.querySelectorAll('section');
 const navItems = document.querySelectorAll('.nav-item');
+const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
 
 const observerOptions = {
     root: null,
@@ -306,7 +307,18 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const id = entry.target.getAttribute('id');
+            
+            // Highlight Desktop Nav Items
             navItems.forEach(item => {
+                if (item.getAttribute('href') === `#${id}`) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Highlight Mobile Nav Items
+            mobileNavItems.forEach(item => {
                 if (item.getAttribute('href') === `#${id}`) {
                     item.classList.add('active');
                 } else {
@@ -319,4 +331,33 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach(section => {
     observer.observe(section);
+});
+
+// Mobile Hamburger Menu Toggling
+const menuToggleBtn = document.querySelector('.menu-toggle-btn');
+const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+
+if (menuToggleBtn && mobileMenuOverlay) {
+    menuToggleBtn.addEventListener('click', () => {
+        menuToggleBtn.classList.toggle('open');
+        mobileMenuOverlay.classList.toggle('open');
+        
+        // Prevent body scroll when menu is open
+        if (mobileMenuOverlay.classList.contains('open')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
+}
+
+// Close mobile overlay on clicking any mobile nav link
+mobileNavItems.forEach(item => {
+    item.addEventListener('click', () => {
+        if (menuToggleBtn && mobileMenuOverlay) {
+            menuToggleBtn.classList.remove('open');
+            mobileMenuOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    });
 });

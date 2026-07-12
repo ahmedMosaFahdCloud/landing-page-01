@@ -20,17 +20,37 @@
             </svg>
             <span>Soda</span>
         </div>
-        <nav class="nav glass">
-            <a href="#" class="nav-item active">Home</a>
-        <nav class="nav glass">
+        
+        <!-- Desktop Nav -->
+        <nav class="nav glass desktop-nav">
             <a href="#home" class="nav-item active">Home</a>
             <a href="#ingredients" class="nav-item">Ingredients</a>
             <a href="#taste" class="nav-item">Taste</a>
             <a href="#eco" class="nav-item">Eco</a>
             <a href="#reviews" class="nav-item">Reviews</a>
         </nav>
-        <button class="contact-btn">Contact Us</button>
+        
+        <div class="header-actions">
+            <button class="contact-btn">Contact Us</button>
+            <button class="menu-toggle-btn" aria-label="Toggle Menu">
+                <span class="bar bar-top"></span>
+                <span class="bar bar-mid"></span>
+                <span class="bar bar-bottom"></span>
+            </button>
+        </div>
     </header>
+
+    <!-- Mobile Nav Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <nav class="mobile-nav">
+            <a href="#home" class="mobile-nav-item">Home</a>
+            <a href="#ingredients" class="mobile-nav-item">Ingredients</a>
+            <a href="#taste" class="mobile-nav-item">Taste</a>
+            <a href="#eco" class="mobile-nav-item">Eco</a>
+            <a href="#reviews" class="mobile-nav-item">Reviews</a>
+            <button class="contact-btn mobile-contact-btn">Contact Us</button>
+        </nav>
+    </div>
 
     <main>
         <section id="home" class="hero">
