@@ -361,3 +361,18 @@ mobileNavItems.forEach(item => {
         }
     });
 });
+
+// Toggle .scrolled class on header when page scrolls
+const headerEl = document.querySelector('.header');
+if (headerEl) {
+    const checkScroll = () => {
+        if (window.scrollY > 20) {
+            headerEl.classList.add('scrolled');
+        } else {
+            headerEl.classList.remove('scrolled');
+        }
+    };
+    window.addEventListener('scroll', checkScroll);
+    checkScroll(); // Check on load
+}
+
