@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ---------- 1. Google Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;700;800&family=Cairo:wght@300;400;600;700;800&family=El+Messiri:wght@400;600;700&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Pinyon+Script&display=swap');
 
 /* ---------- 2. Design Tokens ---------- */
 :root {
@@ -28,9 +28,9 @@
   --bg-outer:  #0a0705;
 
   /* Typography */
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'Cinzel', serif;
   --font-script:  'Pinyon Script', cursive;
-  --font-ar:      'Cairo', sans-serif;
+  --font-ar:      'Tajawal', sans-serif;
   --font-en:      'Outfit', sans-serif;
   --font-body:    var(--font-ar);
 
@@ -47,7 +47,7 @@
 }
 
 html[lang="ar"] {
-  --font-display: 'El Messiri', sans-serif;
+  --font-display: 'Reem Kufi', sans-serif;
 }
 
 /* ---------- 3. Reset & Base ---------- */
@@ -688,41 +688,64 @@ body.ltr .flavor-card.active {
 
 /* ---------- 10. Stats Bar ---------- */
 .stats-bar {
-  background: rgba(30, 15, 8, 0.7);
+  background: linear-gradient(180deg, rgba(30, 15, 8, 0.45) 0%, rgba(10, 7, 5, 0.9) 100%);
   border-block: 1px solid var(--border-gold);
-  padding-block: 1.65rem;
+  padding-block: 2.5rem;
   padding-inline: 5%;
+  position: relative;
+  overflow: hidden;
+}
+.stats-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(200, 151, 58, 0.05), transparent 70%);
+  pointer-events: none;
 }
 
 .stats-inner {
   max-width: 1320px;
   margin-inline: auto;
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
   align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
 }
 
-.stat-item { text-align: center; }
+.stat-item {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.stat-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-gold);
+  box-shadow: 0 10px 30px rgba(200, 151, 58, 0.1);
+}
 
 .stat-number {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 700;
-  font-style: italic;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
   color: var(--gold-light);
   display: block;
   line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 15px rgba(200, 151, 58, 0.3);
 }
 
 .stat-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.77rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cream-muted);
   display: block;
-  margin-block-start: 0.3rem;
+  margin-block-start: 0.6rem;
+  font-weight: 600;
 }
 
 /* ---------- 11. Content Sections ---------- */
