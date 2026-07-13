@@ -1,5 +1,5 @@
 /* ============================================================
-   ATELIER CRAFT — app.js
+   AL-SAADI RESTAURANT — app.js
    Pure Vanilla JS, no framework dependencies
    ============================================================ */
 
@@ -7,7 +7,7 @@
 
 // ─── DOM References ────────────────────────────────────────────
 const productImage   = document.querySelector('#product-image');
-const spinInner      = document.querySelector('#product-spin-inner');   // Z-spin wrapper
+const spinInner      = document.querySelector('#product-spin-inner');   // Y-spin wrapper
 const berriesFG      = document.querySelector('.berries-container');
 const berriesBG      = document.querySelector('.berries-container-bg');
 const leavesBG       = document.querySelector('.leaves-container');
@@ -20,8 +20,7 @@ const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 const heroCenter     = document.querySelector('.hero-center');
 
 let isSwitching  = false;
-let isSpinning   = false;   // true while Z-axis spin is playing
-let spinDegZ     = 0;       // current accumulated Z degrees on spinInner
+let isSpinning   = false;   // true while Y-axis spin is playing
 
 const isArabic = document.documentElement.lang === 'ar';
 
@@ -41,7 +40,7 @@ const flavorConfig = {
             : `<span class="title-outline">Flawlessly</span><br>Grilled`,
         themeClass:    'burger-theme',
         heatWidth:     '45%',
-        heatText:      '45%',
+        heatText:      isArabic ? 'حار ٤٥٪' : '45% Heat',
         getBerry:      (i) => i % 2 === 0 ? 'assets/burger/tomato.png' : 'assets/burger/onion.png',
         leafSrc:       'assets/burger/lettuce.png',
     },
@@ -52,14 +51,14 @@ const flavorConfig = {
         imageSrc:      'assets/donut/donut.png',
         imageAlt:      isArabic ? 'دونات كرافت محلاة ومزينة' : 'Glazed Donut 3D Render',
         mainTitleHTML: isArabic 
-            ? `<span class="title-outline">دونات</span><br><span class="title-gradient">فاخرة</span>`
-            : `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Donut</span>`,
+            ? `<span class="title-outline">حلويات</span><br><span class="title-gradient">مبتكرة</span>`
+            : `<span class="title-outline">Innovative</span><br><span class="title-gradient">Sweets</span>`,
         sideTitleHTML: isArabic 
-            ? `<span class="title-outline">محلاة</span><br>بالكامل`
+            ? `<span class="title-outline">محلاة</span><br>بالعسل`
             : `<span class="title-outline">Sweetly</span><br>Glazed`,
         themeClass:    'donut-theme',
         heatWidth:     '10%',
-        heatText:      isArabic ? 'حلو' : 'Sweet',
+        heatText:      isArabic ? 'حلو ١٠٠٪' : '100% Sweet',
         getBerry:      (i) => i % 2 === 0 ? 'assets/donut/cherry.png' : 'assets/donut/chocolate-curl.png',
         leafSrc:       'assets/donut/cherry.png',
     }
@@ -76,17 +75,9 @@ const flavorConfig = {
 // ─── Flavor Switch ─────────────────────────────────────────────
 /*
  * Strategy: TWO separate animated elements.
- *   • spinInner  — rotates on Z-axis (the "coin spin").
- *                  Image is ALWAYS visible; no blur.
- *                  Image src is swapped exactly at the halfway point (180°)
- *                  when spinInner is edge-on (scaleX ≈ 0).
- *   • productImg — receives mouse-tilt X/Y via requestAnimationFrame
- *                  (paused during spin, resumed after).
- *
- * Total spin: 720° (2 full rotations) for a satisfying Z-axis effect.
- * Phase 1: 0° → 360°  (spin in, ease-in)
- * Src swap at ~180° (first half-turn → edge-on → imperceptible swap)
- * Phase 2: 360° → 720° (spin out, back.out for bounce)
+ *   • spinInner  — rotates on Y-axis (true 3D coin flip).
+ *                  Image is swapped at 270° (when edge-on and invisible).
+ *   • productImg — receives mouse-tilt X/Y via requestAnimationFrame.
  */
 async function switchFlavor(flavor) {
     if (isSwitching) return;
@@ -108,25 +99,24 @@ async function switchFlavor(flavor) {
         ease: 'power2.inOut',
     });
 
-    /* ---- Z-axis spin (720°, no blur, image always visible) ---- */
+    /* ---- Y-axis spin (720°, horizontal coin flip) ---- */
     const spinObj = { deg: 0 };
     let swapDone  = false;
 
     function applySpinTransform(deg) {
         if (!spinInner) return;
-        // Use rotateY for a true 3D horizontal coin flip (3D Y-axis spin)
         spinInner.style.transform = `rotateY(${deg}deg)`;
     }
 
     gsap.to(spinObj, {
-        deg: 720,           // two full horizontal flips
+        deg: 720,
         duration: 1.4,
         ease: 'power3.inOut',
         onUpdate: function () {
             const d = spinObj.deg;
             applySpinTransform(d);
 
-            // Swap image src at 270° (when the product is perpendicular/invisible)
+            // Swap image src at 270° (completely flat and edge-on to the screen)
             if (!swapDone && d >= 270) {
                 swapDone = true;
 
@@ -157,14 +147,14 @@ async function switchFlavor(flavor) {
                 if (heatFill) heatFill.style.width = config.heatWidth;
                 if (heatText) heatText.textContent  = config.heatText;
 
-                // Re-render menu
+                // Re-render menu and ingredients dynamically
                 renderMenu(flavor);
+                renderIngredients(flavor);
             }
         },
         onComplete: () => {
             // Reset transform cleanly
-            if (spinInner) spinInner.style.transform = 'rotateZ(0deg) scaleY(1)';
-            spinDegZ    = 0;
+            if (spinInner) spinInner.style.transform = 'rotateY(0deg)';
             isSpinning  = false;
         }
     });
@@ -271,11 +261,7 @@ function tick() {
     smooth.x += (mouse.x - smooth.x) * 0.05;
     smooth.y += (mouse.y - smooth.y) * 0.05;
 
-    /*
-     * Mouse tilt is applied to the IMAGE directly (X/Y tilt).
-     * Z-rotation is applied to spinInner by GSAP — we never write rotateZ here.
-     * During spinning, skip the tilt so GSAP has sole control.
-     */
+    // Mouse tilt applied directly to image
     if (productImage && !isSpinning) {
         const ry = smooth.x * 28;
         const rx = -smooth.y * 28;
@@ -385,91 +371,120 @@ const observer = new IntersectionObserver(entries => {
 
 sections.forEach(s => observer.observe(s));
 
-// ─── Menu Data & Rendering ─────────────────────────────────────
+// ─── Menu & Ingredients Data (Localized) ───────────────────────
 const menuData = isArabic ? {
     burger: [
         {
-            name:  'كلاسيك تشيز برجر',
-            desc:  'شريحة لحم أنجوس 100٪، جبن شيدر ذائب، خس، طماطم، صلصة كرافت الخاصة.',
-            price: '12.99 دولار',
+            name:  'برجر الحاشي الفاخر',
+            desc:  'لحم حاشي بلدي طازج يومياً، متبل بخلطة السعدي الخاصة، مع الجبن وجبن الشيدر والجرجير بصلصة التمر العضوية.',
+            price: '٤٥ ريال',
             img:   'assets/burger/burger.png',
         },
         {
-            name:  'دبل سموكي باربيكيو',
-            desc:  'شريحتان مشويتان على اللهب، لحم مقدد مدخن، جبن شيدر مزدوج، حلقات بصل مقرمشة، صلصة باربيكيو.',
-            price: '15.99 دولار',
+            name:  'دبل نجدي مدخن',
+            desc:  'شريحتان من لحم الأنجوس البلدي المشوي على حطب الغضا، جبنة ذائبة مزدوجة، بصل مكرمل، صلصة باربيكيو نجدية.',
+            price: '٥٥ ريال',
             img:   'assets/burger/burger.png',
         },
         {
-            name:  'سبايسي هالبينو برجر',
-            desc:  'شريحة لحم بقري مشوي على اللهب، جبن بيبر جاك، هالبينو طازج، صلصة شيبوتلي أيولي الحارة.',
-            price: '13.49 دولار',
+            name:  'برجر الحجاز الحار',
+            desc:  'شريحة لحم مشوية، جبن بيبر جاك، مع صوص المعبوج الحار الحجازي وشرائح فلفل حار طازجة.',
+            price: '٤٨ ريال',
             img:   'assets/burger/burger.png',
         },
     ],
     donut: [
         {
-            name:  'دونات الشوكولاتة المغطاة',
-            desc:  'تغطية شوكولاتة داكنة غنية، حبيبات سكر ملونة، وعجينة بريوش مخبوزة يدوياً.',
-            price: '3.99 دولار',
+            name:  'دونات الزعفران والهيل الذهبية',
+            desc:  'دونات بريوش هشة ومقلية بلون ذهبي، مغطاة بجلينق الزعفران الفاخر النقيل وكريمة الهيل السعودية.',
+            price: '١٥ ريال',
             img:   'assets/donut/donut.png',
         },
         {
-            name:  'بهجة الفراولة',
-            desc:  'تغطية فراولة حلوة، رقائق شوكولاتة بيضاء، وشرائح فراولة طازجة.',
-            price: '4.49 دولار',
+            name:  'بهجة تمر خلاص وعسل السدر',
+            desc:  'عجينة هشة مغطاة بدبس تمر خلاص الأحساء وعسل السدر الأصلي مع رشة فستق مقرمشة.',
+            price: '١٨ ريال',
             img:   'assets/donut/donut.png',
         },
         {
-            name:  'دونات الكراميل والبراوني',
-            desc:  'دونات مغطاة بفتات البراوني الدافئة وصلصة الكراميل المملح.',
-            price: '4.99 دولار',
+            name:  'دونات الكليجة والكراميل',
+            desc:  'دونات مبتكرة مغمورة بنكهة بهارات الكليجة القصيمية، الليمون الأسود، والكراميل المملح اللذيذ.',
+            price: '١٦ ريال',
             img:   'assets/donut/donut.png',
         },
     ],
 } : {
     burger: [
         {
-            name:  'Classic Cheese Burger',
-            desc:  '100% Angus beef patty, melted cheddar, lettuce, tomato, special craft sauce.',
-            price: '$12.99',
+            name:  'Signature Camel Burger',
+            desc:  'Fresh local camel meat, seasoned with Al-Saadi traditional spices, melted cheese, and dates glaze.',
+            price: '45 SAR',
             img:   'assets/burger/burger.png',
         },
         {
-            name:  'Double Smoky BBQ',
-            desc:  'Two flame-grilled patties, smoked bacon, double cheddar, crispy onion rings, BBQ sauce.',
-            price: '$15.99',
+            name:  'Smoky Najdi BBQ',
+            desc:  'Two flame-grilled Angus beef patties smoked over natural coals, double cheese, and Najdi BBQ sauce.',
+            price: '55 SAR',
             img:   'assets/burger/burger.png',
         },
         {
-            name:  'Spicy Jalapeño Burger',
-            desc:  'Flame-grilled beef patty, pepper jack, fresh jalapeño slices, spicy chipotle aioli.',
-            price: '$13.49',
+            name:  'Spicy Hijazi Burger',
+            desc:  'Flame-grilled beef patty, spicy pepper jack, with Hijazi Maabouj hot chili sauce and jalapeño.',
+            price: '48 SAR',
             img:   'assets/burger/burger.png',
         },
     ],
     donut: [
         {
-            name:  'Glazed Chocolate Donut',
-            desc:  'Rich dark chocolate glaze, colorful sprinkles, soft artisan brioche dough.',
-            price: '$3.99',
+            name:  'Saffron & Cardamom Donut',
+            desc:  'Light brioche donut glazed with organic saffron icing and premium local cardamom cream.',
+            price: '15 SAR',
             img:   'assets/donut/donut.png',
         },
         {
-            name:  'Strawberry Delight',
-            desc:  'Sweet strawberry frosting, white chocolate shavings, fresh strawberry slices.',
-            price: '$4.49',
+            name:  'Khalas Dates & Sidr Honey',
+            desc:  'Glazed donut topped with premium Al-Ahsa Khalas dates syrup, Sidr honey, and crushed pistachios.',
+            price: '18 SAR',
             img:   'assets/donut/donut.png',
         },
         {
-            name:  'Caramel Brownie Donut',
-            desc:  'Glazed donut topped with warm brownie crumble and a salted caramel drizzle.',
-            price: '$4.99',
+            name:  'Kleeja Spice Caramel',
+            desc:  'Innovative donut infused with القصيم (Qassim) Kleeja spices, black lemon, and salted caramel sauce.',
+            price: '16 SAR',
             img:   'assets/donut/donut.png',
         },
     ],
 };
 
+const ingredientsData = isArabic ? {
+    burger: [
+        { emoji: '🥩', title: 'لحم حاشي وبلدي طازج', desc: 'لحم حاشي وأنجوس طازج يومياً من مزارعنا لضمان أعلى جودة وطراوة.' },
+        { emoji: '🧀', title: 'شيدر نجدية ذائبة', desc: 'جبنة شيدر غنية ومعتقة تذوب بمثالية فوق اللحم المشوي لمذاق كريمي فاخر.' },
+        { emoji: '🥬', title: 'خضار القصيم العضوية', desc: 'خضروات وخس مقطوف طازجاً من مزارع القصيم ليمنحك قرمشة طبيعية.' },
+        { emoji: '🌶️', title: 'معبوج السعدي الحار', desc: 'صلصة المعبوج التقليدية الحارة المحضرة يدوياً لإضافة نفحة حجازية حارة ممتازة.' }
+    ],
+    donut: [
+        { emoji: '🌾', title: 'دقيق القمح النقي', desc: 'عجينة بريوش خفيفة مخبوزة يدوياً يومياً لضمان قوام خفيف وذهبي مثالي.' },
+        { emoji: '🍯', title: 'دبس خلاص وعسل السدر', desc: 'كراميل طبيعي فاخر محضر من عسل تمر خلاص الأحساء وعسل السدر الطبيعي.' },
+        { emoji: '🌸', title: 'زعفران نقيل وهيل', desc: 'تغطية كريمية معطرة بالزعفران السعودي الأصلي ولمسة من ماء الورد التراثي.' },
+        { emoji: '🥜', title: 'فستق حلبي محمص', desc: 'فتات فستق مقرمش لإضفاء مظهر ملكي ونكهة مكسرات غنية ومثيرة.' }
+    ]
+} : {
+    burger: [
+        { emoji: '🥩', title: 'Local Camel & Angus Beef', desc: 'Fresh local meat sourced daily from Najdi farms to guarantee premium tenderness.' },
+        { emoji: '🧀', title: 'Melted Najdi Cheddar', desc: 'Rich, aged cheddar cheese melted perfectly over flame-grilled patties for a creamy finish.' },
+        { emoji: '🥬', title: 'Fresh Qassim Vegetables', desc: 'Organic green leaf veggies harvested daily from sustainable Qassim farms.' },
+        { emoji: '🌶️', title: 'Authentic Al-Saadi Maabouj', desc: 'Traditional handcrafted hot chili sauce that adds a bold and fiery Hijazi kick.' }
+    ],
+    donut: [
+        { emoji: '🌾', title: 'Pure Wheat Flour', desc: 'Light and airy brioche dough handcrafted and baked fresh daily for a golden finish.' },
+        { emoji: '🍯', title: 'Khalas Date & Sidr Honey', desc: 'Natural golden glaze made from premium Al-Ahsa Khalas dates and Sidr honey.' },
+        { emoji: '🌸', title: 'Saffron & Rosewater', desc: 'Creamy glaze infused with premium Saudi saffron threads and natural rosewater.' },
+        { emoji: '🥜', title: 'Roasted Pistachios', desc: 'Crunchy roasted pistachios sprinkled over the glaze to complete the royal taste.' }
+    ]
+};
+
+// ─── Dynamic Renderers ──────────────────────────────────────────
 function renderMenu(flavor) {
     const grid = document.querySelector('#menu-grid');
     if (!grid) return;
@@ -506,5 +521,35 @@ function renderMenu(flavor) {
     });
 }
 
+function renderIngredients(flavor) {
+    const grid = document.querySelector('#ingredients-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    (ingredientsData[flavor] || []).forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'glass-card';
+        card.style.opacity   = '0';
+        card.style.transform = 'translateY(24px)';
+
+        card.innerHTML = `
+            <div class="card-emoji">${item.emoji}</div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+        `;
+
+        grid.appendChild(card);
+
+        gsap.to(card, {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            delay: i * 0.1,
+            ease: 'power2.out',
+        });
+    });
+}
+
 // Initial render
 renderMenu('burger');
+renderIngredients('burger');
