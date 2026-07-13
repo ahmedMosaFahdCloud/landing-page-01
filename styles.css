@@ -1399,3 +1399,79 @@ body.menu-open .site-header .header-logo {
   background: var(--accent);
   color: #000;
 }
+
+/* ---------- 15. RTL (Arabic) Overrides & Fonts ---------- */
+html[lang="ar"] {
+  --font-display: 'Amiri', Georgia, serif;
+  --font-brand:   'Cairo', sans-serif;
+  --font-body:    'Cairo', sans-serif;
+}
+
+html[lang="ar"] body {
+  text-align: right;
+  font-family: var(--font-body);
+}
+
+html[lang="ar"] .hero-left {
+  align-items: flex-start;
+  text-align: right;
+}
+
+html[lang="ar"] .side-title {
+  text-align: left;
+}
+
+html[lang="ar"] .taste-layout {
+  text-align: right;
+}
+
+html[lang="ar"] .taste-text {
+  align-items: flex-start;
+}
+
+html[lang="ar"] .section-title--left,
+html[lang="ar"] .section-desc--left {
+  text-align: right;
+}
+
+html[lang="ar"] .btn-icon {
+  transform: scaleX(-1);
+  display: inline-block;
+}
+
+/* Fix Arabic Outline Text Overlapping */
+html[lang="ar"] .title-outline {
+  -webkit-text-stroke: 0px !important;
+  color: var(--text) !important;
+  font-family: var(--font-display) !important;
+  font-style: italic !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+
+/* Language Switcher Button Styling */
+.lang-switch-btn {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-xl);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.lang-switch-btn:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+/* Mobile Nav link lang adjustment */
+.mobile-nav .lang-switch-btn {
+  font-size: 1.2rem;
+  padding: 0.6rem 1.5rem;
+}

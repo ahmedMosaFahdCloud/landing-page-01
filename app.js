@@ -23,6 +23,8 @@ let isSwitching  = false;
 let isSpinning   = false;   // true while Z-axis spin is playing
 let spinDegZ     = 0;       // current accumulated Z degrees on spinInner
 
+const isArabic = document.documentElement.lang === 'ar';
+
 // ─── Flavor Config ─────────────────────────────────────────────
 const flavorConfig = {
     burger: {
@@ -30,9 +32,13 @@ const flavorConfig = {
         midColor:      '#78350f',
         outerColor:    '#0a0806',
         imageSrc:      'assets/burger/burger.png',
-        imageAlt:      'Gourmet Burger 3D Render',
-        mainTitleHTML: `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Burger</span>`,
-        sideTitleHTML: `<span class="title-outline">Flawlessly</span><br>Grilled`,
+        imageAlt:      isArabic ? 'جراند برجر مشوي على اللهب' : 'Gourmet Burger 3D Render',
+        mainTitleHTML: isArabic 
+            ? `<span class="title-outline">برجر</span><br><span class="title-gradient">فاخر</span>`
+            : `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Burger</span>`,
+        sideTitleHTML: isArabic 
+            ? `<span class="title-outline">مشوي</span><br>بمثالية`
+            : `<span class="title-outline">Flawlessly</span><br>Grilled`,
         themeClass:    'burger-theme',
         heatWidth:     '45%',
         heatText:      '45%',
@@ -44,12 +50,16 @@ const flavorConfig = {
         midColor:      '#831843',
         outerColor:    '#0a0806',
         imageSrc:      'assets/donut/donut.png',
-        imageAlt:      'Glazed Donut 3D Render',
-        mainTitleHTML: `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Donut</span>`,
-        sideTitleHTML: `<span class="title-outline">Sweetly</span><br>Glazed`,
+        imageAlt:      isArabic ? 'دونات كرافت محلاة ومزينة' : 'Glazed Donut 3D Render',
+        mainTitleHTML: isArabic 
+            ? `<span class="title-outline">دونات</span><br><span class="title-gradient">فاخرة</span>`
+            : `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Donut</span>`,
+        sideTitleHTML: isArabic 
+            ? `<span class="title-outline">محلاة</span><br>بالكامل`
+            : `<span class="title-outline">Sweetly</span><br>Glazed`,
         themeClass:    'donut-theme',
         heatWidth:     '10%',
-        heatText:      'Sweet',
+        heatText:      isArabic ? 'حلو' : 'Sweet',
         getBerry:      (i) => i % 2 === 0 ? 'assets/donut/cherry.png' : 'assets/donut/chocolate-curl.png',
         leafSrc:       'assets/donut/cherry.png',
     }
@@ -104,21 +114,20 @@ async function switchFlavor(flavor) {
 
     function applySpinTransform(deg) {
         if (!spinInner) return;
-        // Use rotateZ for true Z-axis. Combine with slight scaleY wobble for depth.
-        const scaleY = 0.92 + Math.abs(Math.cos((deg * Math.PI) / 180)) * 0.08;
-        spinInner.style.transform = `rotateZ(${deg}deg) scaleY(${scaleY})`;
+        // Use rotateY for a true 3D horizontal coin flip (3D Y-axis spin)
+        spinInner.style.transform = `rotateY(${deg}deg)`;
     }
 
     gsap.to(spinObj, {
-        deg: 720,           // two full Z rotations
+        deg: 720,           // two full horizontal flips
         duration: 1.4,
         ease: 'power3.inOut',
         onUpdate: function () {
             const d = spinObj.deg;
             applySpinTransform(d);
 
-            // Swap image src at the 180° point (edge-on, minimum visible area)
-            if (!swapDone && d >= 180) {
+            // Swap image src at 270° (when the product is perpendicular/invisible)
+            if (!swapDone && d >= 270) {
                 swapDone = true;
 
                 // Swap theme classes
@@ -377,7 +386,48 @@ const observer = new IntersectionObserver(entries => {
 sections.forEach(s => observer.observe(s));
 
 // ─── Menu Data & Rendering ─────────────────────────────────────
-const menuData = {
+const menuData = isArabic ? {
+    burger: [
+        {
+            name:  'كلاسيك تشيز برجر',
+            desc:  'شريحة لحم أنجوس 100٪، جبن شيدر ذائب، خس، طماطم، صلصة كرافت الخاصة.',
+            price: '12.99 دولار',
+            img:   'assets/burger/burger.png',
+        },
+        {
+            name:  'دبل سموكي باربيكيو',
+            desc:  'شريحتان مشويتان على اللهب، لحم مقدد مدخن، جبن شيدر مزدوج، حلقات بصل مقرمشة، صلصة باربيكيو.',
+            price: '15.99 دولار',
+            img:   'assets/burger/burger.png',
+        },
+        {
+            name:  'سبايسي هالبينو برجر',
+            desc:  'شريحة لحم بقري مشوي على اللهب، جبن بيبر جاك، هالبينو طازج، صلصة شيبوتلي أيولي الحارة.',
+            price: '13.49 دولار',
+            img:   'assets/burger/burger.png',
+        },
+    ],
+    donut: [
+        {
+            name:  'دونات الشوكولاتة المغطاة',
+            desc:  'تغطية شوكولاتة داكنة غنية، حبيبات سكر ملونة، وعجينة بريوش مخبوزة يدوياً.',
+            price: '3.99 دولار',
+            img:   'assets/donut/donut.png',
+        },
+        {
+            name:  'بهجة الفراولة',
+            desc:  'تغطية فراولة حلوة، رقائق شوكولاتة بيضاء، وشرائح فراولة طازجة.',
+            price: '4.49 دولار',
+            img:   'assets/donut/donut.png',
+        },
+        {
+            name:  'دونات الكراميل والبراوني',
+            desc:  'دونات مغطاة بفتات البراوني الدافئة وصلصة الكراميل المملح.',
+            price: '4.99 دولار',
+            img:   'assets/donut/donut.png',
+        },
+    ],
+} : {
     burger: [
         {
             name:  'Classic Cheese Burger',
@@ -431,6 +481,7 @@ function renderMenu(flavor) {
         card.style.opacity   = '0';
         card.style.transform = 'translateY(24px)';
 
+        const btnText = isArabic ? 'أضف للطلب' : 'Add to Order';
         card.innerHTML = `
             <div class="menu-card-img-wrap">
                 <img class="menu-card-img" src="${item.img}" alt="${item.name}" />
@@ -439,7 +490,7 @@ function renderMenu(flavor) {
             <p class="menu-card-desc">${item.desc}</p>
             <div class="menu-card-footer">
                 <span class="menu-card-price">${item.price}</span>
-                <button class="menu-card-btn">Add to Order</button>
+                <button class="menu-card-btn">${btnText}</button>
             </div>
         `;
 
