@@ -1,501 +1,459 @@
-const productImage = document.querySelector('#product-image');
-const berriesFG = document.querySelector('.berries-container');
-const berriesBG = document.querySelector('.berries-container-bg');
-const leavesBG = document.querySelector('.leaves-container');
-const allBerries = document.querySelectorAll('.berry');
-const cards = document.querySelectorAll('.card');
-let isSwitching = false;
-let switchSpin = 0;
+/* ============================================================
+   ATELIER CRAFT — app.js
+   Pure Vanilla JS, no framework dependencies
+   ============================================================ */
 
+'use strict';
+
+// ─── DOM References ────────────────────────────────────────────
+const productImage   = document.querySelector('#product-image');
+const spinInner      = document.querySelector('#product-spin-inner');   // Z-spin wrapper
+const berriesFG      = document.querySelector('.berries-container');
+const berriesBG      = document.querySelector('.berries-container-bg');
+const leavesBG       = document.querySelector('.leaves-container');
+const allBerries     = document.querySelectorAll('.berry');
+const flavorCards    = document.querySelectorAll('.flavor-card');
+const headerEl       = document.querySelector('#site-header');
+const hamburgerBtn   = document.querySelector('#hamburger-btn');
+const mobileMenu     = document.querySelector('#mobile-menu');
+const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+const heroCenter     = document.querySelector('.hero-center');
+
+let isSwitching  = false;
+let isSpinning   = false;   // true while Z-axis spin is playing
+let spinDegZ     = 0;       // current accumulated Z degrees on spinInner
+
+// ─── Flavor Config ─────────────────────────────────────────────
 const flavorConfig = {
     burger: {
-        innerColor: '#c2410c',
-        midColor: '#78350f',
-        outerColor: '#1c1917',
-        imageSrc: 'assets/burger/burger.png',
-        imageAlt: 'Gourmet Burger 3D Render',
-        mainTitle: '<span class="outline text-transparent">Gourmet</span><br><span class="bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">Burger</span>',
-        sideTitle: '<span class="outline">Flawlessly</span><br>Grilled',
-        themeClass: 'burger-theme',
-        heatWidth: '45%',
-        heatText: '45%',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/burger/tomato.png' : 'assets/burger/onion.png',
-        leafSrc: 'assets/burger/lettuce.png'
+        innerColor:    '#c2410c',
+        midColor:      '#78350f',
+        outerColor:    '#0a0806',
+        imageSrc:      'assets/burger/burger.png',
+        imageAlt:      'Gourmet Burger 3D Render',
+        mainTitleHTML: `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Burger</span>`,
+        sideTitleHTML: `<span class="title-outline">Flawlessly</span><br>Grilled`,
+        themeClass:    'burger-theme',
+        heatWidth:     '45%',
+        heatText:      '45%',
+        getBerry:      (i) => i % 2 === 0 ? 'assets/burger/tomato.png' : 'assets/burger/onion.png',
+        leafSrc:       'assets/burger/lettuce.png',
     },
     donut: {
-        innerColor: '#db2777',
-        midColor: '#831843',
-        outerColor: '#1c1917',
-        imageSrc: 'assets/donut/donut.png',
-        imageAlt: 'Glazed Donut 3D Render',
-        mainTitle: '<span class="outline text-transparent">Gourmet</span><br><span class="bg-gradient-to-r from-white via-pink-100 to-pink-300 bg-clip-text text-transparent">Donut</span>',
-        sideTitle: '<span class="outline">Sweetly</span><br>Glazed',
-        themeClass: 'donut-theme',
-        heatWidth: '10%',
-        heatText: 'Sweet',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/donut/cherry.png' : 'assets/donut/chocolate-curl.png',
-        leafSrc: 'assets/donut/cherry.png'
+        innerColor:    '#db2777',
+        midColor:      '#831843',
+        outerColor:    '#0a0806',
+        imageSrc:      'assets/donut/donut.png',
+        imageAlt:      'Glazed Donut 3D Render',
+        mainTitleHTML: `<span class="title-outline">Gourmet</span><br><span class="title-gradient">Donut</span>`,
+        sideTitleHTML: `<span class="title-outline">Sweetly</span><br>Glazed`,
+        themeClass:    'donut-theme',
+        heatWidth:     '10%',
+        heatText:      'Sweet',
+        getBerry:      (i) => i % 2 === 0 ? 'assets/donut/cherry.png' : 'assets/donut/chocolate-curl.png',
+        leafSrc:       'assets/donut/cherry.png',
     }
 };
 
-const getBerrySrc = (flavor, index) => {
-    const config = flavorConfig[flavor] || flavorConfig.burger;
-    return config.getBerry(index);
-};
-
-// Preload images
-const preloadedImages = [
-    'assets/burger/burger.png',
-    'assets/burger/tomato.png',
-    'assets/burger/onion.png',
-    'assets/burger/lettuce.png',
-    'assets/donut/donut.png',
-    'assets/donut/cherry.png',
+// ─── Preload Images ────────────────────────────────────────────
+[
+    'assets/burger/burger.png', 'assets/burger/tomato.png',
+    'assets/burger/onion.png',  'assets/burger/lettuce.png',
+    'assets/donut/donut.png',   'assets/donut/cherry.png',
     'assets/donut/chocolate-curl.png'
-];
-preloadedImages.forEach(src => {
-    const img = new Image();
-    img.src = src;
-});
+].forEach(src => { const img = new Image(); img.src = src; });
 
-cards.forEach(card => {
-    card.addEventListener('click', () => {
-        if (isSwitching) return;
-        cards.forEach(c => c.classList.remove('active'));
-        card.classList.add('active');
-        const flavor = card.dataset.flavor;
-        switchFlavor(flavor);
-    });
-});
-
-const navArrows = document.querySelectorAll('.nav-arrow');
-navArrows.forEach(arrow => {
-    arrow.addEventListener('click', () => {
-        if (isSwitching) return;
-        const activeCard = document.querySelector('.card.active');
-        if (!activeCard) return;
-        
-        let nextCard = activeCard.nextElementSibling;
-        if (!nextCard || !nextCard.classList.contains('card')) {
-            nextCard = activeCard.parentElement.firstElementChild;
-        }
-        
-        if (nextCard && nextCard.classList.contains('card')) {
-            cards.forEach(c => c.classList.remove('active'));
-            nextCard.classList.add('active');
-            const flavor = nextCard.dataset.flavor;
-            switchFlavor(flavor);
-        }
-    });
-});
-
+// ─── Flavor Switch ─────────────────────────────────────────────
+/*
+ * Strategy: TWO separate animated elements.
+ *   • spinInner  — rotates on Z-axis (the "coin spin").
+ *                  Image is ALWAYS visible; no blur.
+ *                  Image src is swapped exactly at the halfway point (180°)
+ *                  when spinInner is edge-on (scaleX ≈ 0).
+ *   • productImg — receives mouse-tilt X/Y via requestAnimationFrame
+ *                  (paused during spin, resumed after).
+ *
+ * Total spin: 720° (2 full rotations) for a satisfying Z-axis effect.
+ * Phase 1: 0° → 360°  (spin in, ease-in)
+ * Src swap at ~180° (first half-turn → edge-on → imperceptible swap)
+ * Phase 2: 360° → 720° (spin out, back.out for bounce)
+ */
 async function switchFlavor(flavor) {
     if (isSwitching) return;
     const config = flavorConfig[flavor];
     if (!config) return;
-    isSwitching = true;
-    
-    const body = document.body;
-    const berries = document.querySelectorAll('.berry');
-    const heroCenter = document.querySelector('.hero-center');
 
+    isSwitching = true;
+    isSpinning  = true;
+
+    const body   = document.body;
+    const berries = document.querySelectorAll('.berry');
+
+    /* ---- Background theme transition ---- */
     gsap.to(body, {
         '--bg-inner': config.innerColor,
-        '--bg-mid': config.midColor,
+        '--bg-mid':   config.midColor,
         '--bg-outer': config.outerColor,
-        duration: 1.5,
-        ease: 'power2.inOut'
+        duration: 1.4,
+        ease: 'power2.inOut',
     });
 
-    const spinObj = { val: 0, blur: 0 };
+    /* ---- Z-axis spin (720°, no blur, image always visible) ---- */
+    const spinObj = { deg: 0 };
+    let swapDone  = false;
+
+    function applySpinTransform(deg) {
+        if (!spinInner) return;
+        // Use rotateZ for true Z-axis. Combine with slight scaleY wobble for depth.
+        const scaleY = 0.92 + Math.abs(Math.cos((deg * Math.PI) / 180)) * 0.08;
+        spinInner.style.transform = `rotateZ(${deg}deg) scaleY(${scaleY})`;
+    }
+
     gsap.to(spinObj, {
-        val: 360,
-        blur: 15,
-        duration: 0.6,
-        ease: 'power2.in',
-        onUpdate: () => {
-            switchSpin = spinObj.val;
-            if (productImage) {
-                productImage.style.filter = `blur(${spinObj.blur}px)`;
+        deg: 720,           // two full Z rotations
+        duration: 1.4,
+        ease: 'power3.inOut',
+        onUpdate: function () {
+            const d = spinObj.deg;
+            applySpinTransform(d);
+
+            // Swap image src at the 180° point (edge-on, minimum visible area)
+            if (!swapDone && d >= 180) {
+                swapDone = true;
+
+                // Swap theme classes
+                Object.values(flavorConfig).forEach(c => body.classList.remove(c.themeClass));
+                body.classList.add(config.themeClass);
+
+                // Swap product image
+                if (productImage) {
+                    productImage.src = config.imageSrc;
+                    productImage.alt = config.imageAlt;
+                }
+
+                // Swap leaves
+                document.querySelectorAll('.leaf').forEach(l => { l.src = config.leafSrc; });
+
+                // Swap hero title
+                const mainTitle = document.querySelector('#main-title');
+                if (mainTitle) mainTitle.innerHTML = config.mainTitleHTML;
+
+                // Swap side title
+                const sideTitle = document.querySelector('.side-title');
+                if (sideTitle) sideTitle.innerHTML = config.sideTitleHTML;
+
+                // Swap heat meter
+                const heatFill = document.querySelector('#heat-meter-fill');
+                const heatText = document.querySelector('#heat-text');
+                if (heatFill) heatFill.style.width = config.heatWidth;
+                if (heatText) heatText.textContent  = config.heatText;
+
+                // Re-render menu
+                renderMenu(flavor);
             }
         },
-        onComplete: async () => {
-            // Remove old theme classes and add the new one
-            Object.keys(flavorConfig).forEach(f => {
-                body.classList.remove(flavorConfig[f].themeClass);
-            });
-            body.classList.add(config.themeClass);
-            
-            if (productImage) {
-                productImage.src = config.imageSrc;
-                productImage.alt = config.imageAlt;
-            }
-            
-            // Dynamically swap the background leaves
-            document.querySelectorAll('.leaf').forEach(leaf => {
-                leaf.src = config.leafSrc;
-            });
-            
-            // Dynamically swap the menu items
-            renderMenu(flavor);
-            
-            const mainTitle = document.querySelector('#main-title');
-            if (mainTitle && config.mainTitle) {
-                mainTitle.innerHTML = config.mainTitle;
-            }
-            
-            const sideTitle = document.querySelector('.side-title');
-            if (sideTitle) {
-                sideTitle.innerHTML = config.sideTitle;
-            }
-            
-            const heatMeter = document.querySelector('#heat-meter-fill');
-            if (heatMeter) heatMeter.style.width = config.heatWidth;
-            const heatMeterHeader = heatMeter ? heatMeter.parentElement.previousElementSibling : null;
-            if (heatMeterHeader) heatMeterHeader.lastElementChild.textContent = config.heatText;
-
-            gsap.to(spinObj, {
-                val: 720,
-                blur: 0,
-                duration: 1.5,
-                ease: 'back.out(0.7)',
-                onUpdate: () => {
-                    switchSpin = spinObj.val;
-                    if (productImage) {
-                        productImage.style.filter = `blur(${spinObj.blur}px)`;
-                    }
-                },
-                onComplete: () => {
-                    switchSpin = 0;
-                    if (productImage) {
-                        productImage.style.filter = 'none';
-                    }
-                }
-            });
+        onComplete: () => {
+            // Reset transform cleanly
+            if (spinInner) spinInner.style.transform = 'rotateZ(0deg) scaleY(1)';
+            spinDegZ    = 0;
+            isSpinning  = false;
         }
     });
 
-    let completedBerries = 0;
+    /* ---- Berry collapse → swap → explode ---- */
+    let done = 0;
     berries.forEach((berry, idx) => {
-        const bW = berry.offsetWidth / 2;
+        const bW = berry.offsetWidth  / 2;
         const bH = berry.offsetHeight / 2;
-        const centerX = (window.innerWidth / 2 - berry.offsetLeft - bW);
-        const centerY = (window.innerHeight / 2 - berry.offsetTop - bH);
+        const cx = window.innerWidth  / 2 - berry.offsetLeft - bW;
+        const cy = window.innerHeight / 2 - berry.offsetTop  - bH;
+        const startAngle = parseFloat(berry.dataset.angle)  || 0;
+        const baseX      = parseFloat(berry.dataset.baseX)  || 0;
+        const baseY      = parseFloat(berry.dataset.baseY)  || 0;
+        const nextX      = (Math.random() - 0.5) * 200;
+        const nextY      = (Math.random() - 0.5) * 200;
 
-        const startAngle = parseFloat(berry.dataset.angle) || 0;
-        const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
-        const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
+        gsap.set(berry, { rotation: startAngle, x: baseX, y: baseY });
 
-        const nextBaseX = (Math.random() - 0.5) * 200;
-        const nextBaseY = (Math.random() - 0.5) * 200;
-
-        gsap.set(berry, {
-            rotation: startAngle,
-            x: currentBaseX,
-            y: currentBaseY
-        });
-
-        const berryTl = gsap.timeline();
-
-        berryTl.to(berry, {
-            x: centerX,
-            y: centerY,
-            rotation: startAngle + 45,
-            scale: 0.1,
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power2.in',
-            onComplete: () => {
-                berry.src = getBerrySrc(flavor, idx);
-                heroCenter.style.zIndex = 50;
-            }
-        })
-        .to(berry, {
-            duration: 0.3
-        })
-        .to(berry, {
-            onStart: () => {
-                heroCenter.style.zIndex = 1;
-            },
-            x: nextBaseX,
-            y: nextBaseY,
-            rotation: startAngle + 90,
-            scale: 1,
-            opacity: 1,
-            duration: 0.9,
-            ease: 'back.out(1.5)',
-            onComplete: () => {
-                berry.dataset.angle = startAngle + 90;
-                berry.dataset.baseX = nextBaseX;
-                berry.dataset.baseY = nextBaseY;
-                berry.dataset.rx = 0;
-                berry.dataset.ry = 0;
-
-                completedBerries++;
-                if (completedBerries === berries.length) {
-                    isSwitching = false;
+        gsap.timeline()
+            .to(berry, {
+                x: cx, y: cy,
+                rotation: startAngle + 45,
+                scale: 0.1, opacity: 0,
+                duration: 0.5, ease: 'power2.in',
+                onComplete: () => {
+                    berry.src = config.getBerry(idx);
+                    if (heroCenter) heroCenter.style.zIndex = 50;
                 }
-            }
-        });
+            })
+            .to(berry, { duration: 0.3 })
+            .to(berry, {
+                x: nextX, y: nextY,
+                rotation: startAngle + 90,
+                scale: 1, opacity: 1,
+                duration: 0.9, ease: 'back.out(1.5)',
+                onStart: () => { if (heroCenter) heroCenter.style.zIndex = 1; },
+                onComplete: () => {
+                    berry.dataset.angle = startAngle + 90;
+                    berry.dataset.baseX = nextX;
+                    berry.dataset.baseY = nextY;
+                    berry.dataset.rx    = 0;
+                    berry.dataset.ry    = 0;
+                    if (++done === berries.length) isSwitching = false;
+                }
+            });
     });
 }
 
-allBerries.forEach((b, i) => {
-    b.src = getBerrySrc('burger', i);
-    b.dataset.rx = 0; b.dataset.ry = 0; b.dataset.angle = Math.random() * 360;
-    b.dataset.baseX = 0; b.dataset.baseY = 0;
-    b.dataset.targetRx = 0; b.dataset.targetRy = 0;
+// ─── Flavor Card Clicks ────────────────────────────────────────
+flavorCards.forEach(card => {
+    card.addEventListener('click', () => {
+        if (isSwitching) return;
+        flavorCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        switchFlavor(card.dataset.flavor);
+    });
 });
 
-let mouse = { x: 0, y: 0, px: 0, py: 0 };
-let currentMouse = { x: 0, y: 0 };
+// Arrow buttons cycle through cards
+document.querySelectorAll('.nav-arrow').forEach(arrow => {
+    arrow.addEventListener('click', () => {
+        if (isSwitching) return;
+        const active = document.querySelector('.flavor-card.active');
+        if (!active) return;
+        let next = active.nextElementSibling;
+        if (!next || !next.classList.contains('flavor-card')) {
+            next = document.querySelector('.flavor-card');
+        }
+        if (next) {
+            flavorCards.forEach(c => c.classList.remove('active'));
+            next.classList.add('active');
+            switchFlavor(next.dataset.flavor);
+        }
+    });
+});
 
-window.addEventListener('mousemove', (e) => {
-    mouse.x = (e.clientX / window.innerWidth) - 0.5;
-    mouse.y = (e.clientY / window.innerHeight) - 0.5;
+// ─── Berry / Leaf Initialisation ──────────────────────────────
+allBerries.forEach((b, i) => {
+    b.src              = flavorConfig.burger.getBerry(i);
+    b.dataset.rx       = 0;
+    b.dataset.ry       = 0;
+    b.dataset.baseX    = 0;
+    b.dataset.baseY    = 0;
+    b.dataset.angle    = Math.random() * 360;
+    b.dataset.targetRx = 0;
+    b.dataset.targetRy = 0;
+});
+
+// ─── Mouse Parallax ────────────────────────────────────────────
+let mouse  = { x: 0, y: 0, px: 0, py: 0 };
+let smooth = { x: 0, y: 0 };
+
+window.addEventListener('mousemove', e => {
+    mouse.x  = e.clientX / window.innerWidth  - 0.5;
+    mouse.y  = e.clientY / window.innerHeight - 0.5;
     mouse.px = e.clientX;
     mouse.py = e.clientY;
 });
 
-function animate() {
+// ─── Animation Loop ────────────────────────────────────────────
+function tick() {
     const time = Date.now() * 0.001;
-    currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-    currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
+    smooth.x += (mouse.x - smooth.x) * 0.05;
+    smooth.y += (mouse.y - smooth.y) * 0.05;
 
-    if (productImage) {
-        const rotateY = currentMouse.x * 35;
-        const rotateX = -currentMouse.y * 35;
-        const translateZ = 30;
-        productImage.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) rotateZ(${switchSpin}deg) translateZ(${translateZ}px)`;
+    /*
+     * Mouse tilt is applied to the IMAGE directly (X/Y tilt).
+     * Z-rotation is applied to spinInner by GSAP — we never write rotateZ here.
+     * During spinning, skip the tilt so GSAP has sole control.
+     */
+    if (productImage && !isSpinning) {
+        const ry = smooth.x * 28;
+        const rx = -smooth.y * 28;
+        productImage.style.transform =
+            `rotateY(${ry}deg) rotateX(${rx}deg) translateZ(30px)`;
     }
 
-    berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
-    berriesBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
-    leavesBG.style.transform = `translate(${currentMouse.x * -15}px, ${currentMouse.y * -15}px)`;
+    // Parallax layers
+    if (berriesFG) berriesFG.style.transform = `translate(${smooth.x * 60}px, ${smooth.y * 60}px)`;
+    if (berriesBG) berriesBG.style.transform = `translate(${smooth.x * -30}px, ${smooth.y * -30}px)`;
+    if (leavesBG)  leavesBG.style.transform  = `translate(${smooth.x * -15}px, ${smooth.y * -15}px)`;
 
+    // Berry floating + mouse repulsion
     if (!isSwitching) {
         allBerries.forEach((berry, i) => {
-            const berryRect = berry.getBoundingClientRect();
-            const berryX = berryRect.left + berryRect.width / 2;
-            const berryY = berryRect.top + berryRect.height / 2;
+            const rect = berry.getBoundingClientRect();
+            const bx   = rect.left + rect.width  / 2;
+            const by   = rect.top  + rect.height / 2;
+            const dx   = mouse.px - bx;
+            const dy   = mouse.py - by;
+            const dist = Math.hypot(dx, dy);
 
-            const diffX = mouse.px - berryX;
-            const diffY = mouse.py - berryY;
-            const distance = Math.sqrt(diffX * diffX + diffY * diffY);
-
-            let targetRx = 0, targetRy = 0, speedMult = 1;
-
-            if (distance < 400) {
-                const force = (400 - distance) / 400;
-                targetRx = (diffX / distance) * force * -80;
-                targetRy = (diffY / distance) * force * -80;
-                speedMult = 1 + force * 5;
+            let trx = 0, try_ = 0;
+            if (dist < 400 && dist > 0) {
+                const f = (400 - dist) / 400;
+                trx  = (dx / dist) * f * -80;
+                try_ = (dy / dist) * f * -80;
             }
 
-            let rx = parseFloat(berry.dataset.rx) || 0;
-            let ry = parseFloat(berry.dataset.ry) || 0;
+            let rx    = parseFloat(berry.dataset.rx)    || 0;
+            let ry    = parseFloat(berry.dataset.ry)    || 0;
             let angle = parseFloat(berry.dataset.angle) || 0;
             let baseX = parseFloat(berry.dataset.baseX) || 0;
             let baseY = parseFloat(berry.dataset.baseY) || 0;
 
-            rx += (targetRx - rx) * 0.1;
-            ry += (targetRy - ry) * 0.1;
-            angle += 0.2 * speedMult;
+            rx    += (trx  - rx)  * 0.1;
+            ry    += (try_ - ry)  * 0.1;
+            angle += 0.2;
 
-            berry.dataset.rx = rx;
-            berry.dataset.ry = ry;
+            berry.dataset.rx    = rx;
+            berry.dataset.ry    = ry;
             berry.dataset.angle = angle;
 
-            const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9];
-            const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
-            const floatY = Math.sin(phase) * 15;
-            const floatAngle = Math.cos(phase) * 6;
+            const dur      = [5,7,6,8,5.5,6.5,9,11,10][i % 9];
+            const phase    = (time + i * 0.7) * (Math.PI * 2 / dur);
+            const floatY   = Math.sin(phase) * 15;
+            const floatAng = Math.cos(phase) * 6;
 
-            berry.style.transform = `translate(calc(${rx + baseX}px), calc(${ry + baseY}px + ${floatY}px)) rotate(calc(${angle}deg + ${floatAngle}deg))`;
+            berry.style.transform =
+                `translate(${rx + baseX}px, ${ry + baseY + floatY}px) rotate(${angle + floatAng}deg)`;
         });
     }
 
+    // Leaf floating
     document.querySelectorAll('.leaf').forEach((leaf, i) => {
-        const dur = 10 + i * 2;
+        const dur   = 10 + i * 2;
         const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
-        const floatY = Math.sin(phase) * 20;
-        const floatX = Math.cos(phase * 0.5) * 15;
-        const floatAngle = Math.sin(phase * 0.3) * 15;
-        leaf.style.transform = `translate(${floatX}px, ${floatY}px) rotate(${floatAngle}deg)`;
+        const fy    = Math.sin(phase) * 20;
+        const fx    = Math.cos(phase * 0.5) * 15;
+        const fa    = Math.sin(phase * 0.3) * 15;
+        leaf.style.transform = `translate(${fx}px, ${fy}px) rotate(${fa}deg)`;
     });
 
-    requestAnimationFrame(animate);
+    requestAnimationFrame(tick);
 }
 
-animate();
+tick();
 
-// Intersection Observer for Active Nav State during scroll
-const sections = document.querySelectorAll('section');
-const navItems = document.querySelectorAll('.nav-item');
-const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
-
-const observerOptions = {
-    root: null,
-    rootMargin: '-30% 0px -50% 0px',
-    threshold: 0
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            
-            // Highlight Desktop Nav Items
-            navItems.forEach(item => {
-                if (item.getAttribute('href') === `#${id}`) {
-                    item.classList.add('active');
-                } else {
-                    item.classList.remove('active');
-                }
-            });
-            
-            // Highlight Mobile Nav Items
-            mobileNavItems.forEach(item => {
-                if (item.getAttribute('href') === `#${id}`) {
-                    item.classList.add('active');
-                } else {
-                    item.classList.remove('active');
-                }
-            });
-        }
-    });
-}, observerOptions);
-
-sections.forEach(section => {
-    observer.observe(section);
-});
-
-// Mobile Hamburger Menu Toggling
-const menuToggleBtn = document.querySelector('.menu-toggle-btn');
-const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
-
-if (menuToggleBtn && mobileMenuOverlay) {
-    menuToggleBtn.addEventListener('click', () => {
-        menuToggleBtn.classList.toggle('open');
-        mobileMenuOverlay.classList.toggle('open');
-        
-        // Prevent body scroll when menu is open
-        if (mobileMenuOverlay.classList.contains('open')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-    });
-}
-
-// Close mobile overlay on clicking any mobile nav link
-mobileNavItems.forEach(item => {
-    item.addEventListener('click', () => {
-        if (menuToggleBtn && mobileMenuOverlay) {
-            menuToggleBtn.classList.remove('open');
-            mobileMenuOverlay.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-    });
-});
-
-// Toggle .scrolled class on header when page scrolls
-const headerEl = document.querySelector('.header');
+// ─── Header Scroll Shrink ──────────────────────────────────────
 if (headerEl) {
-    const checkScroll = () => {
-        if (window.scrollY > 20) {
-            headerEl.classList.add('scrolled');
-        } else {
-            headerEl.classList.remove('scrolled');
-        }
-    };
-    window.addEventListener('scroll', checkScroll);
-    checkScroll(); // Check on load
+    const onScroll = () => headerEl.classList.toggle('scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
-// Menu Database and Dynamic Rendering
+// ─── Mobile Menu Toggle ────────────────────────────────────────
+if (hamburgerBtn && mobileMenu) {
+    hamburgerBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+        hamburgerBtn.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            hamburgerBtn.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    });
+}
+
+// ─── Active Nav on Scroll (Intersection Observer) ──────────────
+const sections     = document.querySelectorAll('section[id]');
+const desktopLinks = document.querySelectorAll('.nav-link');
+const allNavLinks  = [...desktopLinks, ...mobileNavLinks];
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        allNavLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+        });
+    });
+}, { rootMargin: '-30% 0px -50% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// ─── Menu Data & Rendering ─────────────────────────────────────
 const menuData = {
     burger: [
         {
-            name: "Classic Cheese Burger",
-            description: "100% Angus beef patty, melted cheddar, lettuce, tomato, special craft sauce.",
-            price: "$12.99",
-            image: "assets/burger/burger.png"
+            name:  'Classic Cheese Burger',
+            desc:  '100% Angus beef patty, melted cheddar, lettuce, tomato, special craft sauce.',
+            price: '$12.99',
+            img:   'assets/burger/burger.png',
         },
         {
-            name: "Double Smoky BBQ",
-            description: "Two flame-grilled patties, smoked bacon, double cheddar, crispy onion rings, BBQ sauce.",
-            price: "$15.99",
-            image: "assets/burger/burger.png"
+            name:  'Double Smoky BBQ',
+            desc:  'Two flame-grilled patties, smoked bacon, double cheddar, crispy onion rings, BBQ sauce.',
+            price: '$15.99',
+            img:   'assets/burger/burger.png',
         },
         {
-            name: "Spicy Jalapeno Burger",
-            description: "Flame-grilled beef patty, pepper jack, fresh jalapeno slices, spicy chipotle aioli.",
-            price: "$13.49",
-            image: "assets/burger/burger.png"
-        }
+            name:  'Spicy Jalapeño Burger',
+            desc:  'Flame-grilled beef patty, pepper jack, fresh jalapeño slices, spicy chipotle aioli.',
+            price: '$13.49',
+            img:   'assets/burger/burger.png',
+        },
     ],
     donut: [
         {
-            name: "Glazed Chocolate Donut",
-            description: "Rich dark chocolate glaze, colorful sprinkles, soft artisan brioche dough.",
-            price: "$3.99",
-            image: "assets/donut/donut.png"
+            name:  'Glazed Chocolate Donut',
+            desc:  'Rich dark chocolate glaze, colorful sprinkles, soft artisan brioche dough.',
+            price: '$3.99',
+            img:   'assets/donut/donut.png',
         },
         {
-            name: "Strawberry Delight",
-            description: "Sweet strawberry frosting, white chocolate shavings, fresh strawberry slices.",
-            price: "$4.49",
-            image: "assets/donut/donut.png"
+            name:  'Strawberry Delight',
+            desc:  'Sweet strawberry frosting, white chocolate shavings, fresh strawberry slices.',
+            price: '$4.49',
+            img:   'assets/donut/donut.png',
         },
         {
-            name: "Caramel Brownie Donut",
-            description: "Glazed donut topped with warm brownie crumble and a salted caramel drizzle.",
-            price: "$4.99",
-            image: "assets/donut/donut.png"
-        }
-    ]
+            name:  'Caramel Brownie Donut',
+            desc:  'Glazed donut topped with warm brownie crumble and a salted caramel drizzle.',
+            price: '$4.99',
+            img:   'assets/donut/donut.png',
+        },
+    ],
 };
 
 function renderMenu(flavor) {
-    const menuGrid = document.querySelector('#menu-grid');
-    if (!menuGrid) return;
-    
-    // Clear current items
-    menuGrid.innerHTML = '';
-    
-    const items = menuData[flavor] || [];
-    items.forEach((item, index) => {
+    const grid = document.querySelector('#menu-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    (menuData[flavor] || []).forEach((item, i) => {
         const card = document.createElement('div');
-        card.className = 'group p-8 text-center flex flex-col gap-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-accent hover:-translate-y-2 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300 relative overflow-hidden';
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        
+        card.className = 'menu-card';
+        card.style.opacity   = '0';
+        card.style.transform = 'translateY(24px)';
+
         card.innerHTML = `
-            <div class="w-full max-w-[180px] h-[180px] mx-auto flex items-center justify-center relative">
-                <img class="w-full h-auto max-h-[170px] object-contain transition-transform duration-500 will-change-transform mix-blend-screen filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.4)] group-hover:scale-110 group-hover:rotate-6" src="${item.image}" alt="${item.name}">
+            <div class="menu-card-img-wrap">
+                <img class="menu-card-img" src="${item.img}" alt="${item.name}" />
             </div>
-            <h3 class="font-display font-bold text-2xl text-white">${item.name}</h3>
-            <p class="text-white/60 text-sm leading-relaxed flex-grow">${item.description}</p>
-            <div class="flex items-center justify-between w-full mt-4 border-t border-white/5 pt-4">
-                <span class="font-display font-black text-2xl text-accent">${item.price}</span>
-                <button class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-accent hover:text-black border border-white/10 hover:border-accent text-white font-semibold text-xs tracking-wider uppercase cursor-pointer transition-all hover:-translate-y-0.5 shadow-md">Add to Order</button>
+            <h3 class="menu-card-name">${item.name}</h3>
+            <p class="menu-card-desc">${item.desc}</p>
+            <div class="menu-card-footer">
+                <span class="menu-card-price">${item.price}</span>
+                <button class="menu-card-btn">Add to Order</button>
             </div>
         `;
-        
-        menuGrid.appendChild(card);
-        
-        // Animate in using GSAP
+
+        grid.appendChild(card);
+
         gsap.to(card, {
             opacity: 1,
             y: 0,
             duration: 0.5,
-            delay: index * 0.15,
-            ease: 'power2.out'
+            delay: i * 0.12,
+            ease: 'power2.out',
         });
     });
 }
 
-// Initial Menu Render on page load
+// Initial render
 renderMenu('burger');
-
