@@ -112,14 +112,21 @@ const BenBrazilSliders = (() => {
       const slides = track.querySelectorAll('.testimonial-slide');
       if (!slides.length) return;
 
-      slides[current]?.classList.remove('active');
+      const old = current;
       current = (idx + testimonials.length) % testimonials.length;
+
+      if (old === current) return;
+
+      slides[old]?.classList.remove('active');
       slides[current]?.classList.add('active');
 
       if (window.gsap) {
+        // Fade out old slide
+        gsap.to(slides[old], { opacity: 0, y: -15, duration: 0.35, ease: 'power2.in', overwrite: 'auto' });
+        // Fade in new slide
         gsap.fromTo(slides[current],
           { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: 'auto' }
         );
       }
 
