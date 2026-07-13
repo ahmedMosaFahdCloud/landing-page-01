@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ben Brazil | Authentic Brazilian Specialty Coffee</title>
+    <meta name="description" content="Discover the world of premium Brazilian coffee. Authentic single-origin beans hand-roasted to perfection. Fast delivery across Saudi Arabia." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,700;1,900&family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="coffee.css" />
+    <style>
+      /* ── English overrides ─────────────────────── */
+      body {
+        direction: ltr;
+        text-align: left;
+        font-family: 'Outfit', sans-serif;
+      }
+      .script-label  { font-family: 'Great Vibes', cursive; }
+      .section-title { font-family: 'Playfair Display', serif; }
+      .hero-title    { font-family: 'Playfair Display', serif; }
+      .card-title    { font-family: 'Playfair Display', serif; }
+      .roast-title   { font-family: 'Playfair Display', serif; }
+      .plan-name     { font-family: 'Playfair Display', serif; }
+      .side-title    { font-family: 'Playfair Display', serif; }
+
+      .plan-features { text-align: left; }
+      .newsletter-text, .newsletter-text .section-desc { text-align: left; }
+      .newsletter-inner { direction: ltr; }
+      .review-card { text-align: left; }
+      .hero-left { text-align: left; align-items: flex-start; }
+      .hero-desc { text-align: left; }
+      .product-item-body { text-align: left; }
+
+      .lang-switch-btn { margin-right: 0; margin-left: 0.5rem; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="site-header" id="site-header">
+      <div class="header-logo">
+        <i class="bi bi-cup-hot-fill header-logo-icon"></i>
+        <span>Ben <strong>Brazil</strong></span>
+      </div>
+
+      <nav class="header-nav" id="desktop-nav">
+        <a href="#home"          class="nav-link active">Home</a>
+        <a href="#story"         class="nav-link">Our Story</a>
+        <a href="#products"      class="nav-link">Products</a>
+        <a href="#roasting"      class="nav-link">Roasting</a>
+        <a href="#origins"       class="nav-link">Origins</a>
+        <a href="#subscriptions" class="nav-link">Subscribe</a>
+        <a href="#reviews"       class="nav-link">Reviews</a>
+        <a href="coffee.html" class="lang-switch-btn"><i class="bi bi-globe"></i> AR</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+      </button>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-glow"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <div class="header-logo">
+            <i class="bi bi-cup-hot-fill header-logo-icon"></i>
+            <span>Ben <strong>Brazil</strong></span>
+          </div>
+        </div>
+        <nav class="mobile-nav">
+          <a href="#home"          class="mobile-nav-link"><span>01</span> Home</a>
+          <a href="#story"         class="mobile-nav-link"><span>02</span> Our Story</a>
+          <a href="#products"      class="mobile-nav-link"><span>03</span> Products</a>
+          <a href="#roasting"      class="mobile-nav-link"><span>04</span> Roasting</a>
+          <a href="#origins"       class="mobile-nav-link"><span>05</span> Origins</a>
+          <a href="#subscriptions" class="mobile-nav-link"><span>06</span> Subscribe</a>
+          <a href="#reviews"       class="mobile-nav-link"><span>07</span> Reviews</a>
+          <a href="coffee.html" class="lang-switch-btn"><i class="bi bi-globe"></i> AR</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <p class="mobile-menu-tagline">"Every drop, a story from the heart of Brazil"</p>
+          <div class="mobile-menu-socials">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ========== HERO ========== -->
+      <section id="home" class="hero-section">
+        <div class="particles beans-container">
+          <div class="bean bn1"></div><div class="bean bn2"></div>
+          <div class="bean bn3"></div><div class="bean bn4"></div>
+          <div class="bean bn5"></div><div class="bean bn6"></div>
+          <div class="bean bn7"></div><div class="bean bn8"></div>
+          <div class="bean bn9"></div><div class="bean bn10"></div>
+        </div>
+        <div class="steam-container">
+          <div class="steam s1"></div>
+          <div class="steam s2"></div>
+          <div class="steam s3"></div>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <span class="script-label">From the farms of Minas Gerais, Brazil</span>
+            <h1 class="hero-title" id="hero-main-title">
+              Premium<br /><span class="title-gradient">Coffee</span>
+            </h1>
+            <p class="hero-desc">
+              Discover the taste of authentic Brazilian beans grown at 1,200m altitude, hand-roasted with precision to deliver an unforgettable experience in every single cup.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">
+                Shop Now <span class="btn-icon">→</span>
+              </button>
+              <button class="btn-secondary" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">
+                Our Story
+              </button>
+            </div>
+            <div class="awards-container">
+              <div class="award-badge">
+                <div class="award-icon"><i class="bi bi-award"></i></div>
+                <div class="award-text">
+                  <span class="award-title">Hand Roasted</span>
+                  <span class="award-sub">SCA Certified Roasters</span>
+                </div>
+              </div>
+              <div class="award-badge">
+                <div class="award-icon"><i class="bi bi-globe-americas"></i></div>
+                <div class="award-text">
+                  <span class="award-title">Direct Trade</span>
+                  <span class="award-sub">Farm to Cup</span>
+                </div>
+              </div>
+              <div class="award-badge">
+                <div class="award-icon"><i class="bi bi-truck"></i></div>
+                <div class="award-text">
+                  <span class="award-title">Fast Delivery</span>
+                  <span class="award-sub">Kingdom-wide</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-center">
+            <div class="product-glow"></div>
+            <div class="coffee-cup-showcase" id="product-image-wrapper">
+              <div class="cup-spin-inner" id="product-spin-inner">
+                <div class="cup-3d">
+                  <i class="bi bi-cup-hot-fill cup-icon"></i>
+                  <div class="cup-steam">
+                    <div class="cup-steam-puff p1"></div>
+                    <div class="cup-steam-puff p2"></div>
+                    <div class="cup-steam-puff p3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="product-cards" id="product-cards">
+              <div class="product-card active" data-product="espresso">
+                <i class="bi bi-cup-hot-fill product-card-icon"></i>
+                <span>Espresso</span>
+              </div>
+              <div class="product-card" data-product="beans">
+                <i class="bi bi-flower2 product-card-icon"></i>
+                <span>Coffee Beans</span>
+              </div>
+              <div class="product-card" data-product="cold">
+                <i class="bi bi-cup-straw product-card-icon"></i>
+                <span>Cold Brew</span>
+              </div>
+            </div>
+            <h2 class="side-title" id="hero-side-title">
+              Roasted<br /><span class="title-gradient">Perfect</span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== STORY ========== -->
+      <section id="story" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">A story spanning decades</span>
+          <h2 class="section-title">The <span class="title-outline">Ben Brazil</span> Story</h2>
+          <p class="section-desc">
+            Since 1982, we've partnered with small family farms in Minas Gerais, Brazil — hand-selecting the finest beans, roasting them with our master craftsmen, and delivering them fresh to your door across the Kingdom.
+          </p>
+          <div class="cards-grid cards-grid--3">
+            <div class="glass-card">
+              <div class="card-emoji">🌿</div>
+              <h3 class="card-title">Natural Farming</h3>
+              <p class="card-desc">Our beans grow on certified organic farms at 1,200–1,800m altitude under tropical shade trees, completely free of chemical pesticides.</p>
+            </div>
+            <div class="glass-card">
+              <div class="card-emoji">🔥</div>
+              <h3 class="card-title">Artisan Hand Roasting</h3>
+              <p class="card-desc">Every batch is hand-roasted in our Riyadh roastery by SCA-certified professionals with precise heat and time calibration for each bean variety.</p>
+            </div>
+            <div class="glass-card">
+              <div class="card-emoji">📦</div>
+              <h3 class="card-title">Fresh Packing & Delivery</h3>
+              <p class="card-desc">Your order is packed immediately after roasting in degassed bags with a freshness valve, then delivered within 24–48 hours to preserve peak freshness.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PRODUCTS ========== -->
+      <section id="products" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">Find your perfect cup</span>
+          <h2 class="section-title">The <span class="title-outline">Coffee Shop</span></h2>
+          <p class="section-desc">Freshly roasted whole beans and premium coffee cups for home and office.</p>
+          <div class="product-tabs">
+            <button class="tab-btn active" data-tab="cups">☕ Cups</button>
+            <button class="tab-btn" data-tab="beans">🫘 Beans</button>
+            <button class="tab-btn" data-tab="gear">🧰 Gear</button>
+          </div>
+          <div class="products-grid" id="products-grid"></div>
+        </div>
+      </section>
+
+      <!-- ========== ROASTING LEVELS ========== -->
+      <section id="roasting" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">The art of roasting</span>
+          <h2 class="section-title">Roast <span class="title-outline">Levels</span></h2>
+          <p class="section-desc">Choose the roast level that perfectly suits your palate — from gentle acidity to full boldness.</p>
+          <div class="roasting-levels">
+            <div class="roast-card">
+              <div class="roast-bar" style="--roast-pct: 30%; --roast-color: #c8956c;"></div>
+              <h3 class="roast-title">Light Roast</h3>
+              <p class="roast-desc">Fruity and floral flavors. High acidity. Ideal for drip and filter brewing methods.</p>
+              <div class="roast-tags"><span>🍓 Berry</span><span>🌸 Jasmine</span><span>🍑 Peach</span></div>
+            </div>
+            <div class="roast-card featured">
+              <div class="roast-badge">Most Popular</div>
+              <div class="roast-bar" style="--roast-pct: 58%; --roast-color: #8B4513;"></div>
+              <h3 class="roast-title">Medium Roast</h3>
+              <p class="roast-desc">Perfect balance between acidity and full body. Chocolate and caramel notes. Best for espresso and Americano.</p>
+              <div class="roast-tags"><span>🍫 Chocolate</span><span>🍮 Caramel</span><span>🥜 Almond</span></div>
+            </div>
+            <div class="roast-card">
+              <div class="roast-bar" style="--roast-pct: 85%; --roast-color: #3d1c02;"></div>
+              <h3 class="roast-title">Dark Roast</h3>
+              <p class="roast-desc">Dense body with warm, bold flavor. Acceptable bitterness with exceptional depth. Perfect for cappuccino and mocha.</p>
+              <div class="roast-tags"><span>🌶️ Tobacco</span><span>⬛ Cacao</span><span>🌰 Walnut</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ORIGINS ========== -->
+      <section id="origins" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">The bean's journey</span>
+          <h2 class="section-title">Growing <span class="title-outline">Regions</span></h2>
+          <p class="section-desc">We source our beans from Brazil's most prestigious regions, specializing in world-class specialty coffee production.</p>
+          <div class="cards-grid cards-grid--4">
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">Minas Gerais</h3>
+              <p class="card-desc">Brazil's largest coffee-producing region. Produces remarkable dark chocolate and blueberry flavors at 1,200m altitude.</p>
+              <div class="origin-altitude"><i class="bi bi-geo-alt"></i> 1,200–1,600m</div>
+            </div>
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">Cerrado Mineiro</h3>
+              <p class="card-desc">Rich red soil and dry air. Famous for consistently producing beans with a smooth caramel and nutty flavor profile.</p>
+              <div class="origin-altitude"><i class="bi bi-geo-alt"></i> 800–1,200m</div>
+            </div>
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">Santa Catarina</h3>
+              <p class="card-desc">Brazil's highest altitude coffee region. Produces beans with vibrant acidity, exceptional fruity notes, and a clean finish.</p>
+              <div class="origin-altitude"><i class="bi bi-geo-alt"></i> 1,400–1,800m</div>
+            </div>
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">Espírito Santo</h3>
+              <p class="card-desc">The birthplace of Brazilian Robusta. A powerful, dense flavor with high caffeine content for bold coffee lovers.</p>
+              <div class="origin-altitude"><i class="bi bi-geo-alt"></i> 400–900m</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SUBSCRIPTIONS ========== -->
+      <section id="subscriptions" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">Your coffee, every month</span>
+          <h2 class="section-title">Subscription <span class="title-outline">Plans</span></h2>
+          <p class="section-desc">Subscribe and we'll select the finest freshly roasted beans every month with free delivery to your door.</p>
+          <div class="plans-grid">
+            <div class="plan-card">
+              <div class="plan-icon"><i class="bi bi-cup"></i></div>
+              <h3 class="plan-name">Classic</h3>
+              <div class="plan-price">99 <span>SAR / mo</span></div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check-circle"></i> 250g roasted beans</li>
+                <li><i class="bi bi-check-circle"></i> One roast of your choice</li>
+                <li><i class="bi bi-check-circle"></i> Free monthly shipping</li>
+                <li><i class="bi bi-check-circle"></i> Flavor description card</li>
+              </ul>
+              <button class="btn-primary btn-plan">Start Subscription</button>
+            </div>
+            <div class="plan-card featured">
+              <div class="plan-badge">Best Value</div>
+              <div class="plan-icon"><i class="bi bi-cup-hot-fill"></i></div>
+              <h3 class="plan-name">Connoisseur</h3>
+              <div class="plan-price">179 <span>SAR / mo</span></div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check-circle"></i> 500g curated beans</li>
+                <li><i class="bi bi-check-circle"></i> 2 different origins</li>
+                <li><i class="bi bi-check-circle"></i> Free + Express shipping</li>
+                <li><i class="bi bi-check-circle"></i> Monthly tasting report</li>
+                <li><i class="bi bi-check-circle"></i> 15% store discount</li>
+              </ul>
+              <button class="btn-primary btn-plan">Start Subscription</button>
+            </div>
+            <div class="plan-card">
+              <div class="plan-icon"><i class="bi bi-building"></i></div>
+              <h3 class="plan-name">Business</h3>
+              <div class="plan-price">349 <span>SAR / mo</span></div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check-circle"></i> 1kg variety beans</li>
+                <li><i class="bi bi-check-circle"></i> 4 different origins</li>
+                <li><i class="bi bi-check-circle"></i> Weekly delivery</li>
+                <li><i class="bi bi-check-circle"></i> Corporate coffee trainer</li>
+                <li><i class="bi bi-check-circle"></i> 25% off equipment</li>
+              </ul>
+              <button class="btn-primary btn-plan">Start Subscription</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== REVIEWS ========== -->
+      <section id="reviews" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">Straight from the heart</span>
+          <h2 class="section-title">What They <span class="title-outline">Say</span></h2>
+          <p class="section-desc">Over 8,000 customers trust Ben Brazil.</p>
+          <div class="cards-grid cards-grid--3">
+            <div class="glass-card review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"Best coffee I've ever bought! The Cerrado medium roast has an incredible caramel flavor. It's become my non-negotiable morning ritual."</p>
+              <span class="review-author">— Nawaf Al-Omari, Riyadh</span>
+            </div>
+            <div class="glass-card review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"Been on the Connoisseur plan for 6 months. Every month brings a new surprise from different origins. Delivery is always on time and the valve bags are excellent."</p>
+              <span class="review-author">— Sara Al-Shahrani, Jeddah</span>
+            </div>
+            <div class="glass-card review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"We subscribed to the Business plan for our office. Morning coffee has become a landmark! Employees request it before anything else."</p>
+              <span class="review-author">— Eng. Abdullah Al-Harbi, Dammam</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== NEWSLETTER ========== -->
+      <section class="newsletter-section">
+        <div class="section-inner newsletter-inner">
+          <div class="newsletter-text">
+            <span class="script-label">Stay in the loop</span>
+            <h2 class="section-title">Join the <span class="title-outline">Newsletter</span></h2>
+            <p class="section-desc">Be first to know about new roasts, subscriber-exclusive deals, and free coffee tasting content.</p>
+          </div>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed! ☕ Thank you');">
+            <input type="email" placeholder="Your email address" required class="newsletter-input" />
+            <button type="submit" class="btn-primary">Subscribe Free</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="footer-glow"></div>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="bi bi-cup-hot-fill footer-logo-icon"></i>
+            <span>Ben <strong>Brazil</strong></span>
+          </div>
+          <p class="footer-tagline">"Every drop, a story from the heart of Brazil"</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#home"          class="footer-link">Home</a>
+          <a href="#story"         class="footer-link">Our Story</a>
+          <a href="#products"      class="footer-link">Products</a>
+          <a href="#roasting"      class="footer-link">Roasting</a>
+          <a href="#origins"       class="footer-link">Origins</a>
+          <a href="#subscriptions" class="footer-link">Subscribe</a>
+        </nav>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" class="social-btn" aria-label="Snapchat"><i class="bi bi-snapchat"></i></a>
+        </div>
+        <div class="footer-bottom">
+          <p>All rights reserved © 2026 Ben Brazil — Crafted with a passion for coffee ☕</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="coffee.js"></script>
+  </body>
+</html>

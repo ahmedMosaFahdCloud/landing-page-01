@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بن البرازيل | قهوة فاخرة أصيلة من قلب البرازيل</title>
+    <meta
+      name="description"
+      content="اكتشف عالم القهوة البرازيلية الفاخرة. حبوب قهوة أصيلة محمصة يدوياً، وكوبيات برازيلية معتقة بعناية فائقة. توصيل سريع لجميع أنحاء المملكة."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,700;1,900&family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="coffee.css" />
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header" id="site-header">
+      <div class="header-logo">
+        <i class="bi bi-cup-hot-fill header-logo-icon"></i>
+        <span>بن <strong>البرازيل</strong></span>
+      </div>
+
+      <nav class="header-nav" id="desktop-nav">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#story" class="nav-link">قصتنا</a>
+        <a href="#products" class="nav-link">المنتجات</a>
+        <a href="#roasting" class="nav-link">التحميص</a>
+        <a href="#origins" class="nav-link">مناطق الأصل</a>
+        <a href="#subscriptions" class="nav-link">اشتراكات</a>
+        <a href="#reviews" class="nav-link">الآراء</a>
+        <a href="coffee-en.html" class="lang-switch-btn"
+          ><i class="bi bi-globe"></i> EN</a
+        >
+      </nav>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="فتح القائمة">
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+      </button>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-glow"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <div class="header-logo">
+            <i class="bi bi-cup-hot-fill header-logo-icon"></i>
+            <span>بن <strong>البرازيل</strong></span>
+          </div>
+        </div>
+        <nav class="mobile-nav">
+          <a href="#home" class="mobile-nav-link"><span>01</span> الرئيسية</a>
+          <a href="#story" class="mobile-nav-link"><span>02</span> قصتنا</a>
+          <a href="#products" class="mobile-nav-link"
+            ><span>03</span> المنتجات</a
+          >
+          <a href="#roasting" class="mobile-nav-link"
+            ><span>04</span> التحميص</a
+          >
+          <a href="#origins" class="mobile-nav-link"
+            ><span>05</span> مناطق الأصل</a
+          >
+          <a href="#subscriptions" class="mobile-nav-link"
+            ><span>06</span> اشتراكات</a
+          >
+          <a href="#reviews" class="mobile-nav-link"><span>07</span> الآراء</a>
+          <a href="coffee-en.html" class="lang-switch-btn"
+            ><i class="bi bi-globe"></i> EN</a
+          >
+        </nav>
+        <div class="mobile-menu-footer">
+          <p class="mobile-menu-tagline">"كل قطرة حكاية من قلب البرازيل"</p>
+          <div class="mobile-menu-socials">
+            <a href="#" class="social-btn" aria-label="Instagram"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a href="#" class="social-btn" aria-label="Twitter"
+              ><i class="bi bi-twitter-x"></i
+            ></a>
+            <a href="#" class="social-btn" aria-label="TikTok"
+              ><i class="bi bi-tiktok"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ========== HERO ========== -->
+      <section id="home" class="hero-section">
+        <!-- Floating Coffee Particles -->
+        <div class="particles beans-container">
+          <div class="bean bn1"></div>
+          <div class="bean bn2"></div>
+          <div class="bean bn3"></div>
+          <div class="bean bn4"></div>
+          <div class="bean bn5"></div>
+          <div class="bean bn6"></div>
+          <div class="bean bn7"></div>
+          <div class="bean bn8"></div>
+          <div class="bean bn9"></div>
+          <div class="bean bn10"></div>
+        </div>
+        <div class="steam-container">
+          <div class="steam s1"></div>
+          <div class="steam s2"></div>
+          <div class="steam s3"></div>
+        </div>
+
+        <!-- Hero Grid -->
+        <div class="hero-grid">
+          <!-- Left: Text -->
+          <div class="hero-left">
+            <span class="script-label">من مزارع ميناس جيرايس البرازيلية</span>
+            <h1 class="hero-title" id="hero-main-title">
+              قهوة<br /><span class="title-gradient">فاخرة</span>
+            </h1>
+            <p class="hero-desc">
+              اكتشف مذاق الحبوب البرازيلية الأصيلة المزروعة على ارتفاعات ١٢٠٠
+              متر، والمحمصة يدوياً بدقة متناهية لتمنحك تجربة قهوة لا تُنسى في كل
+              كوب.
+            </p>
+            <div class="hero-actions">
+              <button
+                class="btn-primary"
+                onclick="
+                  document
+                    .querySelector('#products')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                تسوق الآن <span class="btn-icon">←</span>
+              </button>
+              <button
+                class="btn-secondary"
+                onclick="
+                  document
+                    .querySelector('#story')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                اعرف قصتنا
+              </button>
+            </div>
+            <div class="awards-container">
+              <div class="award-badge">
+                <div class="award-icon"><i class="bi bi-award"></i></div>
+                <div class="award-text">
+                  <span class="award-title">تحميص يدوي</span>
+                  <span class="award-sub">خبراء محترفون</span>
+                </div>
+              </div>
+              <div class="award-badge">
+                <div class="award-icon">
+                  <i class="bi bi-globe-americas"></i>
+                </div>
+                <div class="award-text">
+                  <span class="award-title">مصدر برازيلي</span>
+                  <span class="award-sub">مباشر من المزرعة</span>
+                </div>
+              </div>
+              <div class="award-badge">
+                <div class="award-icon"><i class="bi bi-truck"></i></div>
+                <div class="award-text">
+                  <span class="award-title">توصيل سريع</span>
+                  <span class="award-sub">لكل المملكة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: Product Showcase -->
+          <div class="hero-center">
+            <div class="product-glow"></div>
+            <div class="coffee-cup-showcase" id="product-image-wrapper">
+              <div class="cup-spin-inner" id="product-spin-inner">
+                <div class="cup-3d">
+                  <i class="bi bi-cup-hot-fill cup-icon"></i>
+                  <div class="cup-steam">
+                    <div class="cup-steam-puff p1"></div>
+                    <div class="cup-steam-puff p2"></div>
+                    <div class="cup-steam-puff p3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Product Selector -->
+          <div class="hero-right">
+            <div class="product-cards" id="product-cards">
+              <div class="product-card active" data-product="espresso">
+                <i class="bi bi-cup-hot-fill product-card-icon"></i>
+                <span>إسبريسو</span>
+              </div>
+              <div class="product-card" data-product="beans">
+                <i class="bi bi-flower2 product-card-icon"></i>
+                <span>حبوب القهوة</span>
+              </div>
+              <div class="product-card" data-product="cold">
+                <i class="bi bi-cup-straw product-card-icon"></i>
+                <span>قهوة باردة</span>
+              </div>
+            </div>
+            <h2 class="side-title" id="hero-side-title">
+              محمص<br /><span class="title-gradient">بإتقان</span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== STORY ========== -->
+      <section id="story" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">حكاية تمتد لعقود</span>
+          <h2 class="section-title">
+            قصة <span class="title-outline">بن البرازيل</span>
+          </h2>
+          <p class="section-desc">
+            منذ عام ١٩٨٢، نتعاون مع مزارع عائلية صغيرة في منطقة ميناس جيرايس
+            البرازيلية، نختار حبوب القهوة الأجود بعناية فائقة، نحمصها بأيدي
+            خبرائنا الحرفيين ونوصلها إلى منزلك في المملكة طازجة كما لو انتُزعت
+            للتو من الشجرة.
+          </p>
+          <div class="cards-grid cards-grid--3">
+            <div class="glass-card">
+              <div class="card-emoji">🌿</div>
+              <h3 class="card-title">زراعة طبيعية</h3>
+              <p class="card-desc">
+                حبوبنا تنمو في مزارع معتمدة عضوياً على ارتفاعات ١٢٠٠–١٨٠٠ متر
+                تحت ظلال الأشجار الاستوائية دون استخدام مبيدات كيميائية.
+              </p>
+            </div>
+            <div class="glass-card">
+              <div class="card-emoji">🔥</div>
+              <h3 class="card-title">تحميص يدوي حرفي</h3>
+              <p class="card-desc">
+                يتم تحميص كل دفعة يدوياً في محمصتنا بالرياض بواسطة محترفين
+                معتمدين من SCA، مع ضبط دقيق للحرارة والوقت لكل نوع من حبوبنا.
+              </p>
+            </div>
+            <div class="glass-card">
+              <div class="card-emoji">📦</div>
+              <h3 class="card-title">تعبئة وتوصيل فوري</h3>
+              <p class="card-desc">
+                يُعبأ طلبك فور تحميصه في أكياس مُفرغة من الهواء بصمام مؤشر
+                الطزاجة ويُوصَّل خلال ٢٤–٤٨ ساعة للحفاظ على النضارة الكاملة.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PRODUCTS ========== -->
+      <section id="products" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">اختر ما يناسب ذوقك</span>
+          <h2 class="section-title">
+            متجر <span class="title-outline">القهوة</span>
+          </h2>
+          <p class="section-desc">
+            حبوب محمصة طازجة، وكوبيات قهوة فاخرة للمنزل والمكتب.
+          </p>
+
+          <!-- Category Tabs -->
+          <div class="product-tabs">
+            <button class="tab-btn active" data-tab="cups">☕ الكوبيات</button>
+            <button class="tab-btn" data-tab="beans">🫘 الحبوب</button>
+            <button class="tab-btn" data-tab="gear">🧰 معدات</button>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ROASTING LEVELS ========== -->
+      <section id="roasting" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">فن التحميص</span>
+          <h2 class="section-title">
+            مستويات <span class="title-outline">التحميص</span>
+          </h2>
+          <p class="section-desc">
+            اختر مستوى التحميص الذي يناسب ذوقك تماماً — من الحموضة اللطيفة إلى
+            المرارة الكاملة.
+          </p>
+          <div class="roasting-levels">
+            <div class="roast-card">
+              <div
+                class="roast-bar"
+                style="--roast-pct: 30%; --roast-color: #c8956c"
+              ></div>
+              <h3 class="roast-title">تحميص خفيف</h3>
+              <p class="roast-desc">
+                نكهات فاكهية وزهرية. حموضة عالية. ملائم للقهوة المقطرة والفلتر.
+              </p>
+              <div class="roast-tags">
+                <span>🍓 توت</span>
+                <span>🌸 ياسمين</span>
+                <span>🍑 خوخ</span>
+              </div>
+            </div>
+            <div class="roast-card featured">
+              <div class="roast-badge">الأكثر طلباً</div>
+              <div
+                class="roast-bar"
+                style="--roast-pct: 58%; --roast-color: #8b4513"
+              ></div>
+              <h3 class="roast-title">تحميص متوسط</h3>
+              <p class="roast-desc">
+                توازن مثالي بين الحموضة والجسم الكامل. نكهات شوكولاتة وكراميل.
+                يناسب الإسبريسو والأمريكانو.
+              </p>
+              <div class="roast-tags">
+                <span>🍫 شوكولاتة</span>
+                <span>🍮 كراميل</span>
+                <span>🥜 لوز</span>
+              </div>
+            </div>
+            <div class="roast-card">
+              <div
+                class="roast-bar"
+                style="--roast-pct: 85%; --roast-color: #3d1c02"
+              ></div>
+              <h3 class="roast-title">تحميص غامق</h3>
+              <p class="roast-desc">
+                جسم كثيف ونكهة قوية دافئة. مرارة مقبولة وعمق استثنائي. ملائم
+                للكابتشينو والموكا.
+              </p>
+              <div class="roast-tags">
+                <span>🌶️ تبغ</span>
+                <span>⬛ كاكاو</span>
+                <span>🌰 جوز</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ORIGINS ========== -->
+      <section id="origins" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">رحلة الحبة</span>
+          <h2 class="section-title">
+            مناطق <span class="title-outline">الأصل</span>
+          </h2>
+          <p class="section-desc">
+            نستورد حبوبنا من أعرق المناطق البرازيلية المتخصصة في إنتاج قهوة
+            specialty عالمية المستوى.
+          </p>
+          <div class="cards-grid cards-grid--4">
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">ميناس جيرايس</h3>
+              <p class="card-desc">
+                أكبر مناطق إنتاج البن البرازيلي. تُنتج نكهات شوكولاتة داكنة وتوت
+                أزرق رائعة على ارتفاعات ١٢٠٠ متر.
+              </p>
+              <div class="origin-altitude">
+                <i class="bi bi-geo-alt"></i> ١٢٠٠–١٦٠٠م
+              </div>
+            </div>
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">سيرادو مينيرو</h3>
+              <p class="card-desc">
+                تربة حمراء خصبة وهواء جاف. مشهورة بإنتاج حبوب متسقة الجودة بنكهة
+                كراميل وجوز ناعمة.
+              </p>
+              <div class="origin-altitude">
+                <i class="bi bi-geo-alt"></i> ٨٠٠–١٢٠٠م
+              </div>
+            </div>
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">سانتا كاتارينا</h3>
+              <p class="card-desc">
+                أعلى المناطق البرازيلية حرفياً. تنتج حبوباً ذات حموضة نابضة
+                ونكهات فاكهية استثنائية وجسم نظيف.
+              </p>
+              <div class="origin-altitude">
+                <i class="bi bi-geo-alt"></i> ١٤٠٠–١٨٠٠م
+              </div>
+            </div>
+            <div class="glass-card origin-card">
+              <div class="origin-flag">🇧🇷</div>
+              <h3 class="card-title">إسبيريتو سانتو</h3>
+              <p class="card-desc">
+                مهد قهوة Robusta البرازيلية. نكهة قوية كثيفة ذات كافيين عالٍ
+                لعشاق القهوة الجريئة.
+              </p>
+              <div class="origin-altitude">
+                <i class="bi bi-geo-alt"></i> ٤٠٠–٩٠٠م
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SUBSCRIPTIONS ========== -->
+      <section id="subscriptions" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">قهوتك كل شهر</span>
+          <h2 class="section-title">
+            خطط <span class="title-outline">الاشتراك</span>
+          </h2>
+          <p class="section-desc">
+            اشترك وسنختار لك أجود الحبوب المحمصة طازجاً كل شهر مع توصيل مجاني
+            لباب منزلك.
+          </p>
+          <div class="plans-grid">
+            <div class="plan-card">
+              <div class="plan-icon"><i class="bi bi-cup"></i></div>
+              <h3 class="plan-name">كلاسيك</h3>
+              <div class="plan-price">٩٩ <span>ريال / شهر</span></div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check-circle"></i> ٢٥٠ جرام حبوب محمصة</li>
+                <li><i class="bi bi-check-circle"></i> تحميص واحد تختاره</li>
+                <li><i class="bi bi-check-circle"></i> توصيل شهري مجاني</li>
+                <li><i class="bi bi-check-circle"></i> بطاقة وصف النكهة</li>
+              </ul>
+              <button class="btn-primary btn-plan">ابدأ الاشتراك</button>
+            </div>
+            <div class="plan-card featured">
+              <div class="plan-badge">الأوفر</div>
+              <div class="plan-icon"><i class="bi bi-cup-hot-fill"></i></div>
+              <h3 class="plan-name">كونيسير</h3>
+              <div class="plan-price">١٧٩ <span>ريال / شهر</span></div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check-circle"></i> ٥٠٠ جرام حبوب مختارة</li>
+                <li><i class="bi bi-check-circle"></i> ٢ أصول مختلفة</li>
+                <li><i class="bi bi-check-circle"></i> توصيل مجاني + مستعجل</li>
+                <li><i class="bi bi-check-circle"></i> تقرير تذوق شهري</li>
+                <li><i class="bi bi-check-circle"></i> خصم ١٥٪ على المتجر</li>
+              </ul>
+              <button class="btn-primary btn-plan">ابدأ الاشتراك</button>
+            </div>
+            <div class="plan-card">
+              <div class="plan-icon"><i class="bi bi-building"></i></div>
+              <h3 class="plan-name">بيزنس</h3>
+              <div class="plan-price">٣٤٩ <span>ريال / شهر</span></div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check-circle"></i> ١ كيلو حبوب متنوعة</li>
+                <li><i class="bi bi-check-circle"></i> ٤ أصول مختلفة</li>
+                <li><i class="bi bi-check-circle"></i> توصيل أسبوعي</li>
+                <li><i class="bi bi-check-circle"></i> مدرب قهوة للشركات</li>
+                <li><i class="bi bi-check-circle"></i> خصم ٢٥٪ على المعدات</li>
+              </ul>
+              <button class="btn-primary btn-plan">ابدأ الاشتراك</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== REVIEWS ========== -->
+      <section id="reviews" class="content-section">
+        <div class="section-inner">
+          <span class="script-label">كلام من القلب</span>
+          <h2 class="section-title">
+            ماذا <span class="title-outline">يقولون</span>
+          </h2>
+          <p class="section-desc">أكثر من ٨٠٠٠ عميل يثقون في بن البرازيل.</p>
+          <div class="cards-grid cards-grid--3">
+            <div class="glass-card review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">
+                "أفضل قهوة اشتريتها في حياتي! حبوب سيرادو المتوسطة التحميص ذات
+                نكهة كراميل خيالية. صارت روتيني الصباحي الضروري."
+              </p>
+              <span class="review-author">— نواف العمري، الرياض</span>
+            </div>
+            <div class="glass-card review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">
+                "مشترك في خطة كونيسير منذ ٦ أشهر. كل شهر مفاجأة جديدة من أصول
+                مختلفة. التوصيل دائماً في الوقت وصلة الهواء ممتازة."
+              </p>
+              <span class="review-author">— سارة الشهراني، جدة</span>
+            </div>
+            <div class="glass-card review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">
+                "اشتركنا في خطة البيزنس لمكتبنا، قهوة الصباح صارت من المعالم!
+                الموظفين يطلبونها قبل ما يطلبون أي شيء ثاني."
+              </p>
+              <span class="review-author">— م. عبدالله الحربي، الدمام</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== NEWSLETTER ========== -->
+      <section class="newsletter-section">
+        <div class="section-inner newsletter-inner">
+          <div class="newsletter-text">
+            <span class="script-label">ابقَ على اطلاع</span>
+            <h2 class="section-title">
+              اشترك في <span class="title-outline">النشرة</span>
+            </h2>
+            <p class="section-desc">
+              احصل على أولى المحامص الجديدة، وعروض المشتركين الحصرية، ومحتوى
+              تذوق القهوة مجاناً.
+            </p>
+          </div>
+          <form
+            class="newsletter-form"
+            onsubmit="
+              event.preventDefault();
+              alert('تم الاشتراك! ☕ شكراً لك');
+            "
+          >
+            <input
+              type="email"
+              placeholder="بريدك الإلكتروني"
+              required
+              class="newsletter-input"
+            />
+            <button type="submit" class="btn-primary">اشتراك مجاني</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="footer-glow"></div>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="bi bi-cup-hot-fill footer-logo-icon"></i>
+            <span>بن <strong>البرازيل</strong></span>
+          </div>
+          <p class="footer-tagline">"كل قطرة حكاية من قلب البرازيل"</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#home" class="footer-link">الرئيسية</a>
+          <a href="#story" class="footer-link">قصتنا</a>
+          <a href="#products" class="footer-link">المنتجات</a>
+          <a href="#roasting" class="footer-link">التحميص</a>
+          <a href="#origins" class="footer-link">مناطق الأصل</a>
+          <a href="#subscriptions" class="footer-link">اشتراكات</a>
+        </nav>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram"
+            ><i class="bi bi-instagram"></i
+          ></a>
+          <a href="#" class="social-btn" aria-label="Twitter"
+            ><i class="bi bi-twitter-x"></i
+          ></a>
+          <a href="#" class="social-btn" aria-label="TikTok"
+            ><i class="bi bi-tiktok"></i
+          ></a>
+          <a href="#" class="social-btn" aria-label="Snapchat"
+            ><i class="bi bi-snapchat"></i
+          ></a>
+        </div>
+        <div class="footer-bottom">
+          <p>جميع الحقوق محفوظة © 2026 بن البرازيل — صُنع بشغف القهوة ☕</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="coffee.js"></script>
+  </body>
+</html>
