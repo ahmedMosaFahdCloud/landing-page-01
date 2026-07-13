@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ---------- 1. Google Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Pinyon+Script&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;700;800&family=Cairo:wght@300;400;600;700;800&family=El+Messiri:wght@400;600;700&family=Pinyon+Script&display=swap');
 
 /* ---------- 2. Design Tokens ---------- */
 :root {
@@ -28,10 +28,10 @@
   --bg-outer:  #0a0705;
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Syne', sans-serif;
   --font-script:  'Pinyon Script', cursive;
-  --font-ar:      'IBM Plex Sans Arabic', sans-serif;
-  --font-en:      'DM Sans', sans-serif;
+  --font-ar:      'Cairo', sans-serif;
+  --font-en:      'Outfit', sans-serif;
   --font-body:    var(--font-ar);
 
   /* Geometry */
@@ -44,6 +44,10 @@
   /* Transitions */
   --t:      0.28s cubic-bezier(0.4, 0, 0.2, 1);
   --t-slow: 0.7s  cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[lang="ar"] {
+  --font-display: 'El Messiri', sans-serif;
 }
 
 /* ---------- 3. Reset & Base ---------- */
@@ -122,25 +126,28 @@ html[lang="ar"] .title-outline {
 /* ---------- 5. Header ---------- */
 .site-header {
   position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inset-inline-end: 0;
+  inset-block-start: 1.2rem;
+  inset-inline-start: 5%;
+  inset-inline-end: 5%;
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-block: 0;
   padding-inline: 2rem;
-  height: 68px;
+  height: 62px;
   background: transparent;
-  border-block-end: 1px solid transparent;
-  transition: background var(--t-slow), border-color var(--t), backdrop-filter var(--t-slow);
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, backdrop-filter 0.5s ease, inset-block-start 0.5s ease;
 }
 
 .site-header.scrolled {
-  background: rgba(10, 7, 5, 0.92);
-  border-block-end-color: var(--border-gold);
-  backdrop-filter: blur(24px) saturate(1.5);
+  background: rgba(10, 7, 5, 0.82);
+  border-color: var(--border-gold);
+  backdrop-filter: blur(28px) saturate(2);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55), 0 0 20px rgba(200,151,58,0.12);
+  inset-block-start: 0.6rem;
 }
 
 /* Brand */
@@ -149,25 +156,24 @@ html[lang="ar"] .title-outline {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: 0.04em;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: var(--cream);
+  letter-spacing: -0.01em;
   transition: opacity var(--t), visibility var(--t);
 }
 
 body.menu-open .site-header .brand { opacity: 0; visibility: hidden; }
 
-.brand-icon { color: var(--gold); font-size: 1.45rem; }
+.brand-icon { color: var(--gold); font-size: 1.4rem; }
 
 /* Nav */
-.header-nav { display: flex; align-items: center; gap: 0.1rem; }
+.header-nav { display: flex; align-items: center; gap: 0.2rem; }
 
 .nav-link {
   font-size: 0.77rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--cream-muted);
   padding-block: 0.4rem;
@@ -191,7 +197,7 @@ body.menu-open .site-header .brand { opacity: 0; visibility: hidden; }
 .lang-btn {
   font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold);
   border: 1px solid var(--border-gold);
@@ -827,6 +833,11 @@ body.ltr .flavor-card.active {
 }
 .slider-arrow:hover { background: var(--gold); color: #0a0705; }
 
+/* Flip slider chevron icons in LTR to point to the correct reading direction */
+body.ltr .slider-arrow i {
+  transform: scaleX(-1);
+}
+
 /* Product Card */
 .product-card {
   flex: 0 0 300px;
@@ -1222,15 +1233,14 @@ body.ltr .flavor-card.active {
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body.rtl #cart-panel {
-  inset-inline-end: auto;
-  inset-inline-start: 0;
-  border-inline-start: none;
-  border-inline-end: 1px solid var(--border-gold);
+body.rtl #cart-panel,
+html[lang="ar"] #cart-panel {
   transform: translateX(-100%);
 }
 
-#cart-panel.open { transform: translateX(0); }
+#cart-panel.open {
+  transform: translateX(0) !important;
+}
 
 .cart-panel-header {
   display: flex;
@@ -1369,10 +1379,11 @@ body.rtl #cart-panel {
 
 /* ---------- 19. Footer ---------- */
 .site-footer {
-  padding-block: 4rem 2rem;
+  padding-block: 6rem 3rem;
   padding-inline: 5%;
   position: relative;
   border-block-start: 1px solid var(--border-gold);
+  background: linear-gradient(180deg, rgba(10,7,5,0) 0%, rgba(20,13,8,0.2) 100%);
 }
 
 .footer-glow {
@@ -1380,9 +1391,9 @@ body.rtl #cart-panel {
   inset-block-start: 0;
   inset-inline-start: 50%;
   transform: translateX(-50%);
-  width: 600px;
-  height: 250px;
-  background: radial-gradient(ellipse at top, rgba(200,151,58,0.06), transparent 70%);
+  width: 800px;
+  height: 350px;
+  background: radial-gradient(ellipse at top, rgba(200,151,58,0.08), transparent 70%);
   pointer-events: none;
 }
 
@@ -1390,31 +1401,311 @@ body.rtl #cart-panel {
   max-width: 1320px;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 3rem;
+  grid-template-columns: 2fr 1.2fr 1fr;
+  gap: 4rem;
   align-items: start;
 }
 
-.footer-tagline { font-style: italic; color: var(--cream-faint); font-size: 0.82rem; margin-block-start: 0.5rem; }
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 
-.footer-nav { display: flex; flex-direction: column; gap: 0.45rem; }
-.footer-link { font-size: 0.82rem; color: var(--cream-muted); transition: color var(--t); }
-.footer-link:hover { color: var(--gold); }
+.footer-tagline {
+  font-size: 0.95rem;
+  color: var(--cream-muted);
+  line-height: 1.65;
+  max-width: 320px;
+}
 
-.footer-socials { display: flex; gap: 0.6rem; }
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-link {
+  font-size: 0.88rem;
+  color: var(--cream-muted);
+  transition: color var(--t), transform var(--t);
+  display: inline-block;
+}
+.footer-link:hover {
+  color: var(--gold);
+  transform: translateX(-3px);
+}
+body.ltr .footer-link:hover {
+  transform: translateX(3px);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  align-items: center;
+}
 
 .footer-bottom {
   grid-column: 1 / -1;
   text-align: center;
-  padding-block-start: 2rem;
-  margin-block-start: 0.5rem;
+  padding-block-start: 2.5rem;
+  margin-block-start: 2rem;
   border-block-start: 1px solid var(--border);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--cream-faint);
+  letter-spacing: 0.04em;
 }
 
 /* ---------- 20. Active Nav on Scroll ---------- */
 .nav-link.active { color: var(--gold-light); background: var(--gold-glow); }
+
+/* ---------- 22. How It Works ---------- */
+.how-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  flex: 1 1 200px;
+  max-width: 240px;
+  padding: 2rem 1.25rem;
+  position: relative;
+}
+
+.how-step-num {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(200, 151, 58, 0.12);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+.how-step-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--gold);
+  position: relative;
+  z-index: 1;
+  margin-block-start: 1.5rem;
+  transition: background var(--t), transform var(--t), box-shadow var(--t);
+}
+.how-step:hover .how-step-icon {
+  background: var(--gold-glow-md);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(200,151,58,0.22);
+}
+
+.how-step-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.how-step-desc {
+  font-size: 0.82rem;
+  color: var(--cream-muted);
+  line-height: 1.65;
+  position: relative;
+  z-index: 1;
+}
+
+.how-step-arrow {
+  display: flex;
+  align-items: center;
+  padding-block-start: 3.5rem;
+  font-size: 1.5rem;
+  color: var(--border-gold);
+  flex-shrink: 0;
+}
+body.ltr .how-step-arrow { transform: scaleX(-1); }
+
+/* ---------- 23. Brew Guide ---------- */
+.brew-guide-section {
+  background: linear-gradient(135deg, rgba(20,12,5,0.4) 0%, rgba(40,25,10,0.2) 100%);
+}
+
+.brew-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.brew-card {
+  background: var(--cream-ghost);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 2rem;
+  text-align: start;
+  transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+}
+.brew-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 44px rgba(200,151,58,0.1);
+}
+
+.brew-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-block-end: 1.5rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.brew-card-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--gold-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.brew-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brew-steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.brew-steps-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  padding-block: 0.4rem;
+  border-block-end: 1px solid var(--cream-ghost);
+}
+.brew-steps-list li:last-child { border-block-end: none; }
+
+.brew-param {
+  color: var(--cream-muted);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.brew-steps-list li span:last-child {
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+/* ---------- 24. Coffee Finder CTA ---------- */
+.finder-section {
+  padding-block: 5rem;
+  padding-inline: 5%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(30,15,8,0.6), rgba(10,7,5,0.4));
+  border-block: 1px solid var(--border-gold);
+}
+
+.finder-inner {
+  max-width: 1320px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.finder-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(200,151,58,0.08), transparent 65%);
+  pointer-events: none;
+}
+
+.finder-content {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+.finder-content .section-desc { margin: 0; text-align: start; }
+
+.finder-title { line-height: 1.1; }
+
+.finder-actions {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.finder-stats {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.finder-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.finder-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+  display: block;
+}
+
+.finder-stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+  display: block;
+}
+
+
 
 /* ---------- 21. Responsive ---------- */
 @media (max-width: 1100px) {
