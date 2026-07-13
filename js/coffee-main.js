@@ -253,11 +253,19 @@
   }
 
   // ─── INITIALIZATION ────────────────────────────────────────────────────────
-  applyLanguage(currentLang);
-  
-  BenBrazilAnimations.initCounters();
-  BenBrazilAnimations.initScrollReveal();
-  BenBrazilAnimations.initBeans();
-  BenBrazilCart.init();
+  fetch('translations.json')
+    .then(res => res.json())
+    .then(loadedTranslations => {
+      DATA.translations = loadedTranslations;
+      applyLanguage(currentLang);
+
+      BenBrazilAnimations.initCounters();
+      BenBrazilAnimations.initScrollReveal();
+      BenBrazilAnimations.initBeans();
+      BenBrazilCart.init();
+    })
+    .catch(err => {
+      console.error('Failed to load translations from translations.json:', err);
+    });
 
 })();
