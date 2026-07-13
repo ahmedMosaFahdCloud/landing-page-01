@@ -14,6 +14,7 @@ const flavorConfig = {
         outerColor: '#1c1917',
         imageSrc: 'assets/burger/burger.png',
         imageAlt: 'Gourmet Burger 3D Render',
+        mainTitle: '<span class="outline text-transparent">Gourmet</span><br><span class="bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">Burger</span>',
         sideTitle: '<span class="outline">Flawlessly</span><br>Grilled',
         themeClass: 'burger-theme',
         heatWidth: '45%',
@@ -27,6 +28,7 @@ const flavorConfig = {
         outerColor: '#1c1917',
         imageSrc: 'assets/donut/donut.png',
         imageAlt: 'Glazed Donut 3D Render',
+        mainTitle: '<span class="outline text-transparent">Gourmet</span><br><span class="bg-gradient-to-r from-white via-pink-100 to-pink-300 bg-clip-text text-transparent">Donut</span>',
         sideTitle: '<span class="outline">Sweetly</span><br>Glazed',
         themeClass: 'donut-theme',
         heatWidth: '10%',
@@ -136,6 +138,11 @@ async function switchFlavor(flavor) {
             
             // Dynamically swap the menu items
             renderMenu(flavor);
+            
+            const mainTitle = document.querySelector('#main-title');
+            if (mainTitle && config.mainTitle) {
+                mainTitle.innerHTML = config.mainTitle;
+            }
             
             const sideTitle = document.querySelector('.side-title');
             if (sideTitle) {

@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Berkshire+Swash&family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Berkshire+Swash&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -21,11 +21,13 @@
         theme: {
           extend: {
             colors: {
-              accent: '#fbbf24',
+              accent: 'var(--accent-color, #fbbf24)',
             },
             fontFamily: {
-              display: ['Plus Jakarta Sans', 'sans-serif'],
-              body: ['Inter', 'sans-serif'],
+              display: ['Cormorant Garamond', 'serif'],
+              body: ['Outfit', 'sans-serif'],
+              sans: ['Outfit', 'sans-serif'],
+              script: ['Berkshire Swash', 'cursive'],
             }
           }
         }
@@ -37,28 +39,28 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body class="bg-[#1c1917] text-white font-body selection:bg-accent selection:text-black">
-    <header class="header fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 transition-all duration-300 md:px-12">
-      <div class="logo flex items-center gap-3 font-semibold text-lg text-white">
-        <i class="bi bi-egg-fried text-2xl text-accent"></i>
-        <span class="tracking-wide">Burger Craft</span>
+  <body class="bg-[#1c1917] text-white font-body selection:bg-accent selection:text-black overflow-x-hidden min-h-screen w-full relative">
+    <header class="header">
+      <div class="logo flex-1">
+        <i class="bi bi-egg-fried logo-icon"></i>
+        <span>Burger Craft</span>
       </div>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md desktop-nav">
-        <a href="#home" class="nav-item px-6 py-2.5 rounded-full text-sm font-medium transition-all text-white/70 hover:text-white active">Home</a>
-        <a href="#menu" class="nav-item px-6 py-2.5 rounded-full text-sm font-medium transition-all text-white/70 hover:text-white">Menu</a>
-        <a href="#ingredients" class="nav-item px-6 py-2.5 rounded-full text-sm font-medium transition-all text-white/70 hover:text-white">Ingredients</a>
-        <a href="#taste" class="nav-item px-6 py-2.5 rounded-full text-sm font-medium transition-all text-white/70 hover:text-white">Gourmet Profile</a>
-        <a href="#eco" class="nav-item px-6 py-2.5 rounded-full text-sm font-medium transition-all text-white/70 hover:text-white">Locally Sourced</a>
-        <a href="#reviews" class="nav-item px-6 py-2.5 rounded-full text-sm font-medium transition-all text-white/70 hover:text-white">Reviews</a>
+      <nav class="desktop-nav">
+        <a href="#home" class="nav-item active">Home</a>
+        <a href="#menu" class="nav-item">Menu</a>
+        <a href="#ingredients" class="nav-item">Ingredients</a>
+        <a href="#taste" class="nav-item">Gourmet Profile</a>
+        <a href="#eco" class="nav-item">Locally Sourced</a>
+        <a href="#reviews" class="nav-item">Reviews</a>
       </nav>
 
-      <div class="header-actions">
-        <button class="menu-toggle-btn flex md:hidden flex-col gap-1.5 cursor-pointer relative z-50" aria-label="Toggle Menu">
-          <span class="bar bar-top w-6 h-0.5 bg-white transition-all duration-300"></span>
-          <span class="bar bar-mid w-6 h-0.5 bg-white transition-all duration-300"></span>
-          <span class="bar bar-bottom w-6 h-0.5 bg-white transition-all duration-300"></span>
+      <div class="header-actions flex-1 flex justify-end">
+        <button class="menu-toggle-btn" aria-label="Toggle Menu">
+          <span class="bar bar-top"></span>
+          <span class="bar bar-mid"></span>
+          <span class="bar bar-bottom"></span>
         </button>
       </div>
     </header>
@@ -76,22 +78,39 @@
     </div>
 
     <main>
-      <section id="home" class="relative min-h-screen pt-28 pb-12 flex items-center justify-center overflow-hidden">
-        <div class="w-full max-w-7xl px-6 md:px-12 grid grid-cols-1 lg:grid-cols-[1.25fr_1fr_1.25fr] gap-12 lg:gap-8 items-center relative z-10">
-          <div class="leaves-container pointer-events-none">
-            <img class="leaf l1" src="assets/burger/lettuce.png" alt="Lettuce" />
-            <img class="leaf l2" src="assets/burger/lettuce.png" alt="Lettuce" />
-            <img class="leaf l3" src="assets/burger/lettuce.png" alt="Lettuce" />
-            <img class="leaf l4" src="assets/burger/lettuce.png" alt="Lettuce" />
-          </div>
+      <section id="home" class="relative min-h-screen pt-36 pb-20 flex items-center justify-center overflow-hidden">
+        <!-- Floating Particles (Direct children of Section to prevent grid/flex layout shifts) -->
+        <div class="leaves-container pointer-events-none">
+          <img class="leaf l1" src="assets/burger/lettuce.png" alt="Lettuce" />
+          <img class="leaf l2" src="assets/burger/lettuce.png" alt="Lettuce" />
+          <img class="leaf l3" src="assets/burger/lettuce.png" alt="Lettuce" />
+          <img class="leaf l4" src="assets/burger/lettuce.png" alt="Lettuce" />
+        </div>
 
-          <div class="flex flex-col gap-6 text-left items-start z-20">
-            <h1 class="font-display font-black text-6xl md:text-8xl tracking-tight leading-none uppercase large-animation-1">
-              <span class="outline">Gourmet</span><br />
-              Burger
+        <div class="berries-container-bg pointer-events-none">
+          <img class="berry b7" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b8" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b9" src="assets/burger/tomato.png" alt="Tomato" />
+        </div>
+
+        <div class="berries-container pointer-events-none">
+          <img class="berry b1" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b2" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b3" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b4" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b5" src="assets/burger/tomato.png" alt="Tomato" />
+          <img class="berry b6" src="assets/burger/tomato.png" alt="Tomato" />
+        </div>
+
+        <div class="w-full max-w-[1350px] px-[5%] flex flex-col lg:flex-row items-center justify-between gap-10 relative z-10">
+          <div class="flex-1 flex flex-col gap-6 text-left items-start z-20">
+            <span class="font-script text-accent text-3xl capitalize block -mb-4">Welcome to Gourmet Dining</span>
+            <h1 id="main-title" class="font-display font-black text-6xl md:text-8xl tracking-tight leading-none uppercase large-animation-1">
+              <span class="outline text-transparent">Gourmet</span><br />
+              <span class="bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">Burger</span>
             </h1>
             <p class="text-white/60 text-lg md:text-xl font-light leading-relaxed max-w-lg">
-              Bite into pure artisan perfection. <br />
+              Bite into pure culinary perfection. <br />
               100% flame-grilled fresh beef, melted cheese, <br />
               and farm-fresh ingredients in every layer.
             </p>
@@ -112,13 +131,9 @@
             </div>
           </div>
 
-          <div class="berries-container-bg pointer-events-none">
-            <img class="berry b7" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b8" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b9" src="assets/burger/tomato.png" alt="Tomato" />
-          </div>
-
-          <div class="relative flex justify-center items-center h-[320px] md:h-[450px] z-10 hero-center">
+          <div class="relative flex justify-center items-center h-[320px] md:h-[520px] z-10 hero-center flex-1">
+            <!-- Warm Amber backlight to highlight the showcase food image -->
+            <div class="absolute -z-10 w-[300px] h-[300px] md:w-[480px] md:h-[480px] rounded-full bg-accent/20 blur-[100px] pointer-events-none"></div>
             <div class="relative w-[280px] h-[280px] md:w-[420px] md:h-[420px] flex justify-center items-center [perspective:1000px] product-image-wrapper">
               <img
                 id="product-image"
@@ -129,26 +144,17 @@
             </div>
           </div>
 
-          <div class="berries-container pointer-events-none">
-            <img class="berry b1" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b2" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b3" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b4" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b5" src="assets/burger/tomato.png" alt="Tomato" />
-            <img class="berry b6" src="assets/burger/tomato.png" alt="Tomato" />
-          </div>
-
-          <div class="flex flex-col gap-8 items-center lg:items-end text-center lg:text-right z-20 hero-right">
+          <div class="flex-1 flex flex-col gap-8 items-center lg:items-end text-center lg:text-right z-20 hero-right">
             <div class="flex flex-col gap-6 items-center lg:items-end product-carousel">
               <div class="flex flex-row gap-6 mt-12 carousel-cards">
                 <div class="card active relative w-[120px] p-3 pt-14 rounded-3xl bg-white/10 border border-white/20 hover:border-white/40 backdrop-blur-md flex flex-col items-center gap-2 cursor-pointer shadow-lg transition-all duration-300 hover:-translate-y-1" data-flavor="burger">
-                  <img class="w-[105px] -mt-20 pointer-events-none transition-transform duration-500 will-change-transform mix-blend-screen" src="assets/burger/burger.png" alt="Meat Burgers" />
+                  <img class="w-[105px] -mt-24 pointer-events-none transition-transform duration-500 will-change-transform mix-blend-screen" src="assets/burger/burger.png" alt="Meat Burgers" />
                   <div class="card-info flex flex-col text-[11px] font-semibold tracking-wider text-center text-white/90">
                     <span>Meat Burgers</span>
                   </div>
                 </div>
                 <div class="card relative w-[120px] p-3 pt-14 rounded-3xl bg-white/10 border border-white/20 hover:border-white/40 backdrop-blur-md flex flex-col items-center gap-2 cursor-pointer shadow-lg transition-all duration-300 hover:-translate-y-1" data-flavor="donut">
-                  <img class="w-[105px] -mt-20 pointer-events-none transition-transform duration-500 will-change-transform mix-blend-screen" src="assets/donut/donut.png" alt="Gourmet Sweets" />
+                  <img class="w-[105px] -mt-24 pointer-events-none transition-transform duration-500 will-change-transform mix-blend-screen" src="assets/donut/donut.png" alt="Gourmet Sweets" />
                   <div class="card-info flex flex-col text-[11px] font-semibold tracking-wider text-center text-white/90">
                     <span>Gourmet Sweets</span>
                   </div>
@@ -167,26 +173,28 @@
         </div>
       </section>
 
-      <section id="menu" class="py-24 px-6 md:px-12 flex flex-col items-center justify-center relative z-10 w-full">
+      <section id="menu" class="py-32 px-[5%] flex flex-col items-center justify-center relative z-10 w-full">
+        <span class="font-script text-accent text-3xl capitalize block mb-2">Our Culinary Art</span>
         <h2 class="font-display font-black text-4xl md:text-6xl text-center mb-4 uppercase tracking-tight">
           Explore Our <span class="outline">Menu</span>
         </h2>
         <p class="text-white/50 text-base md:text-lg text-center max-w-xl mb-12">
           Handcrafted treats made fresh daily with premium ingredients.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-7xl mt-6" id="menu-grid">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 w-full max-w-[1200px] mt-6" id="menu-grid">
           <!-- Dynamic Menu Items Rendered via JavaScript -->
         </div>
       </section>
 
-      <section id="ingredients" class="py-24 px-6 md:px-12 flex flex-col items-center justify-center relative z-10 w-full">
+      <section id="ingredients" class="py-32 px-[5%] flex flex-col items-center justify-center relative z-10 w-full">
+        <span class="font-script text-accent text-3xl capitalize block mb-2">Purity in every layer</span>
         <h2 class="font-display font-black text-4xl md:text-6xl text-center mb-4 uppercase tracking-tight">
           <span class="outline">Artisan</span> Ingredients
         </h2>
         <p class="text-white/50 text-base md:text-lg text-center max-w-xl mb-16">
           We select only the freshest, high-quality ingredients for our premium creations.
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 w-full max-w-[1200px]">
           <div class="p-8 text-left flex flex-col gap-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-accent hover:-translate-y-2 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300">
             <div class="text-4xl mb-2">🥩</div>
             <h3 class="font-display font-bold text-xl text-white">Grass-Fed Beef</h3>
@@ -218,9 +226,10 @@
         </div>
       </section>
 
-      <section id="taste" class="py-24 px-6 md:px-12 flex flex-col items-center justify-center relative z-10 w-full">
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-12 w-full max-w-7xl">
+      <section id="taste" class="py-32 px-[5%] flex flex-col items-center justify-center relative z-10 w-full">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-16 w-full max-w-[1200px]">
           <div class="flex-1 flex flex-col gap-6 text-left items-start">
+            <span class="font-script text-accent text-3xl capitalize block -mb-4">The taste of perfection</span>
             <h2 class="font-display font-black text-4xl md:text-6xl text-left uppercase tracking-tight">
               Gourmet <span class="outline">Profile</span>
             </h2>
@@ -273,14 +282,15 @@
         </div>
       </section>
 
-      <section id="eco" class="py-24 px-6 md:px-12 flex flex-col items-center justify-center relative z-10 w-full">
+      <section id="eco" class="py-32 px-[5%] flex flex-col items-center justify-center relative z-10 w-full">
+        <span class="font-script text-accent text-3xl capitalize block mb-2">Kind to the Earth</span>
         <h2 class="font-display font-black text-4xl md:text-6xl text-center mb-4 uppercase tracking-tight">
           <span class="outline">Locally</span> Sourced
         </h2>
         <p class="text-white/50 text-base md:text-lg text-center max-w-xl mb-16">
           Delicious, mouthwatering food that is friendly to the environment.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-7xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 w-full max-w-[1200px]">
           <div class="p-8 text-left flex flex-col gap-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-accent hover:-translate-y-2 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300">
             <div class="text-4xl mb-2">🚜</div>
             <h3 class="font-display font-bold text-xl text-white">Local Farms</h3>
@@ -305,14 +315,15 @@
         </div>
       </section>
 
-      <section id="reviews" class="py-24 px-6 md:px-12 flex flex-col items-center justify-center relative z-10 w-full">
+      <section id="reviews" class="py-32 px-[5%] flex flex-col items-center justify-center relative z-10 w-full">
+        <span class="font-script text-accent text-3xl capitalize block mb-2">Gourmet Love</span>
         <h2 class="font-display font-black text-4xl md:text-6xl text-center mb-4 uppercase tracking-tight">
           What They <span class="outline">Say</span>
         </h2>
         <p class="text-white/50 text-base md:text-lg text-center max-w-xl mb-16">
           Hear from our community of gourmet enthusiasts.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-7xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 w-full max-w-[1200px]">
           <div class="p-8 text-left flex flex-col gap-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:-translate-y-1 transition-all duration-300">
             <div class="text-yellow-400 tracking-wider">⭐⭐⭐⭐⭐</div>
             <p class="text-white/75 text-sm italic leading-relaxed">
@@ -338,57 +349,60 @@
       </section>
     </main>
 
-    <footer class="bg-[#141210] border-t border-white/5 pt-16 pb-8 px-6 md:px-12 w-full">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-        <div class="flex flex-col gap-6">
-          <div class="flex items-center gap-3 font-semibold text-lg text-white">
-            <i class="bi bi-egg-fried text-2xl text-accent"></i>
-            <span class="tracking-wide">Burger Craft</span>
+    <footer class="bg-gradient-to-t from-black to-[#141210] border-t border-white/5 py-20 px-[5%] w-full relative overflow-hidden">
+      <!-- Ambient bottom glow -->
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[150px] bg-accent/5 blur-[80px] rounded-full pointer-events-none"></div>
+      
+      <div class="max-w-[1200px] mx-auto flex flex-col items-center gap-12 text-center relative z-10">
+        <!-- Brand logo -->
+        <div class="flex flex-col items-center gap-4">
+          <div class="logo flex items-center justify-center gap-3 font-semibold text-lg text-white">
+            <i class="bi bi-egg-fried logo-icon"></i>
+            <span>BURGER <b>CRAFT</b></span>
           </div>
-          <p class="text-white/50 text-sm leading-relaxed max-w-sm">
-            Experience the ultimate taste of premium, artisan-crafted burgers. Made with 100% fresh, locally sourced ingredients.
+          <p class="font-display italic text-white/50 text-lg max-w-md mt-2">
+            "Bespoke Culinary Artistry & Gastronomy"
           </p>
-          <div class="flex gap-4">
-            <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 hover:bg-accent hover:text-black border border-white/10 text-white/70 transition-all"
-              ><i class="bi bi-instagram"></i
-            ></a>
-            <a href="#" aria-label="Twitter" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 hover:bg-accent hover:text-black border border-white/10 text-white/70 transition-all"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 hover:bg-accent hover:text-black border border-white/10 text-white/70 transition-all"><i class="bi bi-tiktok"></i></a>
-          </div>
         </div>
-        <div class="flex flex-col gap-3 items-start md:pl-12">
-          <h4 class="font-display font-bold text-lg text-white mb-2">Explore</h4>
-          <a href="#home" class="text-white/50 hover:text-white transition-all text-sm">Home</a>
-          <a href="#menu" class="text-white/50 hover:text-white transition-all text-sm">Menu</a>
-          <a href="#ingredients" class="text-white/50 hover:text-white transition-all text-sm">Ingredients</a>
-          <a href="#taste" class="text-white/50 hover:text-white transition-all text-sm">Gourmet Profile</a>
-          <a href="#eco" class="text-white/50 hover:text-white transition-all text-sm">Locally Sourced</a>
-          <a href="#reviews" class="text-white/50 hover:text-white transition-all text-sm">Reviews</a>
+
+        <!-- Links Grid -->
+        <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 text-sm font-medium tracking-wider uppercase text-white/60">
+          <a href="#home" class="hover:text-accent transition-colors">Home</a>
+          <a href="#menu" class="hover:text-accent transition-colors">Menu</a>
+          <a href="#ingredients" class="hover:text-accent transition-colors">Ingredients</a>
+          <a href="#taste" class="hover:text-accent transition-colors">Gourmet Profile</a>
+          <a href="#eco" class="hover:text-accent transition-colors">Locally Sourced</a>
+          <a href="#reviews" class="hover:text-accent transition-colors">Reviews</a>
         </div>
-        <div class="flex flex-col gap-4">
-          <h4 class="font-display font-bold text-lg text-white mb-2">Join the Burger Club</h4>
-          <p class="text-white/50 text-sm leading-relaxed max-w-sm">
-            Stay updated. Subscribe to receive exclusive offers, new creations, and secret menu releases.
+
+        <!-- Social Icons -->
+        <div class="flex gap-4">
+          <a href="#" aria-label="Instagram" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/5 hover:bg-accent hover:text-black border border-white/10 hover:border-accent text-white/70 transition-all hover:-translate-y-1 shadow-md hover:shadow-accent/20">
+            <i class="bi bi-instagram text-lg"></i>
+          </a>
+          <a href="#" aria-label="Twitter" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/5 hover:bg-accent hover:text-black border border-white/10 hover:border-accent text-white/70 transition-all hover:-translate-y-1 shadow-md hover:shadow-accent/20">
+            <i class="bi bi-twitter-x text-lg"></i>
+          </a>
+          <a href="#" aria-label="TikTok" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/5 hover:bg-accent hover:text-black border border-white/10 hover:border-accent text-white/70 transition-all hover:-translate-y-1 shadow-md hover:shadow-accent/20">
+            <i class="bi bi-tiktok text-lg"></i>
+          </a>
+        </div>
+
+        <!-- Luxury Newsletter -->
+        <div class="w-full max-w-md flex flex-col gap-4 mt-4">
+          <h4 class="font-display font-bold text-lg tracking-widest uppercase text-white">Join the Gourmet Club</h4>
+          <p class="text-white/50 text-sm leading-relaxed max-w-xs mx-auto">
+            Subscribe to receive exclusive secret menu invitations.
           </p>
-          <form
-            class="flex gap-3 mt-2"
-            onsubmit="
-              event.preventDefault();
-              alert('Subscribed!');
-            "
-          >
-            <input
-              type="email"
-              placeholder="Your email address"
-              required
-              class="flex-1 px-4 py-3 rounded-full bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-all"
-            />
-            <button type="submit" class="px-6 py-3 rounded-full bg-accent text-black font-semibold text-sm hover:scale-105 transition-all">Subscribe</button>
+          <form class="flex gap-3 mt-2 w-full" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your email address" required class="flex-1 px-5 py-3.5 rounded-full bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-accent/40 transition-all placeholder:text-white/30" />
+            <button type="submit" class="px-8 py-3.5 rounded-full bg-accent text-black font-semibold text-xs tracking-widest uppercase hover:scale-105 transition-all shadow-lg shadow-accent/10">Subscribe</button>
           </form>
         </div>
-      </div>
-      <div class="max-w-7xl mx-auto border-t border-white/5 pt-8 text-center text-sm text-white/30">
-        <p>&copy; 2026 Burger Craft. All rights reserved.</p>
+
+        <div class="w-full border-t border-white/5 pt-8 text-center text-xs tracking-wider uppercase text-white/30">
+          <p>&copy; 2026 Burger Craft. All rights reserved.</p>
+        </div>
       </div>
     </footer>
 
