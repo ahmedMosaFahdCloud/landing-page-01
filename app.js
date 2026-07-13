@@ -347,14 +347,14 @@ if (hamburgerBtn && mobileMenu) {
     hamburgerBtn.addEventListener('click', () => {
         const open = mobileMenu.classList.toggle('open');
         hamburgerBtn.classList.toggle('open', open);
-        document.body.style.overflow = open ? 'hidden' : '';
+        document.body.classList.toggle('menu-open', open);
     });
 
     mobileNavLinks.forEach(link => {
         link.addEventListener('click', () => {
             mobileMenu.classList.remove('open');
             hamburgerBtn.classList.remove('open');
-            document.body.style.overflow = '';
+            document.body.classList.remove('menu-open');
         });
     });
 }
