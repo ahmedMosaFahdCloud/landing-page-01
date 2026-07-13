@@ -3,487 +3,601 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>مطعم السعدي | تجربة طهي سعودية فاخرة</title>
+    <title>بن البرازيل | قهوة برازيلية فاخرة محمصة يدوياً</title>
     <meta
       name="description"
-      content="جرب المذاق الفاخر للبرجر المطهو يدوياً بنكهات سعودية أصيلة والحلويات المبتكرة في مطعم السعدي. مكونات طازجة 100٪ مشوية على جمر حطب الغضا."
+      content="اكتشف عالم بن البرازيل — قهوة سبيشيالتي برازيلية أصيلة محمصة يدوياً في الرياض. حبوب فاخرة، كوبيات، ومعدات تحضير احترافية."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;700;900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,700;1,6..96,900&family=Playfair+Display:ital,wght@1,700;1,900&family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Great+Vibes&family=Pinyon+Script&display=swap"
-      rel="stylesheet"
-    />
-    <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body class="burger-theme">
-    <!-- ========== HEADER ========== -->
+  <body>
+    <!-- ══════════════════════════════════════════════
+         HEADER
+    ══════════════════════════════════════════════ -->
     <header class="site-header" id="site-header">
-      <div class="header-logo">
-        <i class="bi bi-egg-fried header-logo-icon"></i>
-        <span>مطعم <strong>السعدي</strong></span>
-      </div>
+      <a href="#home" class="brand" aria-label="بن البرازيل">
+        <i class="bi bi-cup-hot-fill brand-icon"></i>
+        <span>
+          <span data-i18n="site_name_1">بن</span>
+          <em data-i18n="site_name_2">البرازيل</em>
+        </span>
+      </a>
 
-      <nav class="header-nav" id="desktop-nav">
-        <a href="#home" class="nav-link active">الرئيسية</a>
-        <a href="#heritage" class="nav-link">قصة السعدي</a>
-        <a href="#menu" class="nav-link">القائمة</a>
-        <a href="#ingredients" class="nav-link">المكونات</a>
-        <a href="#taste" class="nav-link">ملف النكهة</a>
-        <a href="#reviews" class="nav-link">الآراء</a>
-        <a href="index-en.html" class="lang-switch-btn"><i class="bi bi-globe"></i> EN</a>
+      <nav class="header-nav" id="desktop-nav" aria-label="Desktop Navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">الرئيسية</a>
+        <a href="#story" class="nav-link" data-i18n="nav_story">قصتنا</a>
+        <a href="#products" class="nav-link" data-i18n="nav_products">المنتجات</a>
+        <a href="#roasting" class="nav-link" data-i18n="nav_roasting">التحميص</a>
+        <a href="#origins" class="nav-link" data-i18n="nav_origins">مناطق الأصل</a>
+        <a href="#subscriptions" class="nav-link" data-i18n="nav_subscriptions">اشتراكات</a>
+        <a href="#reviews" class="nav-link" data-i18n="nav_reviews">الآراء</a>
       </nav>
 
-      <button
-        class="hamburger"
-        id="hamburger-btn"
-        aria-label="Toggle mobile menu"
-      >
-        <span class="ham-bar"></span>
-        <span class="ham-bar"></span>
-        <span class="ham-bar"></span>
-      </button>
+      <div class="header-end">
+        <button class="lang-btn" aria-label="Toggle language">
+          <i class="bi bi-globe"></i>
+          <span data-i18n="lang_btn">English</span>
+        </button>
+        <button class="cart-btn" id="cart-toggle-btn" aria-label="Shopping Cart">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open navigation menu">
+          <span class="ham-bar"></span>
+          <span class="ham-bar"></span>
+          <span class="ham-bar"></span>
+        </button>
+      </div>
     </header>
 
-    <!-- ========== MOBILE MENU ========== -->
-    <div class="mobile-menu" id="mobile-menu">
+    <!-- ══════════════════════════════════════════════
+         MOBILE MENU
+    ══════════════════════════════════════════════ -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation Menu">
       <div class="mobile-menu-glow"></div>
       <div class="mobile-menu-content">
         <div class="mobile-menu-header">
-          <div class="header-logo">
-            <i class="bi bi-egg-fried header-logo-icon"></i>
-            <span>مطعم <strong>السعدي</strong></span>
-          </div>
+          <a href="#home" class="brand">
+            <i class="bi bi-cup-hot-fill brand-icon"></i>
+            <span>
+              <span data-i18n="site_name_1">بن</span>
+              <em data-i18n="site_name_2">البرازيل</em>
+            </span>
+          </a>
         </div>
-        <nav class="mobile-nav">
-          <a href="#home" class="mobile-nav-link"><span>01</span> الرئيسية</a>
-          <a href="#heritage" class="mobile-nav-link"><span>02</span> قصة السعدي</a>
-          <a href="#menu" class="mobile-nav-link"><span>03</span> القائمة</a>
-          <a href="#ingredients" class="mobile-nav-link"><span>04</span> المكونات</a>
-          <a href="#taste" class="mobile-nav-link"><span>05</span> ملف النكهة</a>
-          <a href="#reviews" class="mobile-nav-link"><span>06</span> الآراء</a>
-          <a href="index-en.html" class="lang-switch-btn"><i class="bi bi-globe"></i> EN</a>
+        <nav class="mobile-nav" aria-label="Mobile Navigation Menu">
+          <a href="#home" class="mobile-nav-link"><span>01</span> <span data-i18n="nav_home">الرئيسية</span></a>
+          <a href="#story" class="mobile-nav-link"><span>02</span> <span data-i18n="nav_story">قصتنا</span></a>
+          <a href="#products" class="mobile-nav-link"><span>03</span> <span data-i18n="nav_products">المنتجات</span></a>
+          <a href="#roasting" class="mobile-nav-link"><span>04</span> <span data-i18n="nav_roasting">التحميص</span></a>
+          <a href="#origins" class="mobile-nav-link"><span>05</span> <span data-i18n="nav_origins">مناطق الأصل</span></a>
+          <a href="#subscriptions" class="mobile-nav-link"><span>06</span> <span data-i18n="nav_subscriptions">اشتراكات</span></a>
+          <a href="#reviews" class="mobile-nav-link"><span>07</span> <span data-i18n="nav_reviews">الآراء</span></a>
+          <button class="lang-btn" style="margin-block-start: 1rem;">
+            <i class="bi bi-globe"></i>
+            <span data-i18n="lang_btn">English</span>
+          </button>
         </nav>
-        <div class="mobile-menu-footer">
-          <p class="mobile-menu-tagline">"كرم الضيافة وأصالة المذاق السعودي الفاخر"</p>
-          <div class="mobile-menu-socials">
-            <a href="#" class="social-btn" aria-label="Instagram"
-              ><i class="bi bi-instagram"></i
-            ></a>
-            <a href="#" class="social-btn" aria-label="Twitter"
-              ><i class="bi bi-twitter-x"></i
-            ></a>
-            <a href="#" class="social-btn" aria-label="TikTok"
-              ><i class="bi bi-tiktok"></i
-            ></a>
+        <div class="mobile-footer">
+          <p class="mobile-tagline">بن البرازيل - حكاية تمتد لعقود</p>
+          <div class="mobile-socials">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
           </div>
         </div>
       </div>
     </div>
 
-    <main>
-      <!-- ========== HERO SECTION ========== -->
+    <main id="main-content">
+      <!-- ══════════════════════════════════════════════
+           HERO SECTION (3D Coin-flip showcase)
+      ══════════════════════════════════════════════ -->
       <section id="home" class="hero-section">
-        <!-- Floating Particles -->
-        <div class="particles leaves-container">
-          <img class="leaf l1" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l2" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l3" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l4" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l5" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l6" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l7" src="assets/burger/lettuce.png" alt="" />
-          <img class="leaf l8" src="assets/burger/lettuce.png" alt="" />
-        </div>
-        <div class="particles berries-container-bg">
-          <img class="berry b11" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b12" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b13" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b14" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b15" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b16" src="assets/burger/tomato.png" alt="" />
-        </div>
-        <div class="particles berries-container">
-          <img class="berry b1" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b2" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b3" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b4" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b5" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b6" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b7" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b8" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b9" src="assets/burger/tomato.png" alt="" />
-          <img class="berry b10" src="assets/burger/tomato.png" alt="" />
+        <!-- Floating Particles (Coffee beans & leaves) -->
+        <div class="particles" aria-hidden="true">
+          <div class="bean bn1"></div>
+          <div class="bean bn2"></div>
+          <div class="bean bn3"></div>
+          <div class="bean bn4"></div>
+          <div class="bean bn5"></div>
+          <div class="bean bn6"></div>
+          <div class="bean bn7"></div>
+          <div class="bean bn8"></div>
+          <div class="bean bn9"></div>
+          <div class="bean bn10"></div>
+          <img class="leaf l1" src="assets/coffee/espresso.svg" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
+          <img class="leaf l2" src="assets/coffee/beans.svg" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
+          <img class="leaf l3" src="assets/coffee/cold.svg" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
         </div>
 
-        <!-- Hero Content Grid -->
         <div class="hero-grid">
-          <!-- Left Column -->
+          <!-- Left Column (Static info & buttons) -->
           <div class="hero-left">
-            <span class="script-label">أصالة المذاق السعودي الفاخر</span>
+            <span class="script-tag" data-i18n="hero_tag">من مزارع ميناس جيرايس البرازيلية</span>
             <h1 class="hero-title" id="main-title">
-              <span class="title-outline">برجر</span><br />
-              <span class="title-gradient">فاخر</span>
+              <span class="title-outline">إسبريسو</span><br />
+              <span class="title-gradient">فاخرة</span>
             </h1>
-            <p class="hero-desc">
-              نقدم لكم أجود أنواع لحوم الحاشي والأنجوس البلدي الطازج المشوي على جمر حطب الغضا الطبيعي، ممزوجاً ببهارات السعدي التراثية المبتكرة.
+            <p class="hero-desc" data-i18n="hero_desc">
+              اكتشف مذاق الحبوب البرازيلية الأصيلة المزروعة على ارتفاعات ١٢٠٠ متر، والمحمصة يدوياً بدقة متناهية لتمنحك تجربة قهوة لا تُنسى في كل كوب.
             </p>
             <div class="hero-actions">
-              <button
-                class="btn-primary"
-                onclick="
-                  document
-                    .querySelector('#menu')
-                    .scrollIntoView({ behavior: 'smooth' })
-                "
-              >
-                اطلب الآن <span class="btn-icon">←</span>
-              </button>
+              <a href="#products" class="btn-primary">
+                <span data-i18n="hero_cta">تسوق الآن</span>
+              </a>
+              <a href="#story" class="btn-secondary">
+                <span data-i18n="hero_cta_sub">اعرف قصتنا</span>
+              </a>
             </div>
+
+            <!-- Awards badge grid -->
             <div class="awards-container">
-              <div class="award-badge">
-                <div class="award-icon"><i class="bi bi-award"></i></div>
-                <div class="award-text">
-                  <span class="award-title">التميز السعودي</span>
-                  <span class="award-sub">أفضل تجربة شواء فاخرة 2026</span>
-                </div>
-              </div>
               <div class="award-badge">
                 <div class="award-icon"><i class="bi bi-fire"></i></div>
                 <div class="award-text">
-                  <span class="award-title">جودة الشواء</span>
-                  <span class="award-sub">حطب غضا طبيعي 100٪</span>
+                  <span class="award-title" data-i18n="award_roast">تحميص يدوي</span>
+                  <span class="award-sub" data-i18n="award_roast_sub">خبراء محترفون</span>
                 </div>
               </div>
               <div class="award-badge">
-                <div class="award-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="award-icon"><i class="bi bi-geo-alt"></i></div>
                 <div class="award-text">
-                  <span class="award-title">ضيافة سعودية</span>
-                  <span class="award-sub">قهوة عربية مجانية</span>
+                  <span class="award-title" data-i18n="award_origin">مصدر برازيلي</span>
+                  <span class="award-sub" data-i18n="award_origin_sub">مباشر من المزرعة</span>
+                </div>
+              </div>
+              <div class="award-badge">
+                <div class="award-icon"><i class="bi bi-truck"></i></div>
+                <div class="award-text">
+                  <span class="award-title" data-i18n="award_delivery">توصيل سريع</span>
+                  <span class="award-sub" data-i18n="award_delivery_sub">لكل المملكة</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Center Column — Product Showcase -->
+          <!-- Center Column (3D Rotating Product Image) -->
           <div class="hero-center">
             <div class="product-glow"></div>
-            <div class="product-image-wrapper" id="product-image-wrapper">
+            <div class="product-image-wrapper">
               <div class="product-spin-inner" id="product-spin-inner">
                 <img
                   id="product-image"
-                  src="assets/burger/burger.png"
-                  alt="Gourmet Burger"
+                  src="assets/coffee/espresso.svg"
+                  alt="Premium Espresso"
                   class="product-img"
                 />
               </div>
             </div>
           </div>
 
-          <!-- Right Column -->
+          <!-- Right Column (Selector cards & side title) -->
           <div class="hero-right">
-            <div class="flavor-cards" id="flavor-cards">
-              <div class="flavor-card active" data-flavor="burger">
-                <img
-                  class="flavor-card-img"
-                  src="assets/burger/burger.png"
-                  alt="Meat Burgers"
-                />
-                <span>برجر لحم</span>
+            <div class="flavor-cards">
+              <div class="flavor-card active" data-flavor="espresso">
+                <img class="flavor-card-img" src="assets/coffee/espresso.svg" alt="Espresso" />
+                <span data-i18n="tab_cups">الكوبيات</span>
+                <span class="flavor-card-dot"></span>
               </div>
-              <div class="flavor-card" data-flavor="donut">
-                <img
-                  class="flavor-card-img"
-                  src="assets/donut/donut.png"
-                  alt="Gourmet Sweets"
-                />
-                <span>حلويات فاخرة</span>
+              <div class="flavor-card" data-flavor="beans">
+                <img class="flavor-card-img" src="assets/coffee/beans.svg" alt="Beans" />
+                <span data-i18n="tab_beans">الحبوب</span>
+                <span class="flavor-card-dot"></span>
+              </div>
+              <div class="flavor-card" data-flavor="cold">
+                <img class="flavor-card-img" src="assets/coffee/cold.svg" alt="Cold Brew" />
+                <span data-i18n="tab_gear">المعدات</span>
+                <span class="flavor-card-dot"></span>
               </div>
             </div>
-            <div class="carousel-arrows">
-              <button class="nav-arrow arrow-prev" aria-label="Previous">
-                &#8594;
-              </button>
-              <button class="nav-arrow arrow-next" aria-label="Next">
-                &#8592;
-              </button>
-            </div>
-            <h2 class="side-title">
-              <span class="title-outline">مشوي</span><br />
-              بمثالية
+            
+            <h2 class="side-title" id="side-title">
+              <span class="title-outline">محمص</span><br />
+              بإتقان
             </h2>
           </div>
         </div>
       </section>
 
-      <!-- ========== HERITAGE SECTION ========== -->
-      <section id="heritage" class="content-section">
+      <!-- ══════════════════════════════════════════════
+           STATS BAR
+      ══════════════════════════════════════════════ -->
+      <div class="stats-bar" aria-label="Statistics">
+        <div class="stats-inner">
+          <div class="stat-item">
+            <span class="stat-number" data-count="8500">0</span>
+            <span class="stat-label" data-i18n="stats_customers">عميل سعيد</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="42">0</span>
+            <span class="stat-label" data-i18n="stats_varieties">نوع حبوب</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="4">0</span>
+            <span class="stat-label" data-i18n="stats_origins">مناطق أصل</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="1982">0</span>
+            <span class="stat-label" data-i18n="stats_founded">تأسست</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════
+           STORY SECTION
+      ══════════════════════════════════════════════ -->
+      <section id="story" class="content-section">
         <div class="section-inner">
-          <span class="script-label">أصالة المذاق السعودي</span>
-          <h2 class="section-title">
-            قصة مطعم <span class="title-outline">السعدي</span>
-          </h2>
-          <p class="section-desc">
-            تأسس مطعم السعدي ليمزج بين كرم الضيافة السعودية الأصيلة وأحدث تقنيات الطهي العالمي. نحن نحضر وجباتنا بشغف مستوحى من نكهات أجدادنا، لنقدم لكم تجربة برجر وحلويات مبتكرة تمثل تراثنا النجدي والحجازي بصورة عصرية مبهرة.
-          </p>
+          <div class="section-header">
+            <span class="script-tag" data-i18n="story_tag">حكاية تمتد لعقود</span>
+            <h2 class="section-title">
+              <span data-i18n="story_title">قصة بن البرازيل</span>
+            </h2>
+            <p class="section-desc" data-i18n="story_desc">
+              منذ عام ١٩٨٢، نتعاون مع مزارع عائلية صغيرة في منطقة ميناس جيرايس البرازيلية، نختار حبوب القهوة الأجود بعناية فائقة، نحمصها بأيدي خبرائنا الحرفيين ونوصلها إلى منزلك طازجة كما لو انتُزعت للتو من الشجرة.
+            </p>
+          </div>
           <div class="cards-grid cards-grid--3">
             <div class="glass-card">
-              <div class="card-emoji">🇸🇦</div>
-              <h3 class="card-title">هوية وطنية</h3>
-              <p class="card-desc">
-                كل طبق نقدمه يحمل لمسة من بهاراتنا المحلية ونكهاتنا التقليدية كالتمر والهيل والزعفران.
+              <h3 class="card-title" data-i18n="story_card1_title">زراعة طبيعية</h3>
+              <p class="card-desc" data-i18n="story_card1_desc">
+                حبوبنا تنمو في مزارع معتمدة عضوياً على ارتفاعات ١٢٠٠–١٨٠٠ متر تحت ظلال الأشجار الاستوائية دون استخدام مبيدات كيميائية.
               </p>
             </div>
             <div class="glass-card">
-              <div class="card-emoji">☕</div>
-              <h3 class="card-title">كرم الضيافة</h3>
-              <p class="card-desc">
-                نقدم القهوة السعودية الفاخرة مجاناً لجميع زوارنا ترحيباً بكم في أتيلييه السعدي.
+              <h3 class="card-title" data-i18n="story_card2_title">تحميص يدوي حرفي</h3>
+              <p class="card-desc" data-i18n="story_card2_desc">
+                يتم تحميص كل دفعة يدوياً في محمصتنا بالرياض بواسطة محترفين معتمدين من SCA، مع ضبط دقيق للحرارة والوقت لكل نوع من حبوبنا.
               </p>
             </div>
             <div class="glass-card">
-              <div class="card-emoji">🔥</div>
-              <h3 class="card-title">شواء الحطب التقليدي</h3>
-              <p class="card-desc">
-                نشوي لحومنا الطازجة على جمر حطب الغضا الطبيعي لنمنحكم نكهة التدخين الأصيلة.
+              <h3 class="card-title" data-i18n="story_card3_title">تعبئة وتوصيل فوري</h3>
+              <p class="card-desc" data-i18n="story_card3_desc">
+                يُعبأ طلبك فور تحميصه في أكياس مُفرغة من الهواء بصمام مؤشر الطزاجة ويُوصَّل خلال ٢٤–٤٨ ساعة للحفاظ على النضارة الكاملة.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ========== MENU SECTION ========== -->
-      <section id="menu" class="content-section">
+      <!-- ══════════════════════════════════════════════
+           PRODUCTS SECTION
+      ══════════════════════════════════════════════ -->
+      <section id="products" class="content-section">
         <div class="section-inner">
-          <span class="script-label">فن الطهي لدينا</span>
-          <h2 class="section-title">
-            استكشف <span class="title-outline">القائمة</span>
-          </h2>
-          <p class="section-desc">
-            مأكولات السعدي المبتكرة وحلوياتنا الفاخرة المحضرة طازجة يومياً بمكونات سعودية ممتازة.
-          </p>
-          <div class="menu-grid" id="menu-grid">
-            <!-- Rendered by JS -->
+          <div class="section-header">
+            <span class="script-tag" data-i18n="shop_tag">اختر ما يناسب ذوقك</span>
+            <h2 class="section-title">
+              <span data-i18n="shop_title">متجر القهوة</span>
+            </h2>
+            <p class="section-desc" data-i18n="shop_desc">
+              حبوب محمصة طازجة، وكوبيات قهوة فاخرة للمنزل والمكتب.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <!-- ========== INGREDIENTS SECTION ========== -->
-      <section id="ingredients" class="content-section">
-        <div class="section-inner">
-          <span class="script-label">النقاء في كل طبقة</span>
-          <h2 class="section-title">
-            مكونات <span class="title-outline">طبيعية</span> فاخرة
-          </h2>
-          <p class="section-desc">
-            نختار فقط المكونات الطازجة والأعلى جودة لإبداعاتنا المتميزة.
-          </p>
-          <div class="cards-grid cards-grid--4" id="ingredients-grid">
-             <!-- Rendered dynamically by JS to match active flavor! -->
+          <div class="product-tabs" role="tablist" aria-label="Product Categories">
+            <button class="tab-btn active" data-tab="cups" role="tab" aria-selected="true" data-i18n="tab_cups">الكوبيات</button>
+            <button class="tab-btn" data-tab="beans" role="tab" aria-selected="false" data-i18n="tab_beans">الحبوب</button>
+            <button class="tab-btn" data-tab="gear" role="tab" aria-selected="false" data-i18n="tab_gear">المعدات</button>
           </div>
-        </div>
-      </section>
 
-      <!-- ========== TASTE PROFILE SECTION ========== -->
-      <section id="taste" class="content-section">
-        <div class="section-inner">
-          <div class="taste-layout">
-            <div class="taste-text">
-              <span class="script-label">طعم المثالية</span>
-              <h2 class="section-title section-title--left">
-                ملف النكهة <span class="title-outline">الفاخرة</span>
-              </h2>
-              <p class="section-desc section-desc--left">
-                قضى فريق الطهي لدينا أشهراً في موازنة النسب الدقيقة للحم المشوي والجبن الغني والخضروات الطازجة للحصول على تناغم مثالي يسيل له اللعاب في كل قضمة.
-              </p>
+          <div class="products-slider-wrap">
+            <div class="products-slider-track" id="products-slider-track" aria-label="Product list">
+              <!-- Rendered dynamically by JS -->
             </div>
-            <div class="taste-meters glass-card">
-              <div class="meter-row">
-                <div class="meter-label">
-                  <span>العصارة</span>
-                  <span>95%</span>
-                </div>
-                <div class="meter-track">
-                  <div class="meter-fill" style="width: 95%"></div>
-                </div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-label">
-                  <span>الطزاجة</span>
-                  <span>90%</span>
-                </div>
-                <div class="meter-track">
-                  <div class="meter-fill" style="width: 90%"></div>
-                </div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-label">
-                  <span>الحرارة والتوابل</span>
-                  <span id="heat-text">45%</span>
-                </div>
-                <div class="meter-track">
-                  <div
-                    class="meter-fill"
-                    id="heat-meter-fill"
-                    style="width: 45%"
-                  ></div>
-                </div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-label">
-                  <span>المواد الحافظة والصناعية</span>
-                  <span>0%</span>
-                </div>
-                <div class="meter-track">
-                  <div class="meter-fill" style="width: 0%"></div>
-                </div>
+            <div class="products-slider-arrows">
+              <button class="slider-arrow" id="products-prev" aria-label="Previous product">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+              <button class="slider-arrow" id="products-next" aria-label="Next product">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           ROASTING SECTION
+      ══════════════════════════════════════════════ -->
+      <section id="roasting" class="content-section">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="script-tag" data-i18n="roast_tag">فن التحميص</span>
+            <h2 class="section-title">
+              <span data-i18n="roast_title">مستويات التحميص</span>
+            </h2>
+            <p class="section-desc" data-i18n="roast_desc">
+              اختر مستوى التحميص الذي يناسب ذوقك تماماً — من الحموضة اللطيفة إلى المرارة الكاملة.
+            </p>
+          </div>
+          <div class="roasting-levels">
+            <div class="roast-card">
+              <div class="roast-bar" style="--roast-pct: 30%; --roast-color: #c8956c;"></div>
+              <h3 class="roast-title" data-i18n="roast_light_title">تحميص خفيف</h3>
+              <p class="roast-desc" data-i18n="roast_light_desc">
+                نكهات فاكهية وزهرية. حموضة عالية. ملائم للقهوة المقطرة والفلتر.
+              </p>
+              <div class="roast-tags">
+                <span>توت</span>
+                <span>ياسمين</span>
+                <span>خوخ</span>
               </div>
             </div>
+            <div class="roast-card featured">
+              <div class="roast-badge" data-i18n="most_popular">الأكثر طلباً</div>
+              <div class="roast-bar" style="--roast-pct: 58%; --roast-color: #8B4513;"></div>
+              <h3 class="roast-title" data-i18n="roast_medium_title">تحميص متوسط</h3>
+              <p class="roast-desc" data-i18n="roast_medium_desc">
+                توازن مثالي بين الحموضة والجسم الكامل. نكهات شوكولاتة وكراميل. يناسب الإسبريسو والأمريكانو.
+              </p>
+              <div class="roast-tags">
+                <span>شوكولاتة</span>
+                <span>كراميل</span>
+                <span>لوز</span>
+              </div>
+            </div>
+            <div class="roast-card">
+              <div class="roast-bar" style="--roast-pct: 85%; --roast-color: #3d1c02;"></div>
+              <h3 class="roast-title" data-i18n="roast_dark_title">تحميص غامق</h3>
+              <p class="roast-desc" data-i18n="roast_dark_desc">
+                جسم كثيف ونكهة قوية دافئة. مرارة مقبولة وعمق استثنائي. ملائم للكابتشينو والموكا.
+              </p>
+              <div class="roast-tags">
+                <span>تبغ</span>
+                <span>كاكاو</span>
+                <span>جوز</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ========== ECO SECTION ========== -->
-      <section id="eco" class="content-section">
+      <!-- ══════════════════════════════════════════════
+           ORIGINS SECTION
+      ══════════════════════════════════════════════ -->
+      <section id="origins" class="content-section">
         <div class="section-inner">
-          <span class="script-label">صديق للبيئة</span>
-          <h2 class="section-title">
-            مصادر <span class="title-outline">محلية</span> مستدامة
-          </h2>
-          <p class="section-desc">
-            طعام لذيذ يسيل له اللعاب وصديق للبيئة في نفس الوقت.
-          </p>
-          <div class="cards-grid cards-grid--3">
-            <div class="glass-card">
-              <div class="card-emoji">🚜</div>
-              <h3 class="card-title">مزارع محلية</h3>
-              <p class="card-desc">
-                يتم الحصول على مكوناتنا الأساسية ومنتجاتنا الطازجة من مزارع عائلية مستدامة تقع على بعد 100 ميل من مطبخنا.
-              </p>
+          <div class="section-header">
+            <span class="script-tag" data-i18n="origins_tag">رحلة الحبة</span>
+            <h2 class="section-title">
+              <span data-i18n="origins_title">مناطق الأصل</span>
+            </h2>
+            <p class="section-desc" data-i18n="origins_desc">
+              نستورد حبوبنا من أعرق المناطق البرازيلية المتخصصة في إنتاج قهوة سبيشيالتي عالمية المستوى.
+            </p>
+          </div>
+          <div class="cards-grid cards-grid--4" id="origins-grid">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           SUBSCRIPTIONS SECTION
+      ══════════════════════════════════════════════ -->
+      <section id="subscriptions" class="content-section">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="script-tag" data-i18n="sub_tag">قهوتك كل شهر</span>
+            <h2 class="section-title">
+              <span data-i18n="sub_title">خطط الاشتراك</span>
+            </h2>
+            <p class="section-desc" data-i18n="sub_desc">
+              اشترك وسنختار لك أجود الحبوب المحمصة طازجاً كل شهر مع توصيل مجاني لباب منزلك.
+            </p>
+          </div>
+          <div class="plans-grid">
+            <!-- Classic Plan -->
+            <div class="plan-card">
+              <div class="plan-icon"><i class="bi bi-bookmark-heart"></i></div>
+              <h3 class="plan-name" data-i18n="plan_classic_title">كلاسيك</h3>
+              <div class="plan-price">
+                <span data-i18n="plan_classic_price">٩٩</span>
+                <span data-i18n="plan_classic_period">ريال / شهر</span>
+              </div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_classic_f1">٢٥٠ جرام حبوب محمصة</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_classic_f2">تحميص واحد تختاره</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_classic_f3">توصيل شهري مجاني</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_classic_f4">بطاقة وصف النكهة</span></li>
+              </ul>
+              <button class="btn-primary btn-plan" data-i18n="btn_subscribe">ابدأ الاشتراك</button>
             </div>
-            <div class="glass-card">
-              <div class="card-emoji">📦</div>
-              <h3 class="card-title">خالي من البلاستيك</h3>
-              <p class="card-desc">
-                من مطبخنا إلى يديك، نستخدم تغليفاً خالياً من البلاستيك بنسبة 100٪ وقابلاً لإعادة التدوير والتحلل العضوي.
-              </p>
+
+            <!-- Connoisseur Plan -->
+            <div class="plan-card featured">
+              <div class="plan-badge" data-i18n="best_value">الأوفر قيمة</div>
+              <div class="plan-icon"><i class="bi bi-stars"></i></div>
+              <h3 class="plan-name" data-i18n="plan_connoisseur_title">كونيسير</h3>
+              <div class="plan-price">
+                <span data-i18n="plan_connoisseur_price">١٧٩</span>
+                <span data-i18n="plan_connoisseur_period">ريال / شهر</span>
+              </div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_connoisseur_f1">٥٠٠ جرام حبوب مختارة</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_connoisseur_f2">أصلان مختلفان</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_connoisseur_f3">توصيل مجاني + مستعجل</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_connoisseur_f4">تقرير تذوق شهري</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_connoisseur_f5">خصم ١٥٪ على المتجر</span></li>
+              </ul>
+              <button class="btn-primary btn-plan" data-i18n="btn_subscribe">ابدأ الاشتراك</button>
             </div>
-            <div class="glass-card">
-              <div class="card-emoji">🌾</div>
-              <h3 class="card-title">مخبوزات عضوية</h3>
-              <p class="card-desc">
-                يتم خبز خبز البرجر المميز لدينا والحلويات يومياً في المطعم باستخدام الدقيق العضوي والخميرة الطبيعية.
-              </p>
+
+            <!-- Business Plan -->
+            <div class="plan-card">
+              <div class="plan-icon"><i class="bi bi-building"></i></div>
+              <h3 class="plan-name" data-i18n="plan_business_title">بيزنس</h3>
+              <div class="plan-price">
+                <span data-i18n="plan_business_price">٣٤٩</span>
+                <span data-i18n="plan_business_period">ريال / شهر</span>
+              </div>
+              <ul class="plan-features">
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_business_f1">١ كيلو حبوب متنوعة</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_business_f2">٤ أصول مختلفة</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_business_f3">توصيل أسبوعي</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_business_f4">مدرب قهوة للشركات</span></li>
+                <li><i class="bi bi-check2"></i> <span data-i18n="plan_business_f5">خصم ٢٥٪ على المعدات</span></li>
+              </ul>
+              <button class="btn-primary btn-plan" data-i18n="btn_subscribe">ابدأ الاشتراك</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ========== REVIEWS SECTION ========== -->
+      <!-- ══════════════════════════════════════════════
+           TESTIMONIALS SECTION
+      ══════════════════════════════════════════════ -->
       <section id="reviews" class="content-section">
         <div class="section-inner">
-          <span class="script-label">آراء عشاق الطعم</span>
-          <h2 class="section-title">
-            ماذا <span class="title-outline">يقولون</span> عنا
-          </h2>
-          <p class="section-desc">
-            استمع إلى آراء مجتمعنا من عشاق الطهي الرفيع.
-          </p>
-          <div class="cards-grid cards-grid--3">
-            <div class="glass-card review-card">
-              <div class="review-stars">⭐⭐⭐⭐⭐</div>
-              <p class="review-text">
-                "برجر الحاشي من السعدي يمثل تحفة فنية حقيقية! اللحم عصري للغاية وبهارات نجد تضفي مذاقاً ساحراً."
-              </p>
-              <span class="review-author">— سارة م.، محب طعام موثق</span>
+          <div class="section-header">
+            <span class="script-tag" data-i18n="reviews_tag">كلام من القلب</span>
+            <h2 class="section-title">
+              <span data-i18n="reviews_title">ماذا يقولون عنّا</span>
+            </h2>
+            <p class="section-desc" data-i18n="reviews_desc">
+              أكثر من ٨٠٠٠ عميل يثقون في بن البرازيل.
+            </p>
+          </div>
+          <div class="testimonials-slider-wrap">
+            <div id="testimonials-track" role="region" aria-label="Customer Reviews">
+              <!-- Rendered dynamically by JS -->
             </div>
-            <div class="glass-card review-card">
-              <div class="review-stars">⭐⭐⭐⭐⭐</div>
-              <p class="review-text">
-                "دونات الكراميل المملح ودبس تمر الخلاص تفوق الخيال! تجربة تستحق الزيارة مراراً وتكراراً."
-              </p>
-              <span class="review-author">— ديفيد ك.، عاشق البرجر</span>
-            </div>
-            <div class="glass-card review-card">
-              <div class="review-stars">⭐⭐⭐⭐⭐</div>
-              <p class="review-text">
-                "تجربة طعام ممتازة تأتيك في غلاف قابل للتحلل بالكامل. مطعم السعدي يعيد تعريف ما يجب أن تكون عليه الفخامة الوطنية."
-              </p>
-              <span class="review-author">— إيلينا ر.، الطاهي الصديق للبيئة</span>
+            <div class="testimonials-controls">
+              <button class="slider-arrow" id="testimonials-prev" aria-label="Previous review">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+              <div id="testimonials-dots" role="tablist"></div>
+              <button class="slider-arrow" id="testimonials-next" aria-label="Next review">
+                <i class="bi bi-chevron-left"></i>
+              </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           NEWSLETTER
+      ══════════════════════════════════════════════ -->
+      <section class="newsletter-section" aria-label="Newsletter Subscription">
+        <div class="newsletter-inner">
+          <div class="newsletter-text">
+            <span class="script-tag" data-i18n="newsletter_tag">ابقَ على اطلاع</span>
+            <h2 class="section-title">
+              <span data-i18n="newsletter_title">اشترك في النشرة</span>
+            </h2>
+            <p class="section-desc" data-i18n="newsletter_desc">
+              احصل على أولى المحامص الجديدة، وعروض المشتركين الحصرية، ومحتوى تذوق القهوة مجاناً.
+            </p>
+          </div>
+          <form
+            class="newsletter-form"
+            onsubmit="event.preventDefault(); alert(document.documentElement.lang === 'ar' ? 'تم الاشتراك بنجاح!' : 'Subscribed successfully!');"
+            aria-label="Newsletter Form"
+          >
+            <input
+              type="email"
+              placeholder="بريدك الإلكتروني"
+              data-i18n="newsletter_placeholder"
+              required
+              class="newsletter-input"
+              aria-label="Email Address"
+            />
+            <button type="submit" class="btn-primary" data-i18n="newsletter_btn">
+              اشتراك مجاني
+            </button>
+          </form>
         </div>
       </section>
     </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="site-footer">
+    <!-- ══════════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════════ -->
+    <footer class="site-footer" role="contentinfo">
       <div class="footer-glow"></div>
       <div class="footer-inner">
         <div class="footer-brand">
-          <div class="footer-logo">
-            <i class="bi bi-egg-fried footer-logo-icon"></i>
-            <span>مطعم <strong>السعدي</strong></span>
-          </div>
-          <p class="footer-tagline">
-            "كرم الضيافة وأصالة المذاق السعودي الفاخر"
-          </p>
+          <a href="#home" class="brand">
+            <i class="bi bi-cup-hot-fill brand-icon"></i>
+            <span>
+              <span data-i18n="site_name_1">بن</span>
+              <em data-i18n="site_name_2">البرازيل</em>
+            </span>
+          </a>
+          <p class="footer-tagline">بن البرازيل - حكاية تمتد لعقود</p>
         </div>
-
-        <nav class="footer-nav">
-          <a href="#home" class="footer-link">الرئيسية</a>
-          <a href="#heritage" class="footer-link">قصة السعدي</a>
-          <a href="#menu" class="footer-link">القائمة</a>
-          <a href="#ingredients" class="footer-link">المكونات</a>
-          <a href="#taste" class="footer-link">ملف النكهة</a>
-          <a href="#reviews" class="footer-link">الآراء</a>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="#home" class="footer-link" data-i18n="nav_home">الرئيسية</a>
+          <a href="#story" class="footer-link" data-i18n="nav_story">قصتنا</a>
+          <a href="#products" class="footer-link" data-i18n="nav_products">المنتجات</a>
+          <a href="#roasting" class="footer-link" data-i18n="nav_roasting">التحميص</a>
+          <a href="#origins" class="footer-link" data-i18n="nav_origins">مناطق الأصل</a>
+          <a href="#subscriptions" class="footer-link" data-i18n="nav_subscriptions">اشتراكات</a>
         </nav>
-
         <div class="footer-socials">
-          <a href="#" class="social-btn" aria-label="Instagram"
-            ><i class="bi bi-instagram"></i
-          ></a>
-          <a href="#" class="social-btn" aria-label="Twitter"
-            ><i class="bi bi-twitter-x"></i
-          ></a>
-          <a href="#" class="social-btn" aria-label="TikTok"
-            ><i class="bi bi-tiktok"></i
-          ></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
         </div>
-
-        <div class="footer-newsletter">
-          <h4 class="newsletter-title">انضم إلى نادي النكهة الفاخرة</h4>
-          <p class="newsletter-desc">
-            اشترك لتلقي دعوات حصرية لقائمتنا السرية ونكهاتنا الموسمية.
-          </p>
-          <form
-            class="newsletter-form"
-            onsubmit="
-              event.preventDefault();
-              alert('تم الاشتراك! 🍔');
-            "
-          >
-            <input
-              type="email"
-              placeholder="عنوان بريدك الإلكتروني"
-              required
-              class="newsletter-input"
-            />
-            <button type="submit" class="btn-primary btn-sm">اشتراك</button>
-          </form>
-        </div>
-
         <div class="footer-bottom">
-          <p>جميع الحقوق محفوظة © 2026 مطعم السعدي السعودي.</p>
+          <p>© 2026 بن البرازيل — جميع الحقوق محفوظة</p>
         </div>
       </div>
     </footer>
 
-    <script src="app.js"></script>
+    <!-- ══════════════════════════════════════════════
+         SHOPPING CART PANEL
+    ══════════════════════════════════════════════ -->
+    <div id="cart-overlay" aria-hidden="true"></div>
+
+    <aside id="cart-panel" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="cart-panel-header">
+        <h2 class="cart-panel-title">
+          <i class="bi bi-bag"></i> <span data-i18n="cart_title">عربة التسوق</span>
+        </h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Shopping Cart">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="cart-panel-body">
+        <div id="cart-empty">
+          <i class="bi bi-bag-x"></i>
+          <p data-i18n="cart_empty">سلتك فارغة — أضف شيئاً جميلاً!</p>
+        </div>
+        <div id="cart-items-list" aria-live="polite"></div>
+      </div>
+
+      <div class="cart-panel-footer" id="cart-actions">
+        <div class="cart-total-row">
+          <span class="cart-total-label" data-i18n="cart_total">المجموع</span>
+          <span class="cart-total-value" id="cart-total">٠ ريال</span>
+        </div>
+        <div class="cart-footer-btns">
+          <button class="btn-cart-clear" id="cart-clear-btn" data-i18n="cart_clear">إفراغ السلة</button>
+          <button class="btn-primary btn-checkout" id="cart-checkout-btn">
+            <i class="bi bi-bag-check"></i> <span data-i18n="cart_checkout">إتمار الطلب</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════════════
+         SCRIPTS
+    ══════════════════════════════════════════════ -->
+    <script src="js/coffee-data.js"></script>
+    <script src="js/coffee-cart.js"></script>
+    <script src="js/coffee-slider.js"></script>
+    <script src="js/coffee-animations.js"></script>
+    <script src="js/coffee-main.js"></script>
   </body>
 </html>

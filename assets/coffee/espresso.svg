@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8973A" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#C8973A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8B85A"/>
+      <stop offset="100%" stop-color="#C8973A"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Glow -->
+  <circle cx="250" cy="250" r="220" fill="url(#glow)"/>
+  
+  <!-- Steam lines -->
+  <path d="M210,150 Q220,110 200,80 T220,30" fill="none" stroke="#E8B85A" stroke-width="4" opacity="0.7" stroke-linecap="round"/>
+  <path d="M250,150 Q265,100 240,75 T260,25" fill="none" stroke="#F5DFA0" stroke-width="5" opacity="0.9" stroke-linecap="round"/>
+  <path d="M290,150 Q280,120 300,90 T280,35" fill="none" stroke="#E8B85A" stroke-width="4" opacity="0.7" stroke-linecap="round"/>
+
+  <!-- Coffee Cup Body -->
+  <path d="M150,180 L350,180 L320,380 C315,410 290,420 250,420 C210,420 185,410 180,380 Z" fill="url(#cupGrad)"/>
+  
+  <!-- Cup Rim -->
+  <ellipse cx="250" cy="180" rx="100" ry="15" fill="#F5DFA0"/>
+  
+  <!-- Cup Handle -->
+  <path d="M340,220 C390,220 400,320 325,330" fill="none" stroke="url(#cupGrad)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M340,220 C390,220 400,320 325,330" fill="none" stroke="#0A0705" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Inner Liquid -->
+  <ellipse cx="250" cy="182" rx="90" ry="11" fill="#2E1206"/>
+  <ellipse cx="245" cy="183" rx="75" ry="8" fill="#52250F"/>
+</svg>
