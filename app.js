@@ -1,4 +1,4 @@
-const modelViewer = document.querySelector('#product-model');
+const productImage = document.querySelector('#product-image');
 const berriesFG = document.querySelector('.berries-container');
 const berriesBG = document.querySelector('.berries-container-bg');
 const leavesBG = document.querySelector('.leaves-container');
@@ -12,49 +12,53 @@ const flavorConfig = {
         innerColor: '#c2410c',
         midColor: '#78350f',
         outerColor: '#1c1917',
-        modelSrc: 'assets/models/burger.glb',
-        modelAlt: 'Gourmet Burger 3D Model',
+        imageSrc: 'assets/burger/burger.png',
+        imageAlt: 'Gourmet Burger 3D Render',
         sideTitle: '<span class="outline">Flawlessly</span><br>Grilled',
         themeClass: 'burger-theme',
         heatWidth: '45%',
         heatText: '45%',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/tomato.png' : 'assets/particles/onion.png'
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/burger/tomato.png' : 'assets/burger/onion.png',
+        leafSrc: 'assets/burger/lettuce.png'
     },
     pizza: {
         innerColor: '#991b1b',
         midColor: '#450a0a',
         outerColor: '#1c1917',
-        modelSrc: 'assets/models/pizza.glb',
-        modelAlt: 'Gourmet Pizza 3D Model',
+        imageSrc: 'assets/pizza/pizza.png',
+        imageAlt: 'Gourmet Pizza 3D Render',
         sideTitle: '<span class="outline">Stone</span><br>Baked',
         themeClass: 'pizza-theme',
         heatWidth: '95%',
         heatText: '95%',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/jalapeno.png' : 'assets/particles/onion.png'
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/pizza/jalapeno.png' : 'assets/pizza/onion.png',
+        leafSrc: 'assets/pizza/jalapeno.png'
     },
     donut: {
         innerColor: '#db2777',
         midColor: '#831843',
         outerColor: '#1c1917',
-        modelSrc: 'assets/models/donut.glb',
-        modelAlt: 'Glazed Donut 3D Model',
+        imageSrc: 'assets/donut/donut.png',
+        imageAlt: 'Glazed Donut 3D Render',
         sideTitle: '<span class="outline">Sweetly</span><br>Glazed',
         themeClass: 'donut-theme',
         heatWidth: '10%',
         heatText: 'Sweet',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/tomato.png' : 'assets/particles/onion.png'
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/donut/cherry.png' : 'assets/donut/chocolate-curl.png',
+        leafSrc: 'assets/donut/cherry.png'
     },
     drink: {
         innerColor: '#2563eb',
         midColor: '#1e3a8a',
         outerColor: '#1c1917',
-        modelSrc: 'assets/models/drink.glb',
-        modelAlt: 'Ice Cold Drink 3D Model',
+        imageSrc: 'assets/drink/drink.png',
+        imageAlt: 'Ice Cold Drink 3D Render',
         sideTitle: '<span class="outline">Ice</span><br>Cold',
         themeClass: 'drink-theme',
         heatWidth: '20%',
         heatText: 'Chill',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/tomato.png' : 'assets/particles/onion.png'
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/drink/mint.png' : 'assets/drink/lemon.png',
+        leafSrc: 'assets/drink/mint.png'
     }
 };
 
@@ -65,14 +69,19 @@ const getBerrySrc = (flavor, index) => {
 
 // Preload images
 const preloadedImages = [
-    'assets/previews/burger.png',
-    'assets/previews/pizza.png',
-    'assets/previews/donut.png',
-    'assets/previews/drink.png',
-    'assets/particles/lettuce.png',
-    'assets/particles/tomato.png',
-    'assets/particles/jalapeno.png',
-    'assets/particles/onion.png'
+    'assets/burger/burger.png',
+    'assets/burger/tomato.png',
+    'assets/burger/onion.png',
+    'assets/burger/lettuce.png',
+    'assets/pizza/pizza.png',
+    'assets/pizza/jalapeno.png',
+    'assets/pizza/onion.png',
+    'assets/donut/donut.png',
+    'assets/donut/cherry.png',
+    'assets/donut/chocolate-curl.png',
+    'assets/drink/drink.png',
+    'assets/drink/mint.png',
+    'assets/drink/lemon.png'
 ];
 preloadedImages.forEach(src => {
     const img = new Image();
@@ -136,8 +145,8 @@ async function switchFlavor(flavor) {
         ease: 'power2.in',
         onUpdate: () => {
             switchSpin = spinObj.val;
-            if (modelViewer) {
-                modelViewer.style.filter = `blur(${spinObj.blur}px)`;
+            if (productImage) {
+                productImage.style.filter = `blur(${spinObj.blur}px)`;
             }
         },
         onComplete: async () => {
@@ -147,11 +156,15 @@ async function switchFlavor(flavor) {
             });
             body.classList.add(config.themeClass);
             
-            if (modelViewer) {
-                modelViewer.src = config.modelSrc;
-                modelViewer.alt = config.modelAlt;
-                modelViewer.exposure = '1.2';
+            if (productImage) {
+                productImage.src = config.imageSrc;
+                productImage.alt = config.imageAlt;
             }
+            
+            // Dynamically swap the background leaves
+            document.querySelectorAll('.leaf').forEach(leaf => {
+                leaf.src = config.leafSrc;
+            });
             
             const sideTitle = document.querySelector('.side-title');
             if (sideTitle) {
@@ -170,14 +183,14 @@ async function switchFlavor(flavor) {
                 ease: 'back.out(0.7)',
                 onUpdate: () => {
                     switchSpin = spinObj.val;
-                    if (modelViewer) {
-                        modelViewer.style.filter = `blur(${spinObj.blur}px)`;
+                    if (productImage) {
+                        productImage.style.filter = `blur(${spinObj.blur}px)`;
                     }
                 },
                 onComplete: () => {
                     switchSpin = 0;
-                    if (modelViewer) {
-                        modelViewer.style.filter = 'none';
+                    if (productImage) {
+                        productImage.style.filter = 'none';
                     }
                 }
             });
@@ -271,8 +284,11 @@ function animate() {
     currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
     currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
 
-    if (modelViewer) {
-        modelViewer.cameraOrbit = `${(currentMouse.x * 40) + switchSpin}deg ${75 + (currentMouse.y * 15)}deg 380%`;
+    if (productImage) {
+        const rotateY = currentMouse.x * 35;
+        const rotateX = -currentMouse.y * 35;
+        const translateZ = 30;
+        productImage.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) rotateZ(${switchSpin}deg) translateZ(${translateZ}px)`;
     }
 
     berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
