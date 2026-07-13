@@ -460,19 +460,19 @@ function renderMenu(flavor) {
     const items = menuData[flavor] || [];
     items.forEach((item, index) => {
         const card = document.createElement('div');
-        card.className = 'menu-item-card glass';
+        card.className = 'group p-8 text-center flex flex-col gap-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-accent hover:-translate-y-2 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300 relative overflow-hidden';
         card.style.opacity = '0';
         card.style.transform = 'translateY(20px)';
         
         card.innerHTML = `
-            <div class="menu-item-img-wrapper">
-                <img class="menu-item-img" src="${item.image}" alt="${item.name}">
+            <div class="w-full max-w-[180px] h-[180px] mx-auto flex items-center justify-center relative">
+                <img class="w-full h-auto max-h-[170px] object-contain transition-transform duration-500 will-change-transform mix-blend-screen filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.4)] group-hover:scale-110 group-hover:rotate-6" src="${item.image}" alt="${item.name}">
             </div>
-            <h3 class="menu-item-title">${item.name}</h3>
-            <p class="menu-item-desc">${item.description}</p>
-            <div class="menu-item-footer">
-                <span class="menu-item-price">${item.price}</span>
-                <button class="menu-item-btn">Add to Order</button>
+            <h3 class="font-display font-bold text-2xl text-white">${item.name}</h3>
+            <p class="text-white/60 text-sm leading-relaxed flex-grow">${item.description}</p>
+            <div class="flex items-center justify-between w-full mt-4 border-t border-white/5 pt-4">
+                <span class="font-display font-black text-2xl text-accent">${item.price}</span>
+                <button class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-accent hover:text-black border border-white/10 hover:border-accent text-white font-semibold text-xs tracking-wider uppercase cursor-pointer transition-all hover:-translate-y-0.5 shadow-md">Add to Order</button>
             </div>
         `;
         
