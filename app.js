@@ -134,6 +134,9 @@ async function switchFlavor(flavor) {
                 leaf.src = config.leafSrc;
             });
             
+            // Dynamically swap the menu items
+            renderMenu(flavor);
+            
             const sideTitle = document.querySelector('.side-title');
             if (sideTitle) {
                 sideTitle.innerHTML = config.sideTitle;
@@ -402,4 +405,90 @@ if (headerEl) {
     window.addEventListener('scroll', checkScroll);
     checkScroll(); // Check on load
 }
+
+// Menu Database and Dynamic Rendering
+const menuData = {
+    burger: [
+        {
+            name: "Classic Cheese Burger",
+            description: "100% Angus beef patty, melted cheddar, lettuce, tomato, special craft sauce.",
+            price: "$12.99",
+            image: "assets/burger/burger.png"
+        },
+        {
+            name: "Double Smoky BBQ",
+            description: "Two flame-grilled patties, smoked bacon, double cheddar, crispy onion rings, BBQ sauce.",
+            price: "$15.99",
+            image: "assets/burger/burger.png"
+        },
+        {
+            name: "Spicy Jalapeno Burger",
+            description: "Flame-grilled beef patty, pepper jack, fresh jalapeno slices, spicy chipotle aioli.",
+            price: "$13.49",
+            image: "assets/burger/burger.png"
+        }
+    ],
+    donut: [
+        {
+            name: "Glazed Chocolate Donut",
+            description: "Rich dark chocolate glaze, colorful sprinkles, soft artisan brioche dough.",
+            price: "$3.99",
+            image: "assets/donut/donut.png"
+        },
+        {
+            name: "Strawberry Delight",
+            description: "Sweet strawberry frosting, white chocolate shavings, fresh strawberry slices.",
+            price: "$4.49",
+            image: "assets/donut/donut.png"
+        },
+        {
+            name: "Caramel Brownie Donut",
+            description: "Glazed donut topped with warm brownie crumble and a salted caramel drizzle.",
+            price: "$4.99",
+            image: "assets/donut/donut.png"
+        }
+    ]
+};
+
+function renderMenu(flavor) {
+    const menuGrid = document.querySelector('#menu-grid');
+    if (!menuGrid) return;
+    
+    // Clear current items
+    menuGrid.innerHTML = '';
+    
+    const items = menuData[flavor] || [];
+    items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'menu-item-card glass';
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        card.innerHTML = `
+            <div class="menu-item-img-wrapper">
+                <img class="menu-item-img" src="${item.image}" alt="${item.name}">
+            </div>
+            <h3 class="menu-item-title">${item.name}</h3>
+            <p class="menu-item-desc">${item.description}</p>
+            <div class="menu-item-footer">
+                <span class="menu-item-price">${item.price}</span>
+                <button class="menu-item-btn">Add to Order</button>
+            </div>
+        `;
+        
+        menuGrid.appendChild(card);
+        
+        // Animate in using GSAP
+        gsap.to(card, {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            delay: index * 0.15,
+            ease: 'power2.out'
+        });
+    });
+}
+
+// Initial Menu Render on page load
+renderMenu('burger');
 
