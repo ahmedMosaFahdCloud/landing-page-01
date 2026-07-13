@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ---------- 1. Google Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Berkshire+Swash&family=Inter:wght@400;500&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Pinyon+Script&display=swap');
 
 /* ---------- 2. Design Tokens ---------- */
 :root {
@@ -28,10 +28,10 @@
   --bg-outer:  #0a0705;
 
   /* Typography */
-  --font-display: 'Cinzel', serif;
+  --font-display: 'Berkshire Swash', cursive;
   --font-script:  'Pinyon Script', cursive;
-  --font-ar:      'Tajawal', sans-serif;
-  --font-en:      'Outfit', sans-serif;
+  --font-ar:      'Cairo', sans-serif;
+  --font-en:      'Plus Jakarta Sans', sans-serif;
   --font-body:    var(--font-ar);
 
   /* Geometry */
@@ -1757,3 +1757,406 @@ body.ltr .how-step-arrow { transform: scaleX(-1); }
   .hero-section { padding-inline: 4%; }
   .site-header { padding-inline: 1.25rem; }
 }
+
+/* ============================================================
+   NEW SECTIONS — SAUDI PREMIUM COFFEE EXPERIENCE
+   ============================================================ */
+
+/* ── Shared: glass-card ─────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+  position: relative;
+}
+.glass-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(200, 151, 58, 0.08);
+}
+.glass-card.featured {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 40px rgba(200, 151, 58, 0.12);
+}
+
+/* cards-grid--3 */
+.cards-grid--3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+/* ── Shared button variant ──────────────────────────── */
+.btn-add-cart {
+  padding: 0.55rem 1.2rem;
+  background: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--r-pill);
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--t), transform var(--t);
+  white-space: nowrap;
+}
+.btn-add-cart:hover {
+  background: var(--gold-glow-md);
+  transform: scale(1.04);
+}
+
+/* ── 1. PAIRING SECTION ─────────────────────────────── */
+.pairing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+}
+
+.pairing-badge {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--r-pill);
+  padding: 0.25rem 0.9rem;
+}
+
+.pairing-images {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.pairing-images img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  flex: 1;
+  border: 1px solid var(--border);
+}
+.pairing-plus {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.pairing-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pairing-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+/* ── 2. SENSORY SECTION ─────────────────────────────── */
+.sensory-section {
+  position: relative;
+  background: linear-gradient(135deg, rgba(40, 20, 5, 0.6) 0%, rgba(10, 7, 5, 0.8) 100%);
+  overflow: hidden;
+}
+
+.sensory-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 50%, rgba(200, 151, 58, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.sensory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+@media (max-width: 900px) { .sensory-grid { grid-template-columns: 1fr; } }
+
+.sensory-left { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.sensory-metrics {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sensory-metric {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cream-muted);
+  background: var(--cream-ghost);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 0.5rem 1rem;
+}
+.sensory-metric i { color: var(--gold); }
+
+.sensory-right { display: flex; justify-content: center; }
+
+.roaster-visual-wrapper {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sensory-roaster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border-gold);
+  position: relative;
+  z-index: 1;
+}
+
+/* Steam animation */
+.steam-container {
+  position: absolute;
+  inset-block-start: -60px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 2;
+}
+
+.steam-puff {
+  width: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+  animation: steamRise 2.4s ease-in infinite;
+  opacity: 0;
+}
+.puff-1 { height: 50px; animation-delay: 0s; }
+.puff-2 { height: 70px; animation-delay: 0.7s; }
+.puff-3 { height: 55px; animation-delay: 1.4s; }
+
+@keyframes steamRise {
+  0%   { opacity: 0;    transform: translateY(0)    scaleX(1); }
+  30%  { opacity: 0.7; }
+  70%  { opacity: 0.3; transform: translateY(-50px) scaleX(1.6); }
+  100% { opacity: 0;   transform: translateY(-90px) scaleX(2.2); }
+}
+
+/* ── 3. LOYALTY SECTION ─────────────────────────────── */
+.loyalty-section { background: linear-gradient(180deg, rgba(10,7,5,0.7), rgba(25,13,5,0.5)); }
+
+.loyalty-card-wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 900px;
+  margin-inline: auto;
+}
+@media (max-width: 760px) { .loyalty-card-wrap { grid-template-columns: 1fr; } }
+
+.loyalty-card-inner {
+  width: 320px;
+  height: 190px;
+  flex-shrink: 0;
+}
+
+.loyalty-card-front {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2b1806, #6b3a0f, #3a1f07);
+  border: 1px solid var(--gold);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 30px rgba(200,151,58,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.loyalty-card-front::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -30px;
+  inset-inline-end: -30px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,151,58,0.15), transparent 70%);
+}
+
+.loyalty-card-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.loyalty-card-logo i { font-size: 1.3rem; }
+
+.loyalty-card-number {
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--cream-muted);
+}
+
+.loyalty-card-bottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.loyalty-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cream-muted);
+  display: block;
+}
+.loyalty-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  display: block;
+}
+
+.loyalty-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.perk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--cream-ghost);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: border-color var(--t);
+}
+.perk-item:hover { border-color: var(--border-gold); }
+
+.perk-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.perk-info h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-block-end: 0.2rem;
+}
+.perk-info p {
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+  margin: 0;
+}
+
+/* ── 4. GIFT BOXES SECTION ──────────────────────────── */
+.gift-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.gift-ribbon {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  background: var(--gold);
+  color: #0a0705;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-pill);
+  z-index: 2;
+}
+
+.gift-img-wrap {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.gift-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.gift-card:hover .gift-img-wrap img { transform: scale(1.06); }
+
+.gift-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.gift-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gift-price, .gift-priceTag {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(200, 151, 58, 0.3);
+}
+
+/* shared card sub-elements */
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cream);
+}
+.card-desc {
+  font-size: 0.82rem;
+  color: var(--cream-muted);
+  line-height: 1.7;
+}
+
