@@ -6,23 +6,77 @@ const allBerries = document.querySelectorAll('.berry');
 const cards = document.querySelectorAll('.card');
 let isSwitching = false;
 let switchSpin = 0;
-let blueTexture = null;
-let greenTexture = null;
 
-modelViewer.addEventListener('load', async () => {
-    try {
-        blueTexture = await modelViewer.createTexture('assets/blue-base-color.webp');
-        greenTexture = await modelViewer.createTexture('assets/green-base-color.webp');
+const flavorConfig = {
+    burger: {
+        innerColor: '#c2410c',
+        midColor: '#78350f',
+        outerColor: '#1c1917',
+        modelSrc: 'assets/models/burger.glb',
+        modelAlt: 'Gourmet Burger 3D Model',
+        sideTitle: '<span class="outline">Flawlessly</span><br>Grilled',
+        themeClass: 'burger-theme',
+        heatWidth: '45%',
+        heatText: '45%',
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/tomato.png' : 'assets/particles/onion.png'
+    },
+    pizza: {
+        innerColor: '#991b1b',
+        midColor: '#450a0a',
+        outerColor: '#1c1917',
+        modelSrc: 'assets/models/pizza.glb',
+        modelAlt: 'Gourmet Pizza 3D Model',
+        sideTitle: '<span class="outline">Stone</span><br>Baked',
+        themeClass: 'pizza-theme',
+        heatWidth: '95%',
+        heatText: '95%',
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/jalapeno.png' : 'assets/particles/onion.png'
+    },
+    donut: {
+        innerColor: '#db2777',
+        midColor: '#831843',
+        outerColor: '#1c1917',
+        modelSrc: 'assets/models/donut.glb',
+        modelAlt: 'Glazed Donut 3D Model',
+        sideTitle: '<span class="outline">Sweetly</span><br>Glazed',
+        themeClass: 'donut-theme',
+        heatWidth: '10%',
+        heatText: 'Sweet',
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/tomato.png' : 'assets/particles/onion.png'
+    },
+    drink: {
+        innerColor: '#2563eb',
+        midColor: '#1e3a8a',
+        outerColor: '#1c1917',
+        modelSrc: 'assets/models/drink.glb',
+        modelAlt: 'Ice Cold Drink 3D Model',
+        sideTitle: '<span class="outline">Ice</span><br>Cold',
+        themeClass: 'drink-theme',
+        heatWidth: '20%',
+        heatText: 'Chill',
+        getBerry: (idx) => idx % 2 === 0 ? 'assets/particles/tomato.png' : 'assets/particles/onion.png'
+    }
+};
 
-        if (modelViewer.model) {
-            const material = modelViewer.model.materials[0];
-            if (material && material.pbrMetallicRoughness.baseColorTexture) {
-                material.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);
-                await new Promise(r => requestAnimationFrame(r));
-                material.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture);
-            }
-        }
-    } catch (e) { console.error("Texture preload failed", e); }
+const getBerrySrc = (flavor, index) => {
+    const config = flavorConfig[flavor] || flavorConfig.burger;
+    return config.getBerry(index);
+};
+
+// Preload images
+const preloadedImages = [
+    'assets/previews/burger.png',
+    'assets/previews/pizza.png',
+    'assets/previews/donut.png',
+    'assets/previews/drink.png',
+    'assets/particles/lettuce.png',
+    'assets/particles/tomato.png',
+    'assets/particles/jalapeno.png',
+    'assets/particles/onion.png'
+];
+preloadedImages.forEach(src => {
+    const img = new Image();
+    img.src = src;
 });
 
 cards.forEach(card => {
@@ -58,19 +112,18 @@ navArrows.forEach(arrow => {
 
 async function switchFlavor(flavor) {
     if (isSwitching) return;
+    const config = flavorConfig[flavor];
+    if (!config) return;
     isSwitching = true;
+    
     const body = document.body;
     const berries = document.querySelectorAll('.berry');
     const heroCenter = document.querySelector('.hero-center');
 
-    const targetColors = flavor === 'blue' ?
-        { inner: '#0b4f8a', mid: '#04294e', outer: '#010c14' } :
-        { inner: '#0b8a78', mid: '#044e3b', outer: '#011411' };
-
     gsap.to(body, {
-        '--bg-inner': targetColors.inner,
-        '--bg-mid': targetColors.mid,
-        '--bg-outer': targetColors.outer,
+        '--bg-inner': config.innerColor,
+        '--bg-mid': config.midColor,
+        '--bg-outer': config.outerColor,
         duration: 1.5,
         ease: 'power2.inOut'
     });
@@ -83,28 +136,32 @@ async function switchFlavor(flavor) {
         ease: 'power2.in',
         onUpdate: () => {
             switchSpin = spinObj.val;
-            modelViewer.style.filter = `blur(${spinObj.blur}px)`;
+            if (modelViewer) {
+                modelViewer.style.filter = `blur(${spinObj.blur}px)`;
+            }
         },
         onComplete: async () => {
-            if (flavor === 'blue') {
-                body.classList.add('blue-theme');
-                if (modelViewer.model && blueTexture) {
-                    modelViewer.model.materials.forEach(material => {
-                        if (material.pbrMetallicRoughness.baseColorTexture) {
-                            material.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);
-                        }
-                    });
-                }
-            } else {
-                body.classList.remove('blue-theme');
-                if (modelViewer.model && greenTexture) {
-                    modelViewer.model.materials.forEach(material => {
-                        if (material.pbrMetallicRoughness.baseColorTexture) {
-                            material.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture);
-                        }
-                    });
-                }
+            // Remove old theme classes and add the new one
+            Object.keys(flavorConfig).forEach(f => {
+                body.classList.remove(flavorConfig[f].themeClass);
+            });
+            body.classList.add(config.themeClass);
+            
+            if (modelViewer) {
+                modelViewer.src = config.modelSrc;
+                modelViewer.alt = config.modelAlt;
+                modelViewer.exposure = '1.2';
             }
+            
+            const sideTitle = document.querySelector('.side-title');
+            if (sideTitle) {
+                sideTitle.innerHTML = config.sideTitle;
+            }
+            
+            const heatMeter = document.querySelector('#heat-meter-fill');
+            if (heatMeter) heatMeter.style.width = config.heatWidth;
+            const heatMeterHeader = heatMeter ? heatMeter.parentElement.previousElementSibling : null;
+            if (heatMeterHeader) heatMeterHeader.lastElementChild.textContent = config.heatText;
 
             gsap.to(spinObj, {
                 val: 720,
@@ -113,18 +170,22 @@ async function switchFlavor(flavor) {
                 ease: 'back.out(0.7)',
                 onUpdate: () => {
                     switchSpin = spinObj.val;
-                    modelViewer.style.filter = `blur(${spinObj.blur}px)`;
+                    if (modelViewer) {
+                        modelViewer.style.filter = `blur(${spinObj.blur}px)`;
+                    }
                 },
                 onComplete: () => {
                     switchSpin = 0;
-                    modelViewer.style.filter = 'none';
+                    if (modelViewer) {
+                        modelViewer.style.filter = 'none';
+                    }
                 }
             });
         }
     });
 
     let completedBerries = 0;
-    berries.forEach((berry) => {
+    berries.forEach((berry, idx) => {
         const bW = berry.offsetWidth / 2;
         const bH = berry.offsetHeight / 2;
         const centerX = (window.innerWidth / 2 - berry.offsetLeft - bW);
@@ -154,7 +215,7 @@ async function switchFlavor(flavor) {
             duration: 0.5,
             ease: 'power2.in',
             onComplete: () => {
-                berry.src = flavor === 'blue' ? 'assets/blueberry.glb' : 'assets/cherry.glb';
+                berry.src = getBerrySrc(flavor, idx);
                 heroCenter.style.zIndex = 50;
             }
         })
@@ -188,7 +249,8 @@ async function switchFlavor(flavor) {
     });
 }
 
-allBerries.forEach(b => {
+allBerries.forEach((b, i) => {
+    b.src = getBerrySrc('burger', i);
     b.dataset.rx = 0; b.dataset.ry = 0; b.dataset.angle = Math.random() * 360;
     b.dataset.baseX = 0; b.dataset.baseY = 0;
     b.dataset.targetRx = 0; b.dataset.targetRy = 0;
@@ -209,7 +271,9 @@ function animate() {
     currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
     currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
 
-    modelViewer.cameraOrbit = `${(currentMouse.x * 40) + switchSpin}deg ${90 + (currentMouse.y * 20)}deg 380%`;
+    if (modelViewer) {
+        modelViewer.cameraOrbit = `${(currentMouse.x * 40) + switchSpin}deg ${75 + (currentMouse.y * 15)}deg 380%`;
+    }
 
     berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
     berriesBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
@@ -270,27 +334,6 @@ function animate() {
 }
 
 animate();
-
-const bubblesContainer = document.getElementById('bubbles-container');
-function createBubble() {
-    if (!bubblesContainer) return;
-    const bubble = document.createElement('img');
-    bubble.src = 'assets/bubble.webp';
-    bubble.className = 'bubble-img';
-    const size = Math.random() * 20 + 10 + 'px';
-    bubble.style.width = size;
-    bubble.style.height = 'auto';
-    bubble.style.left = Math.random() * 100 + '%';
-    bubble.style.bottom = '-50px';
-    bubble.style.opacity = Math.random() * 0.4 + 0.2;
-
-    const duration = Math.random() * 6 + 4;
-    bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
-
-    bubblesContainer.appendChild(bubble);
-    setTimeout(() => bubble.remove(), duration * 1000);
-}
-setInterval(createBubble, 400);
 
 // Intersection Observer for Active Nav State during scroll
 const sections = document.querySelectorAll('section');

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diet Soda | Pure Zero Refreshment</title>
+    <title>Burger Craft | Premium Gourmet Burgers</title>
     <meta
       name="description"
-      content="Experience the crisp, clean taste of Diet Soda. Zero sugar, zero compromise."
+      content="Experience the ultimate taste of artisan burgers. 100% organic, grass-fed ingredients, made to order."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,19 +26,18 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="bubbles-container"></div>
     <header class="header">
       <div class="logo">
-        <i class="bi bi-cup-straw logo-icon"></i>
-        <span>Soda</span>
+        <i class="bi bi-egg-fried logo-icon"></i>
+        <span>Burger Craft</span>
       </div>
 
       <!-- Desktop Nav -->
       <nav class="nav glass desktop-nav">
         <a href="#home" class="nav-item active">Home</a>
         <a href="#ingredients" class="nav-item">Ingredients</a>
-        <a href="#taste" class="nav-item">Taste</a>
-        <a href="#eco" class="nav-item">Eco</a>
+        <a href="#taste" class="nav-item">Gourmet Profile</a>
+        <a href="#eco" class="nav-item">Locally Sourced</a>
         <a href="#reviews" class="nav-item">Reviews</a>
       </nav>
 
@@ -56,8 +55,8 @@
       <nav class="mobile-nav">
         <a href="#home" class="mobile-nav-item">Home</a>
         <a href="#ingredients" class="mobile-nav-item">Ingredients</a>
-        <a href="#taste" class="mobile-nav-item">Taste</a>
-        <a href="#eco" class="mobile-nav-item">Eco</a>
+        <a href="#taste" class="mobile-nav-item">Gourmet Profile</a>
+        <a href="#eco" class="mobile-nav-item">Locally Sourced</a>
         <a href="#reviews" class="mobile-nav-item">Reviews</a>
         <button class="contact-btn mobile-contact-btn">Contact Us</button>
       </nav>
@@ -67,53 +66,25 @@
       <section id="home" class="hero">
         <div class="hero-content">
           <div class="leaves-container">
-            <model-viewer
-              class="leaf l1"
-              src="assets/leaves.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="45deg 75deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="leaf l2"
-              src="assets/leaves.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="-30deg 60deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="leaf l3"
-              src="assets/leaves.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="120deg 85deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="leaf l4"
-              src="assets/leaves.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="10deg 45deg 105%"
-            ></model-viewer>
+            <img class="leaf l1" src="assets/particles/lettuce.png" alt="Lettuce" />
+            <img class="leaf l2" src="assets/particles/lettuce.png" alt="Lettuce" />
+            <img class="leaf l3" src="assets/particles/lettuce.png" alt="Lettuce" />
+            <img class="leaf l4" src="assets/particles/lettuce.png" alt="Lettuce" />
           </div>
 
           <div class="hero-left">
             <h1 class="main-title large-animation-1">
-              <span class="outline">Pure</span><br />
-              Zero
+              <span class="outline">Gourmet</span><br />
+              Burger
             </h1>
             <p class="description">
-              Unleash the crisp taste of zero sugar. <br />
-              Refreshment redefined in every bubble — <br />
-              all in one sleek design.
+              Bite into pure artisan perfection. <br />
+              100% flame-grilled fresh beef, melted cheese, <br />
+              and farm-fresh ingredients in every layer.
             </p>
             <div class="cta-group">
               <button class="primary-btn">
-                Shop Now
+                Order Now
                 <span class="plus-icon">+</span>
               </button>
             </div>
@@ -125,51 +96,31 @@
                 ></i>
               </div>
               <div class="award-text">
-                <span class="award-title">DESIGN AWARDS</span>
-                <span class="award-subtitle">PREMIUM BEVERAGE 2025</span>
+                <span class="award-title">CRAFT AWARDS</span>
+                <span class="award-subtitle">PREMIUM BURGER 2026</span>
               </div>
             </div>
           </div>
 
           <div class="berries-container-bg">
-            <model-viewer
-              class="berry b7"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="-20deg 110deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b8"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="160deg 45deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b9"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.0"
-              interaction-prompt="none"
-              camera-orbit="45deg 20deg 105%"
-            ></model-viewer>
+            <img class="berry b7" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b8" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b9" src="assets/particles/tomato.png" alt="Tomato" />
           </div>
 
           <div class="hero-center">
             <model-viewer
               id="product-model"
-              src="assets/deit_soda2.glb"
-              alt="Diet Soda 3D Model"
+              src="assets/models/burger.glb"
+              alt="Gourmet Food 3D Model"
               camera-controls
               disable-zoom
-              shadow-intensity="0"
+              auto-rotate
+              shadow-intensity="1.5"
               environment-image="neutral"
-              exposure="1.5"
+              exposure="1.2"
               interaction-prompt="none"
-              camera-orbit="0deg 90deg 380%"
+              camera-orbit="0deg 75deg 380%"
               field-of-view="30deg"
               class="main-product-3d"
             >
@@ -177,75 +128,43 @@
           </div>
 
           <div class="berries-container">
-            <model-viewer
-              class="berry b1"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.2"
-              interaction-prompt="none"
-              camera-orbit="45deg 120deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b2"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.2"
-              interaction-prompt="none"
-              camera-orbit="-120deg 45deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b3"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.2"
-              interaction-prompt="none"
-              camera-orbit="200deg 90deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b4"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.2"
-              interaction-prompt="none"
-              camera-orbit="10deg 20deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b5"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.2"
-              interaction-prompt="none"
-              camera-orbit="-45deg 160deg 105%"
-            ></model-viewer>
-            <model-viewer
-              class="berry b6"
-              src="assets/cherry.glb"
-              environment-image="neutral"
-              exposure="1.2"
-              interaction-prompt="none"
-              camera-orbit="80deg 75deg 105%"
-            ></model-viewer>
+            <img class="berry b1" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b2" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b3" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b4" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b5" src="assets/particles/tomato.png" alt="Tomato" />
+            <img class="berry b6" src="assets/particles/tomato.png" alt="Tomato" />
           </div>
 
           <div class="hero-right">
             <div class="product-carousel">
               <div class="carousel-cards">
-                <div class="card active" data-flavor="classic">
-                  <img src="assets/green-soda.webp" alt="Diet Classic" />
+                <div class="card active" data-flavor="burger">
+                  <img src="assets/previews/burger.png" alt="Artisan Burger" />
                   <div class="card-info">
-                    <span>Diet Classic</span>
-                    <span>$2.99</span>
+                    <span>Artisan Burger</span>
+                    <span>$12.99</span>
                   </div>
                 </div>
-                <div class="card" data-flavor="blue">
-                  <img
-                    src="assets/blue-soda.webp"
-                    alt="Zero Lime"
-                    style="filter: brightness(0.7)"
-                  />
+                <div class="card" data-flavor="pizza">
+                  <img src="assets/previews/pizza.png" alt="Pepperoni Pizza" />
                   <div class="card-info">
-                    <span>Zero Lime</span>
-                    <span>$2.99</span>
+                    <span>Pepperoni Pizza</span>
+                    <span>$14.99</span>
+                  </div>
+                </div>
+                <div class="card" data-flavor="donut">
+                  <img src="assets/previews/donut.png" alt="Glazed Donut" />
+                  <div class="card-info">
+                    <span>Glazed Donut</span>
+                    <span>$3.99</span>
+                  </div>
+                </div>
+                <div class="card" data-flavor="drink">
+                  <img src="assets/previews/drink.png" alt="Ice Cold Drink" />
+                  <div class="card-info">
+                    <span>Ice Cold Drink</span>
+                    <span>$2.49</span>
                   </div>
                 </div>
               </div>
@@ -255,8 +174,8 @@
               </div>
             </div>
             <h2 class="side-title large-animation-1">
-              <span class="outline">Refreshingly</span><br />
-              Clean
+              <span class="outline">Flawlessly</span><br />
+              Grilled
             </h2>
           </div>
         </div>
@@ -264,42 +183,43 @@
 
       <section id="ingredients" class="ingredients-section">
         <h2 class="section-title">
-          <span class="outline">Pure</span> Ingredients
+          <span class="outline">Artisan</span> Ingredients
         </h2>
         <p class="section-subtitle">
-          Only the finest natural components make it into our premium blend.
+          We select only the freshest, high-quality ingredients for our premium
+          creations.
         </p>
         <div class="ingredients-grid">
           <div class="ingredient-card glass">
-            <div class="ingredient-icon">🌱</div>
-            <h3>Organic Stevia</h3>
+            <div class="ingredient-icon">🥩</div>
+            <h3>Grass-Fed Beef</h3>
             <p>
-              Sweetened naturally from stevia leaf extracts. Enjoy full flavor
-              with zero calories and zero glycemic impact.
+              100% premium Angus beef, flame-grilled to order to lock in all the
+              natural savory juices and flavor.
             </p>
           </div>
           <div class="ingredient-card glass">
-            <div class="ingredient-icon">🍋</div>
-            <h3>Fruit Essence</h3>
+            <div class="ingredient-icon">🧀</div>
+            <h3>Melted Cheddar</h3>
             <p>
-              Real fruit cold-press extracts capture the authentic citrus zest
-              and aroma in every single drop.
+              Rich, aged cheddar cheese melted perfectly over our hot,
+              flame-grilled patties for a creamy finish.
             </p>
           </div>
           <div class="ingredient-card glass">
-            <div class="ingredient-icon">💧</div>
-            <h3>Purified Spring Water</h3>
+            <div class="ingredient-icon">🥬</div>
+            <h3>Farm Lettuce</h3>
             <p>
-              Filtered through natural mineral layers to guarantee an
-              exceptionally clean, crisp mouthfeel.
+              Crisp, organic green leaf lettuce sourced daily from local
+              sustainable hydroponic farms.
             </p>
           </div>
           <div class="ingredient-card glass">
-            <div class="ingredient-icon">⚡</div>
-            <h3>Electrolyte Boost</h3>
+            <div class="ingredient-icon">🍅</div>
+            <h3>Vine-Ripened Tomato</h3>
             <p>
-              Infused with critical sodium and potassium minerals to support
-              cellular hydration and active lifestyles.
+              Thick, juicy slices of field-grown red tomatoes that add a
+              refreshing, natural burst of flavor.
             </p>
           </div>
         </div>
@@ -309,28 +229,19 @@
         <div class="taste-content">
           <div class="taste-text">
             <h2 class="section-title text-left">
-              The Perfect <span class="outline">Taste</span>
+              Gourmet <span class="outline">Profile</span>
             </h2>
             <p class="description">
-              We spent years balancing the exact profile of fruit essence and
-              natural sweeteners. The result is a sparkling soda with zero
-              chemical aftertaste and the full punch of your favorite classic
-              sodas.
+              Our culinary team spent months balancing the exact ratio of savory
+              flame-grilled meat, creamy rich cheese, and crisp fresh
+              vegetables. The result is a perfect mouthwatering harmony of
+              textures and flavors in every single bite.
             </p>
           </div>
           <div class="taste-meters glass">
             <div class="meter-group">
               <div class="meter-header">
-                <span>Sweetness</span>
-                <span>65%</span>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill" style="width: 65%"></div>
-              </div>
-            </div>
-            <div class="meter-group">
-              <div class="meter-header">
-                <span>Crispness & Fizz</span>
+                <span>Juiciness</span>
                 <span>95%</span>
               </div>
               <div class="meter-bar">
@@ -339,16 +250,29 @@
             </div>
             <div class="meter-group">
               <div class="meter-header">
-                <span>Fruitiness</span>
-                <span>80%</span>
+                <span>Freshness</span>
+                <span>90%</span>
               </div>
               <div class="meter-bar">
-                <div class="meter-fill" style="width: 80%"></div>
+                <div class="meter-fill" style="width: 90%"></div>
               </div>
             </div>
             <div class="meter-group">
               <div class="meter-header">
-                <span>Synthetic Aftertaste</span>
+                <span>Heat & Spiciness</span>
+                <span>45%</span>
+              </div>
+              <div class="meter-bar">
+                <div
+                  class="meter-fill"
+                  id="heat-meter-fill"
+                  style="width: 45%"
+                ></div>
+              </div>
+            </div>
+            <div class="meter-group">
+              <div class="meter-header">
+                <span>Preservatives & Synthetic</span>
                 <span>0%</span>
               </div>
               <div class="meter-bar">
@@ -361,34 +285,34 @@
 
       <section id="eco" class="eco-section">
         <h2 class="section-title">
-          <span class="outline">Eco</span>-Friendly Bottle
+          <span class="outline">Locally</span> Sourced
         </h2>
         <p class="section-subtitle">
-          Delicious taste that doesn't cost the Earth.
+          Delicious, mouthwatering food that is friendly to the environment.
         </p>
         <div class="eco-grid">
           <div class="eco-card glass">
-            <div class="eco-badge-icon">♻️</div>
-            <h3>100% Recyclable</h3>
+            <div class="eco-badge-icon">🚜</div>
+            <h3>Local Farms</h3>
             <p>
-              Every single one of our aluminum cans is infinitely recyclable,
-              helping reduce landfill waste and energy use.
-            </p>
-          </div>
-          <div class="eco-card glass">
-            <div class="eco-badge-icon">☀️</div>
-            <h3>Solar Powered</h3>
-            <p>
-              Our bottling facilities are powered by 100% renewable solar energy
-              arrays, slashing production emissions.
+              Our key ingredients and fresh produce are sourced from sustainable
+              family-run farms located within 100 miles of our kitchen.
             </p>
           </div>
           <div class="eco-card glass">
             <div class="eco-badge-icon">📦</div>
             <h3>Zero Plastic</h3>
             <p>
-              From production to your doorstep, we use absolutely zero
-              single-use plastics in our shipping packaging.
+              From our kitchen to your hands, we use 100% plastic-free,
+              recyclable, and certified compostable plant-fiber packaging.
+            </p>
+          </div>
+          <div class="eco-card glass">
+            <div class="eco-badge-icon">🌾</div>
+            <h3>Organic Baking</h3>
+            <p>
+              Our signature burger buns and artisan pizza crusts are baked daily in-house
+              using organic flour and natural wild yeast.
             </p>
           </div>
         </div>
@@ -399,32 +323,32 @@
           What They <span class="outline">Say</span>
         </h2>
         <p class="section-subtitle">
-          Hear from our community of refreshment enthusiasts.
+          Hear from our community of gourmet burger enthusiasts.
         </p>
         <div class="reviews-grid">
           <div class="review-card glass">
             <div class="stars">⭐⭐⭐⭐⭐</div>
             <p class="review-text">
-              "The zero sugar Lime flavor is mind-blowing! It actually tastes
-              like real fruit with no chemical aftertaste."
+              "The Classic Beef Burger is absolute perfection! The beef is
+              incredibly juicy, and the ingredients taste remarkably fresh."
             </p>
-            <div class="reviewer-name">- Sarah M., Verified Buyer</div>
+            <div class="reviewer-name">- Sarah M., Verified Foodie</div>
           </div>
           <div class="review-card glass">
             <div class="stars">⭐⭐⭐⭐⭐</div>
             <p class="review-text">
-              "Love the branding, the packaging, and most of all, the crisp
-              carbonation. Perfect post-workout refresher."
+              "That Spicy Jalapeno Burger has the perfect kick of heat!
+              Absolutely loved the melted cheese and brioche bun."
             </p>
-            <div class="reviewer-name">- David K., Active Club Member</div>
+            <div class="reviewer-name">- David K., Burger Fanatic</div>
           </div>
           <div class="review-card glass">
             <div class="stars">⭐⭐⭐⭐⭐</div>
             <p class="review-text">
-              "A premium product that delivers on its promises. Redefined what
-              zero sugar soda means to me."
+              "A premium dining experience delivered in a fully compostable
+              package. Redefined what a gourmet burger site should be."
             </p>
-            <div class="reviewer-name">- Elena R., Wellness Designer</div>
+            <div class="reviewer-name">- Elena R., Green Chef</div>
           </div>
         </div>
       </section>
@@ -434,15 +358,17 @@
       <div class="footer-container">
         <div class="footer-brand">
           <div class="logo">
-            <i class="bi bi-cup-straw logo-icon"></i>
-            <span>Soda</span>
+            <i class="bi bi-egg-fried logo-icon"></i>
+            <span>Burger Craft</span>
           </div>
           <p class="footer-desc">
-            Experience crisp, zero-sugar refreshment. Premium soda designed for
-            your active, modern lifestyle.
+            Experience the ultimate taste of premium, artisan-crafted burgers.
+            Made with 100% fresh, locally sourced ingredients.
           </p>
           <div class="footer-socials">
-            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="bi bi-instagram"></i
+            ></a>
             <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
             <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
           </div>
@@ -451,15 +377,15 @@
           <h4>Explore</h4>
           <a href="#home">Home</a>
           <a href="#ingredients">Ingredients</a>
-          <a href="#taste">Taste</a>
-          <a href="#eco">Eco</a>
+          <a href="#taste">Gourmet Profile</a>
+          <a href="#eco">Locally Sourced</a>
           <a href="#reviews">Reviews</a>
         </div>
         <div class="footer-newsletter">
-          <h4>Join the Soda Club</h4>
+          <h4>Join the Burger Club</h4>
           <p>
-            Stay refreshed. Subscribe for exclusive updates and product
-            releases.
+            Stay updated. Subscribe to receive exclusive offers, new creations,
+            and secret menu releases.
           </p>
           <form
             class="newsletter-form"
@@ -479,14 +405,9 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Soda Inc. All rights reserved.</p>
+        <p>&copy; 2026 Burger Craft. All rights reserved.</p>
       </div>
     </footer>
-
-    <div style="display: none">
-      <model-viewer src="assets/blueberry.glb"></model-viewer>
-      <model-viewer src="assets/cherry.glb"></model-viewer>
-    </div>
 
     <script src="app.js"></script>
   </body>
