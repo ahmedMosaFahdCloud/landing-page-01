@@ -24,19 +24,24 @@ const BenBrazilSliders = (() => {
 
     track.addEventListener('mousedown', e => {
       isDragging = true;
+      track.style.scrollSnapType = 'none';
       startX = e.pageX - track.offsetLeft;
       scrollLeft = track.scrollLeft;
       track.style.cursor = 'grabbing';
     });
 
     track.addEventListener('mouseleave', () => {
+      if (!isDragging) return;
       isDragging = false;
       track.style.cursor = 'grab';
+      track.style.scrollSnapType = '';
     });
 
     track.addEventListener('mouseup', () => {
+      if (!isDragging) return;
       isDragging = false;
       track.style.cursor = 'grab';
+      track.style.scrollSnapType = '';
     });
 
     track.addEventListener('mousemove', e => {
@@ -44,7 +49,7 @@ const BenBrazilSliders = (() => {
       e.preventDefault();
       const x = e.pageX - track.offsetLeft;
       const walk = (x - startX) * 1.5;
-      track.scrollLeft = scrollLeft - walk;
+      track.scrollLeft = scrollLeft - walk * getDirection();
     });
 
     function scrollWidth() {
