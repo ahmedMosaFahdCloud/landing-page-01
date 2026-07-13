@@ -80,9 +80,9 @@
           <a href="#home" class="mobile-nav-link"><span>01</span> <span data-i18n="nav_home">الرئيسية</span></a>
           <a href="#story" class="mobile-nav-link"><span>02</span> <span data-i18n="nav_story">قصتنا</span></a>
           <a href="#products" class="mobile-nav-link"><span>03</span> <span data-i18n="nav_products">المنتجات</span></a>
-          <a href="#roasting" class="mobile-nav-link"><span>04</span> <span data-i18n="nav_roasting">التحميص</span></a>
+          <a href="#pairing" class="mobile-nav-link"><span>04</span> <span data-i18n="nav_pairing">القدوع</span></a>
           <a href="#origins" class="mobile-nav-link"><span>05</span> <span data-i18n="nav_origins">مناطق الأصل</span></a>
-          <a href="#subscriptions" class="mobile-nav-link"><span>06</span> <span data-i18n="nav_subscriptions">اشتراكات</span></a>
+          <a href="#loyalty" class="mobile-nav-link"><span>06</span> <span data-i18n="nav_loyalty">الولاء</span></a>
           <a href="#reviews" class="mobile-nav-link"><span>07</span> <span data-i18n="nav_reviews">الآراء</span></a>
           <button class="lang-btn" style="margin-block-start: 1rem;">
             <i class="bi bi-globe"></i>
@@ -117,9 +117,9 @@
           <div class="bean bn8"></div>
           <div class="bean bn9"></div>
           <div class="bean bn10"></div>
-          <img class="leaf l1" src="assets/coffee/espresso.png" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
-          <img class="leaf l2" src="assets/coffee/beans.png" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
-          <img class="leaf l3" src="assets/coffee/cold.png" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
+          <img class="leaf l1" src="assets/coffee/espresso.svg" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
+          <img class="leaf l2" src="assets/coffee/beans.svg" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
+          <img class="leaf l3" src="assets/coffee/cold.svg" alt="" style="opacity: 0.12; filter: grayscale(1) brightness(0.5);" />
         </div>
 
         <div class="hero-grid">
@@ -175,7 +175,7 @@
               <div class="product-spin-inner" id="product-spin-inner">
                 <img
                   id="product-image"
-                  src="assets/coffee/espresso.png"
+                  src="assets/coffee/espresso.svg"
                   alt="Premium Espresso"
                   class="product-img"
                 />
@@ -187,17 +187,17 @@
           <div class="hero-right">
             <div class="flavor-cards">
               <div class="flavor-card active" data-flavor="espresso">
-                <img class="flavor-card-img" src="assets/coffee/espresso.png" alt="Espresso" />
+                <img class="flavor-card-img" src="assets/coffee/espresso.svg" alt="Espresso" />
                 <span data-i18n="tab_cups">مشروبات ساخنة</span>
                 <span class="flavor-card-dot"></span>
               </div>
               <div class="flavor-card" data-flavor="beans">
-                <img class="flavor-card-img" src="assets/coffee/beans.png" alt="Beans" />
+                <img class="flavor-card-img" src="assets/coffee/beans.svg" alt="Beans" />
                 <span data-i18n="tab_beans">حبوب القهوة</span>
                 <span class="flavor-card-dot"></span>
               </div>
               <div class="flavor-card" data-flavor="cold">
-                <img class="flavor-card-img" src="assets/coffee/cold.png" alt="Cold Brew" />
+                <img class="flavor-card-img" src="assets/coffee/cold.svg" alt="Cold Brew" />
                 <span data-i18n="tab_gear">معمول وحلى</span>
                 <span class="flavor-card-dot"></span>
               </div>
@@ -251,18 +251,27 @@
           </div>
           <div class="cards-grid cards-grid--3">
             <div class="glass-card">
+              <div class="card-svg-wrap">
+                <img src="assets/coffee/beans.svg" alt="" />
+              </div>
               <h3 class="card-title" data-i18n="story_card1_title">زراعة طبيعية</h3>
               <p class="card-desc" data-i18n="story_card1_desc">
                 حبوبنا تنمو في مزارع معتمدة عضوياً على ارتفاعات ١٢٠٠–١٨٠٠ متر تحت ظلال الأشجار الاستوائية دون استخدام مبيدات كيميائية.
               </p>
             </div>
             <div class="glass-card">
+              <div class="card-svg-wrap">
+                <img src="assets/coffee/espresso.svg" alt="" />
+              </div>
               <h3 class="card-title" data-i18n="story_card2_title">تحميص يدوي حرفي</h3>
               <p class="card-desc" data-i18n="story_card2_desc">
                 يتم تحميص كل دفعة يدوياً في محمصتنا بالرياض بواسطة محترفين معتمدين من SCA، مع ضبط دقيق للحرارة والوقت لكل نوع من حبوبنا.
               </p>
             </div>
             <div class="glass-card">
+              <div class="card-svg-wrap">
+                <img src="assets/coffee/cold.svg" alt="" />
+              </div>
               <h3 class="card-title" data-i18n="story_card3_title">تعبئة وتوصيل فوري</h3>
               <p class="card-desc" data-i18n="story_card3_desc">
                 يُعبأ طلبك فور تحميصه في أكياس مُفرغة من الهواء بصمام مؤشر الطزاجة ويُوصَّل خلال ٢٤–٤٨ ساعة للحفاظ على النضارة الكاملة.
@@ -479,7 +488,7 @@
                   <div class="steam-puff puff-2"></div>
                   <div class="steam-puff puff-3"></div>
                 </div>
-                <img src="assets/coffee/beans.png" alt="Freshly Roasted Beans" class="sensory-roaster-img" />
+                <img src="assets/coffee/beans.svg" alt="Freshly Roasted Beans" class="sensory-roaster-img" />
               </div>
             </div>
           </div>
@@ -691,9 +700,10 @@
           <a href="#home" class="footer-link" data-i18n="nav_home">الرئيسية</a>
           <a href="#story" class="footer-link" data-i18n="nav_story">قصتنا</a>
           <a href="#products" class="footer-link" data-i18n="nav_products">المنتجات</a>
-          <a href="#roasting" class="footer-link" data-i18n="nav_roasting">التحميص</a>
+          <a href="#pairing" class="footer-link" data-i18n="nav_pairing">القدوع</a>
           <a href="#origins" class="footer-link" data-i18n="nav_origins">مناطق الأصل</a>
-          <a href="#subscriptions" class="footer-link" data-i18n="nav_subscriptions">اشتراكات</a>
+          <a href="#loyalty" class="footer-link" data-i18n="nav_loyalty">الولاء</a>
+          <a href="#reviews" class="footer-link" data-i18n="nav_reviews">الآراء</a>
         </nav>
         <div class="footer-socials">
           <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
@@ -753,3 +763,4 @@
     <script src="js/coffee-main.js"></script>
   </body>
 </html>
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * coffee-data.js
  * Comprehensive translation and dynamic database system for Ben Brazil Coffee
  * Free of emojis in data fields.
@@ -23,7 +23,7 @@ const BEN_BRAZIL_DATA = (() => {
         sideHTML: '<span class="title-outline">Roasted</span><br/>Perfectly',
         alt: 'Premium Brazilian Espresso',
       },
-      imageSrc: 'assets/coffee/espresso.png',
+      imageSrc: 'assets/coffee/espresso.svg',
       innerColor: '#6b4f2c',
       midColor: '#36230f',
       outerColor: '#0a0705',
@@ -39,7 +39,7 @@ const BEN_BRAZIL_DATA = (() => {
         sideHTML: '<span class="title-outline">Pure</span><br/>Brazilian',
         alt: 'Whole fresh Brazilian coffee beans',
       },
-      imageSrc: 'assets/coffee/beans.png',
+      imageSrc: 'assets/coffee/beans.svg',
       innerColor: '#4f311c',
       midColor: '#2b1406',
       outerColor: '#0a0705',
@@ -55,7 +55,7 @@ const BEN_BRAZIL_DATA = (() => {
         sideHTML: '<span class="title-outline">Iced</span><br/>& Refreshing',
         alt: 'Iced refreshing Cold Brew coffee',
       },
-      imageSrc: 'assets/coffee/cold.png',
+      imageSrc: 'assets/coffee/cold.svg',
       innerColor: '#254a6b',
       midColor: '#102538',
       outerColor: '#0a0705',
@@ -135,4 +135,5 @@ const BEN_BRAZIL_DATA = (() => {
   return { translations, heroFlavors, products, testimonials, origins };
 
 })();
+
 
