@@ -21,19 +21,6 @@ const flavorConfig = {
         getBerry: (idx) => idx % 2 === 0 ? 'assets/burger/tomato.png' : 'assets/burger/onion.png',
         leafSrc: 'assets/burger/lettuce.png'
     },
-    pizza: {
-        innerColor: '#991b1b',
-        midColor: '#450a0a',
-        outerColor: '#1c1917',
-        imageSrc: 'assets/pizza/pizza.png',
-        imageAlt: 'Gourmet Pizza 3D Render',
-        sideTitle: '<span class="outline">Stone</span><br>Baked',
-        themeClass: 'pizza-theme',
-        heatWidth: '95%',
-        heatText: '95%',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/pizza/jalapeno.png' : 'assets/pizza/onion.png',
-        leafSrc: 'assets/pizza/jalapeno.png'
-    },
     donut: {
         innerColor: '#db2777',
         midColor: '#831843',
@@ -46,19 +33,6 @@ const flavorConfig = {
         heatText: 'Sweet',
         getBerry: (idx) => idx % 2 === 0 ? 'assets/donut/cherry.png' : 'assets/donut/chocolate-curl.png',
         leafSrc: 'assets/donut/cherry.png'
-    },
-    drink: {
-        innerColor: '#2563eb',
-        midColor: '#1e3a8a',
-        outerColor: '#1c1917',
-        imageSrc: 'assets/drink/drink.png',
-        imageAlt: 'Ice Cold Drink 3D Render',
-        sideTitle: '<span class="outline">Ice</span><br>Cold',
-        themeClass: 'drink-theme',
-        heatWidth: '20%',
-        heatText: 'Chill',
-        getBerry: (idx) => idx % 2 === 0 ? 'assets/drink/mint.png' : 'assets/drink/lemon.png',
-        leafSrc: 'assets/drink/mint.png'
     }
 };
 
@@ -73,15 +47,9 @@ const preloadedImages = [
     'assets/burger/tomato.png',
     'assets/burger/onion.png',
     'assets/burger/lettuce.png',
-    'assets/pizza/pizza.png',
-    'assets/pizza/jalapeno.png',
-    'assets/pizza/onion.png',
     'assets/donut/donut.png',
     'assets/donut/cherry.png',
-    'assets/donut/chocolate-curl.png',
-    'assets/drink/drink.png',
-    'assets/drink/mint.png',
-    'assets/drink/lemon.png'
+    'assets/donut/chocolate-curl.png'
 ];
 preloadedImages.forEach(src => {
     const img = new Image();
